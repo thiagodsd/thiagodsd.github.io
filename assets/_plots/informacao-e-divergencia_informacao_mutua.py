@@ -31,8 +31,8 @@ for a, b, c, d in zip(rhos, I_ex, I_est, r_lin):
 plt.rcParams["font.size"] = 16
 fig, ax = plt.subplots(figsize=(7, 5))
 ax.plot(rhos, I_ex, "k-", label="$I$ exata $= -\\frac{1}{2}\\ln(1-\\rho^2)$")
-ax.plot(rhos, I_est, "o", label="KSG, $k=3$, $n=1000$ (nats)")
-ax.plot(rhos, r_lin, "s", label="$r$ de Linfoot da estimativa")
+ax.plot(rhos, I_est, "o", color="0.55", label="KSG, $k=3$, $n=1000$ (nats)")
+ax.plot(rhos, r_lin, "s", color="#c00", label="$r$ de Linfoot da estimativa")
 ax.plot(rhos, rhos, "k:", label="$r=\\rho$")
 ax.set_xlabel("$\\rho$ verdadeiro"); ax.legend(fontsize=11); fig.tight_layout()
 fig.savefig("informacao-e-divergencia_7.svg")

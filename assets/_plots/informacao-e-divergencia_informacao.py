@@ -26,8 +26,8 @@ for N, h, i in zip(Ns, H, I):
 plt.rcParams["font.size"] = 16
 fig, ax = plt.subplots(figsize=(7, 5))
 ax.axhline(1, color="gray", ls=":", label="$H(X)$")
-ax.plot(Ns, I, "o-", label="$I(X; Y)$")
-ax.plot(Ns, H, "s--", label=r"$H(X \mid Y)$")
+ax.plot(Ns, I, "o-", color="#c00", label="$I(X; Y)$")
+ax.plot(Ns, H, "s--", color="k", label=r"$H(X \mid Y)$")
 ax.set(xscale="log", xlabel="$N$ (jogadas)", ylabel="bits")
 ax.set_xticks([1, 10, 100], ["1", "10", "100"])
 ax.legend()

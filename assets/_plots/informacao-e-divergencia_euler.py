@@ -35,9 +35,9 @@ print(f"area exata = {area:.4f}; Riemann (2001 pontos) = {riemann:.4f}")
 
 plt.rcParams["font.size"] = 16
 fig, ax = plt.subplots(figsize=(7, 5))
-ax.step(t, yP, where="post", label="P: dois blocos")
-ax.step(t, yQ, where="post", label="Q: sem estrutura")
-ax.fill_between(t, yP, yQ, step="post", alpha=0.25, color="gray", label=f"área = {area:.2f}")
+ax.step(t, yP, where="post", color="k", label="P: dois blocos")
+ax.step(t, yQ, where="post", color="0.55", label="Q: sem estrutura")
+ax.fill_between(t, yP, yQ, step="post", alpha=0.2, color="#c00", label=f"área = {area:.2f}")
 ax.set_xlabel("limiar $t$ (aresta se $|r_{ij}| \\geq t$)")
 ax.set_ylabel(r"$\chi(t)$")
 ax.legend(loc="lower right")

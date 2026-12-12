@@ -397,11 +397,11 @@ img.inteira { width: 100%; }
 /* figura limitada a um terço da página em tela larga (os três lucro-por-cliente); no celular ocupa a largura toda */
 img.terco, .exercicio img.terco { width: 100%; }
 @media (min-width: 801px) { img.terco, .exercicio img.terco { width: 33%; } }
-/* dentro de exemplo, em tela larga, a figura ocupa no máximo um quarto da caixa (pedido do dono, 12/dez/2026);
-   ao lado do código, metade da coluna da direita dá o mesmo quarto da caixa */
+/* dentro de exemplo, em tela larga, a figura solta ocupa no máximo um quarto da caixa (pedido do dono, 12/dez/2026);
+   no duas-colunas, a figura ocupa a coluna da direita inteira (pedido do dono, 12/dez/2026) */
 @media (min-width: 801px) {
   .exercicio img, .exercicio img.terco { width: 25%; }
-  .exercicio .right-column img { width: 50%; }
+  .exercicio .right-column img { width: 100%; }
 }
 /* prosa na metade direita; cada citação flutua à esquerda, na altura do parágrafo que a segue no fonte. Abaixo de 800px fica no fluxo */
 @media screen and (min-width: 801px) {
