@@ -10,18 +10,18 @@ layout: default
     </a>
   </h2>
   
-  <p>{{ post.date | date: "%B %-d, %Y" }} &mdash; {{ post.excerpt | strip_html | truncate: 250 }}</p>
+  <p>{{ post.date | date: "%d/%m/%Y" }} &mdash; {{ post.excerpt | strip_html | truncate: 250 }}</p>
 </section>       
 {% endfor %}
 
 {% if paginator.previous_page %}
-<a href='{{ paginator.previous_page_path | relative_url }}'>Previous</a>
+<a href='{{ paginator.previous_page_path | relative_url }}'>anterior</a>
 {% endif %}
 
 &mdash; {{ paginator.page }} de {{ paginator.total_pages }} &mdash;
 
 {% if paginator.next_page %}
-<a href='{{ paginator.next_page_path | relative_url }}'>Next</a>
+<a href='{{ paginator.next_page_path | relative_url }}'>próxima</a>
 {% endif %}
 
 <br/><br/>

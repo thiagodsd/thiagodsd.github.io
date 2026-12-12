@@ -3,7 +3,8 @@ layout: post
 title:  "lagrangiana em movimento"
 description: estudo do espaço de configurações evoluindo no tempo
 image: /img/t_lagrangiana-em-movimento.png
-date:   2019-10-11 00:02:51 +0300
+date:   2019-10-11 00:02:51 -0300
+redirect_from: /2019/10/10/lagrangiana-em-movimento.html
 tags: física visualizacao anotacoes
 toc: true
 math: true
@@ -23,7 +24,7 @@ Na primeira vez que vi esse sistema o ângulo $\theta$ que a haste faz com a hor
 
 ## espaço de coordenadas no tempo
 
-$$ \begin{cases} x = R cos \theta \\ z = a sin (\omega t) = a sin (\omega t) + R sin \theta \end{cases} $$ 
+$$ \begin{cases} x = R cos \theta \\ z = a sin (\omega t) = a sin (\omega t) + R sin \theta \end{cases} \label{eq:espaco-de-coordenadas-no-tempo-1} $$ 
 
 <div style="height: 13em; overflow: scroll;">
 ```python
@@ -93,7 +94,7 @@ ani.save(fn+'.gif',writer='imagemagick',fps=fps)
 
 ## lagrangiana no tempo
 
-$$ \mathcal{L} = \frac{1}{2} m \left( R^2 \dot{\theta}^2 + a^2 \omega^2 cos^2 (\omega t) + 2 R a \omega cos (\omega t)cos \theta \dot{\theta} \right) - m g ( a sin (\omega t) + R sin \theta )$$
+$$ \mathcal{L} = \frac{1}{2} m \left( R^2 \dot{\theta}^2 + a^2 \omega^2 cos^2 (\omega t) + 2 R a \omega cos (\omega t)cos \theta \dot{\theta} \right) - m g ( a sin (\omega t) + R sin \theta ) \label{eq:lagrangiana-no-tempo-1} $$
 
 <div style="height: 13em; overflow: scroll;">
 ```python

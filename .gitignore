@@ -22,3 +22,16 @@ Thumbs.db
 # Project specific
 .mcp.json
 CLAUDE.md
+
+# Rascunhos: fora do git até a publicação, para nada vazar pelo repo público (12/dez/2026).
+# Ao publicar um rascunho, apagar a linha do slug dele (e mover o .md para _posts/).
+_drafts/
+*anti-edipo*
+*declaro-y-me-voy*
+*informacao-e-divergencia*
+*lucro-por-cliente*
+*referencias-canonicas-economia-china*
+*teoria-dos-conjuntos*
+assets/_plots/surrogado*
+assets/_plots/dados/
+assets/_d2/icons/

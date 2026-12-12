@@ -2,7 +2,7 @@
 layout: text
 title:  "despliego y me voy"
 description: anotações desordenadas sobre o que fazer com um modelo treinado
-date:   2022-03-01 11:23:00 +0300
+date:   2022-03-01 11:23:00 -0300
 tags: aprendizagem-estatistica notas
 toc: true
 ---
@@ -15,9 +15,9 @@ Por algum motivo -- ou por muitos -- praticamente todos os materiais de estudo c
 
 Em um contexto acadêmico, por exemplo, um projeto de aprendizagem de máquina é composto por um conjunto de experimentos guiados pelo método científico. Após as conclusões os resultados são sumarizados, publicados e eventualmente apresentados em congressos. Porém, no contexto de mercado, em que projetos de aprendizagem de máquina entregam soluções para tomada de decisões de negócios, há um universo além dos ciclos de experimentação e divulgação de resultados: é necessário homologar, documentar, versionar, empacotar, implantar e monitorar o produto do projeto.
 
-Diagramas de metodologias como a [CRISP-DM] sugerem que todas essas etapas que sucedem a aplicação de técnicas de aprendizagem de máquina compõem um vértice isolado -- ou seja, um tipo de ponto final do projeto. Contudo, nem sempre esse é o caso: projetos são versionados e monitorados inclusive na expectativa da identificação de problemas a serem corrigidos e melhorias a serem incorporadas em versões futuras. Além disso, ao sintetizar tantas etapas em "_deployment_" o [diagrama][img_1] suprime o caráter interdisciplinar desse tipo de projeto -- manifestado principalmente na integração entre ideias de ciência da computação, aprendizagem estatística e práticas de desenvolvimento de software.
+Diagramas de metodologias como a CRISP-DM[^crisp] sugerem que todas essas etapas que sucedem a aplicação de técnicas de aprendizagem de máquina compõem um vértice isolado -- ou seja, um tipo de ponto final do projeto. Contudo, nem sempre esse é o caso: projetos são versionados e monitorados inclusive na expectativa da identificação de problemas a serem corrigidos e melhorias a serem incorporadas em versões futuras. Além disso, ao sintetizar tantas etapas em "_deployment_" o diagrama[^crisp_diagrama] suprime o caráter interdisciplinar desse tipo de projeto -- manifestado principalmente na integração entre ideias de ciência da computação, aprendizagem estatística e práticas de desenvolvimento de software.
 
-Desse caráter fortemente cíclico e dessa essência _dev_ de projetos de aprendizagem de máquina, [ideias como _MLOps_ vêm se popularizando][trends_ml_ops]. Apesar do conceito não estar completamente consolidado, _MLOps_ sugere a incorporação entre _machine learning_ (ML) e a já estabelecida cultura _[DevOps]_, que integra desenvolvimento de softwares (Dev) a operações em infraestrutura (Ops).
+Desse caráter fortemente cíclico e dessa essência _dev_ de projetos de aprendizagem de máquina, ideias como _MLOps_ vêm se popularizando[^trends]. Apesar do conceito não estar completamente consolidado, _MLOps_ sugere a incorporação entre _machine learning_ (ML) e a já estabelecida cultura _DevOps_[^devops], que integra desenvolvimento de softwares (Dev) a operações em infraestrutura (Ops).
 
 <!--
 <div markdown="1">
@@ -35,7 +35,7 @@ Alguns elementos recorrentes desse tipo de diagrama estão omitidos ou renomeado
 
 * **experimento**: O núcleo "ML" da sigla; basicamente composto do que a maioria dos livros-texto sobre ciência de dados trata: visualização de **dados**, extrações e engenharia de _features_ -- padronização, redução de dimensionalidade, inputação de valor, etc --, treino e validação de **algoritmos** de aprendizagem de máquina.<br/>
 O comum em representações de _MLOps_ é que esse primeiro eixo seja "_design_" -- seguido de "_model deployment_" e "_operations_" --, indicando que é onde iterações de definição de escopo do projeto ocorrem. Prefiro "experimento" porque todo processo até a validação do modelo finalista é fundamentalmente exploratório e portanto experimental.<br/><br/>
-* **modelo**: O núcleo "Dev", oculto na sigla; composto pelo **versionamento** e **empacotamento** do modelo, além da criação de fluxos de [CI/CD].<br/><br/>
+* **modelo**: O núcleo "Dev", oculto na sigla; composto pelo **versionamento** e **empacotamento** do modelo, além da criação de fluxos de CI/CD[^cicd].<br/><br/>
 * **produção**: O núcleo "Ops" da sigla; composto principalmente pela **implantação** do modelo para uso e seu subsequente **monitoramento**.
 
 Vale comentar que há um viés "modelocêntrico" na descrição acima, de modo que os mesmos eixos poderiam ser redefinidos a partir de um ponto de vista centrado em dados.
@@ -45,7 +45,7 @@ Vale comentar que há um viés "modelocêntrico" na descrição acima, de modo q
 Para materializar as ideias de _MLOps_, paradoxalmente vou substituir um modelo de aprendizagem de máquina por um algoritmo de busca em grafo. A grande vantagem dessa substituição é a simplificação dos testes de sanidade do resultado final. A adaptação da busca em árvore para a predição de modelos é trivial e será discutida brevemente na seção sobre a página _web_.<br/>
 Embora a implementação do algoritmo de busca não seja explicada em detalhes nesse texto, o código pode ser melhor compreedindo através do _notebook_ Kaggle _[Simple Tree Search]_. 
 
-Finalmente, o sistema considerado é o conjunto de (algumas) estações do [metrô da região metropolitana de São Paulo][wiki_metro_sp] e o problema resolvido é
+Finalmente, o sistema considerado é o conjunto de (algumas) estações do metrô da região metropolitana de São Paulo[^metro_sp] e o problema resolvido é
 
 > dadas duas estações, qual é o caminho ótimo entre elas?
 
@@ -65,7 +65,7 @@ Nesse problema especificamente, os experimentos associados a **dados** se concen
 <img src="/img/despliego-y-me-voy_4.jpg" alt="página do dataset São Paulo Metro no Kaggle, com o mapa das linhas do metrô" loading="lazy"/>
 </div>
 
-Os experimentos relacionados a **algoritmos** aqui foram focados na escolha da melhor estratégia entre as [principais técnicas de busca][wiki_busca_arvore] para a representação do metrô de São Paulo em grafo. O algoritmo de busca escolhido é o _[depth-first search]_.
+Os experimentos relacionados a **algoritmos** aqui foram focados na escolha da melhor estratégia entre as principais técnicas de busca[^busca] para a representação do metrô de São Paulo em grafo. O algoritmo de busca escolhido é o _depth-first search_[^dfs].
 
 ### modelo
 
@@ -344,10 +344,18 @@ sudo docker build -t metrosp .
 sudo docker run -p 80:80 metrosp .
 ```
 
+## referências
+
+[^crisp]: {% reference crisp %}
+[^crisp_diagrama]: {% reference crisp_diagrama %}
+[^trends]: {% reference trends %}
+[^devops]: {% reference devops %}
+[^cicd]: {% reference cicd %}
+[^metro_sp]: {% reference metro_sp %}
+[^busca]: {% reference busca %}
+[^dfs]: {% reference dfs %}
+
 [memória da máquina]: /2020/01/05/memoria-da-maquina.html
-[CRISP-DM]: https://pt.wikipedia.org/wiki/Cross_Industry_Standard_Process_for_Data_Mining
-[CI/CD]: https://pt.wikipedia.org/wiki/CI/CD
-[DevOps]: https://pt.wikipedia.org/wiki/DevOps
 
 [Simple Tree Search]: https://www.kaggle.com/thiagodsd/simple-tree-search
 [São Paulo Metro]: https://www.kaggle.com/thiagodsd/sao-paulo-metro
@@ -355,16 +363,11 @@ sudo docker run -p 80:80 metrosp .
 [EC2]: https://aws.amazon.com/pt/ec2/
 [PyPI]: https://pypi.org/
 
-[depth-first search]: https://pt.wikipedia.org/wiki/Busca_em_profundidade
 
-[img_1]: https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining#/media/File:CRISP-DM_Process_Diagram.png
 
 [ref_1]: https://blog.cambridgespark.com/deploying-a-machine-learning-model-to-the-web-725688b851c7
 [ref_2]: https://medium.com/analytics-vidhya/how-to-deploy-your-machine-learning-model-in-the-cloud-87d3451a466d
 [ref_3]: https://medium.datadriveninvestor.com/dockerizing-and-hosting-your-flask-web-app-rest-api-on-aws-ec2-9f9c189bf563
 
 [metro_z_library]: https://pt.wikipedia.org/wiki/Z-Library
-[wiki_metro_sp]: https://pt.wikipedia.org/wiki/Metr%C3%B4_de_S%C3%A3o_Paulo
-[wiki_busca_arvore]: https://pt.wikipedia.org/wiki/Categoria:Algoritmos_de_busca
 
-[trends_ml_ops]: https://trends.google.com/trends/explore?date=today%205-y&q=%2Fg%2F11h1vbjpbg

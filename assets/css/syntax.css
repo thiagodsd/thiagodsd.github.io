@@ -1,7 +1,5 @@
 /* - */
 
-.highlight table td { padding: 5px; }
-.highlight table pre { margin: 0; }
 .highlight .cm {
   color: #999988;
   font-style: italic;
@@ -206,63 +204,34 @@
 .highlight .w {
   color: #bbbbbb;
 }
-/* .highlight { */
-  /*background-color: #f8f8f8;*/
-/* } */
+/* blocos de código: uma regra para todas as linguagens */
+div.highlighter-rouge { background-color : #f5f5f5;
+                        padding          : 0.6em 1em;
+                        border-radius    : 4px; }
 
-.language-plaintext > .highlight {
-  background-color: #eeeeee;
-  padding-left : 1em;
-  overflow-x: auto;
-  white-space: nowrap;
-}
+/* "monospace, monospace" desliga o encolhimento do monospace genérico (13px contra 16px do texto) */
+pre, code { font-family : monospace, monospace; }
 
-.language-sh  {
-  border-left: solid #bebebe;
-  padding-left : 1em;
-  overflow-x: auto;
-  white-space: nowrap;
-}
+div.highlighter-rouge pre { font-size   : 0.7em;
+                            line-height : 1.3;
+                            margin      : 0; }
 
-.language-html  {
-  padding-left : 1em;
-  background-color: #eeeeee;
-  overflow-x: auto;
-  white-space: nowrap;
-}
+/* linhas numeradas (_plugins/rouge_linhas.rb): uma linha da tabela por linha de código.
+   Desfaz o estilo das tabelas do texto; quem rola é o bloco, não cada linha */
+div.highlighter-rouge { overflow-x: auto; }
+table.rouge-line-table { display: table; margin: 0; border-collapse: collapse; }
+table.rouge-line-table tbody tr, table.rouge-line-table tbody tr td { background: none; border: 0; padding: 0; vertical-align: top; }
+table.rouge-line-table pre { overflow: visible; }
+/* o número não quebra nem quando o código quebra (exemplos no celular) */
+table.rouge-line-table tbody tr td.rouge-gutter { text-align: right; padding-right: 1em; color: #aaa; }
+table.rouge-line-table td.rouge-gutter pre { white-space: pre; overflow-wrap: normal; }
 
-.language-py  {
-  padding-left : 1em;
-  background-color: #eeeeee;
-  overflow-x: auto;
-  white-space: nowrap;
-}
-
-.language-yml  {
-  padding-left : 1em;
-  background-color: #eeeeee;
-  overflow-x: auto;
-  white-space: nowrap;
-}
-
-.language-dockerfile  {
-  padding-left : 1em;
-  background-color: #eeeeee;
-  overflow-x: auto;
-  white-space: nowrap;
-}
-
-p > .language-plaintext  {
-  background-color: #eeeeee;
-}
-
-a > .language-plaintext  {
-  background-color: #eeeeee;
-}
-
-li > .language-plaintext  {
-  background-color: #eeeeee;
-}
+/* código inline */
+:not(pre) > code { font-size        : 0.85em;
+                   background-color : #f5f5f5;
+                   border           : 1px solid #d0d0d0;
+                   padding          : 0 0.3em;
+                   border-radius    : 3px; }
 
 
 /* - */
@@ -281,8 +250,18 @@ img { width         : 50%;
       margin-right  : auto;
       display       : block; }
 
-table { margin-left  : auto; 
-        margin-right : auto; }
+table { margin-left  : auto;
+        margin-right : auto;
+        border-collapse : collapse; }
+
+th, td { padding : 0.2em 0.8em; }
+
+th { font-weight : bold;
+     border-bottom : 1px solid currentColor; }
+
+tr:last-child td { border-bottom : 1px solid currentColor; }
+
+tbody tr:nth-child(even) { background-color : #f5f5f5; }
 
 .example { 
   /*margin-left : 13%; */
@@ -290,26 +269,6 @@ table { margin-left  : auto;
   padding: 2em;
 
 }
-
-.comment { margin-left  : 13%;
-           margin-right : 13%;
-           text-align   : justify; 
-           text-justify : inter-word;
-           font-style   : italic; }
-
-      
-
-/* - */
-.sec { vertical-align : middle;
-       display        : inline-block; }
-
-.sec > p { display        : inline-block;
-           margin         : 0px;
-           vertical-align : middle; }
-
-.sec > img { display       : inline-block;
-            margin         : 0px;
-            vertical-align : middle; }
 
 /* Responsive layout - makes the three columns stack on top of each other instead of next to each other */
 @media screen and (max-width: 500px) {
@@ -356,8 +315,8 @@ dupla coluna
 .two-column-column {
   display: flex;
   flex-direction: column;
-  flex-basis: 100%;
-  flex: 1;
+  flex: 1 1 0;  /* meio a meio, qualquer que seja o conteúdo; o código largo rola dentro do bloco */
+  min-width: 0;
 }
 
 
@@ -373,9 +332,90 @@ dupla coluna
   text-justify : inter-word;
 }
 
+/* diagrama em duas colunas vai à esquerda, com 80% da coluna (pedido do dono, 14/nov/2026) */
+.left-column img { width: 80%; }
+/* gráfico ao lado do código que o gera ocupa a coluna da direita inteira (pedido do dono, 12/dez/2026) */
+.right-column img { width: 100%; }
+/* código e gráfico começam na mesma altura: sem margem de topo no primeiro bloco de cada coluna nem na imagem */
+.two-column-section .left-column > :first-child,
+.two-column-section .right-column > :first-child,
+.two-column-section .right-column img { margin-top: 0; }
+
 .right-column-grey {
   margin: 0.5em;
   text-align   : justify; 
   text-justify : inter-word;
   background-color: #d2d2d2;
 }
+
+/* abaixo de 800px as colunas empilham; o que for mais largo rola dentro do bloco, não a página */
+@media screen and (max-width: 800px) {
+  .two-column-column { flex-basis: 100%; min-width: 0; }
+  .left-column, .right-column, .right-column-grey { overflow-x: auto; }
+  table { display: block; overflow-x: auto; }
+}
+
+pre, mjx-container[display="true"], .ps-root { overflow-x: auto; }
+:not(pre) > code { overflow-wrap: break-word; }
+/* o padding deixa a moldura do \boxed fora do recorte do overflow */
+mjx-container[display="true"] { overflow-y: hidden; padding: 0.2em 0; }
+/* equação numerada: o MathJax põe um min-width inline que estoura o celular; sem ele, a equação rola dentro do próprio bloco */
+mjx-container[display="true"][width="full"] { min-width: 0 !important; }
+/* citação: tradução em itálico e, embaixo, o original em cinza claro */
+blockquote.citacao { margin: 1.5em 0;
+                     padding-left: 1em;
+                     border-left: 3px solid #bebebe; }
+/* justificado em coluna estreita abre buracos entre as palavras */
+blockquote.citacao p { text-align: left; margin: 0.4em 0; }
+blockquote.citacao p.original { color: #999; }
+blockquote.citacao em em { font-style: normal; }
+/* exercício resolvido: bloco de fundo cinza claro, como o código */
+.exercicio { background-color: #f5f5f5;
+                padding: 0.2em 1em;
+                margin: 1.5em 0; }
+/* ilustração fora de exemplo: borda à esquerda do parágrafo ({: .ilustracao} no kramdown) */
+/* texto cinza #666 (contraste 5.7:1 no branco); a borda, um tom mais clara */
+.ilustracao { color: #666; border-left: 3px solid #aaa; padding-left: 0.8em; }
+/* exemplo colapsável (<details>), fechado por padrão: só o título aparece */
+.exercicio > summary { cursor: pointer; font-weight: bold; padding: 0.6em 0; }
+/* exemplos em sequência ficam juntos, como uma lista de caixas */
+details.exercicio:has(+ details.exercicio) { margin-bottom: 0.5em; }
+details.exercicio + details.exercicio { margin-top: 0.5em; }
+/* tela pequena: as colunas do exemplo já empilham, então as margens delas só roubam largura;
+   o código quebra a linha em vez de rolar, alinhado à esquerda (o texto do post é justificado) */
+@media screen and (max-width: 800px) {
+  .exercicio { padding-left: 0.6em; padding-right: 0.6em; }
+  .exercicio .two-column-section, .exercicio .left-column, .exercicio .right-column { margin-left: 0; margin-right: 0; }
+  .exercicio div.highlighter-rouge { padding: 0.5em; }
+  .exercicio pre { white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+}
+/* figura de exercício ocupa a largura do bloco: a 50% os números somem no celular */
+.exercicio img { width: 100%; }
+/* figura que precisa da coluna inteira para ser lida (TikZ com texto) */
+img.inteira { width: 100%; }
+@media (min-width: 800px) { img.inteira { width: 55%; } }
+/* figura limitada a um terço da página em tela larga (os três lucro-por-cliente); no celular ocupa a largura toda */
+img.terco, .exercicio img.terco { width: 100%; }
+@media (min-width: 801px) { img.terco, .exercicio img.terco { width: 33%; } }
+/* dentro de exemplo, em tela larga, a figura ocupa no máximo um quarto da caixa (pedido do dono, 12/dez/2026);
+   ao lado do código, metade da coluna da direita dá o mesmo quarto da caixa */
+@media (min-width: 801px) {
+  .exercicio img, .exercicio img.terco { width: 25%; }
+  .exercicio .right-column img { width: 50%; }
+}
+/* prosa na metade direita; cada citação flutua à esquerda, na altura do parágrafo que a segue no fonte. Abaixo de 800px fica no fluxo */
+@media screen and (min-width: 801px) {
+  .citacoes-ao-lado { padding-left: 52%; }
+  .citacoes-ao-lado::after { content: ""; display: block; clear: left; }
+  /* percentuais sobre os 48% do conteúdo: -108.34% volta à borda do bloco */
+  .citacoes-ao-lado > blockquote.citacao { float: left; clear: left; width: 96%; margin: 0 0 1em -108.34%; box-sizing: border-box; }
+  .citacoes-ao-lado > blockquote.citacao p:first-child { margin-top: 0; }
+  /* a prosa espera a citação anterior terminar, senão a seguinte desce e sai da altura do seu parágrafo */
+  .citacoes-ao-lado > h4:has(+ blockquote.citacao) { clear: left; }
+  .citacoes-ao-lado > p:has(+ blockquote.citacao)::after { content: ""; display: block; clear: left; }
+}
+
+/* respiro entre bullets e sub-bullets (pedido do dono, 14/nov/2026) */
+li { margin-top: 0.3em; }
+/* URL longa sem ponto de quebra (DOI) na lista de referências não estoura a largura do celular */
+.footnotes p { overflow-wrap: anywhere; }

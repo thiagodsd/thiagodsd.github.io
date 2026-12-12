@@ -1,28 +1,59 @@
   <meta charset='utf-8'>
   <title>
-      {% if page.title %}{{ page.title }}{% else %}{{ site.name }} &mdash; {{ site.description }}{% endif %}
+      {% if page.title %}{{ page.title }}{% else %}{{ site.name }}{% endif %}
   </title>
   {% seo title=false %}
   {% feed_meta %}
   <link rel='stylesheet' href='{{ "/assets/css/syntax.css" | relative_url }}' type='text/css'>
   <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <script>
+    // equação em bloco e tabela mais largas que a coluna encolhem a fonte até caber, em vez de rolar (tela pequena)
+    function encolher(caixa, alvo, largura) {
+      alvo.style.fontSize = '';
+      for (let i = 0; i < 3 && caixa.scrollWidth > largura() + 1; i++) {
+        const atual = parseFloat(alvo.style.fontSize) || 100;
+        alvo.style.fontSize = Math.floor(atual * largura() / caixa.scrollWidth) + '%';
+      }
+    }
+    function caber() {
+      document.querySelectorAll('mjx-container[display="true"]').forEach(c => {
+        const m = c.querySelector('mjx-math');
+        if (m && c.clientWidth) encolher(c, m, () => c.clientWidth);  // em <details> fechado a largura é 0
+      });
+      document.querySelectorAll('table:not(.rouge-line-table)').forEach(t => {
+        const pai = t.parentElement, cs = getComputedStyle(pai);
+        const largura = () => pai.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        if (largura() > 0) encolher(t, t, largura);
+      });
+    }
+    // no celular a barra de endereço dispara resize a cada rolagem sem mudar a largura; caber() custa ~100 ms
+    let caberTimer, caberLargura = innerWidth;
+    window.addEventListener('resize', () => {
+      if (innerWidth === caberLargura) return;
+      caberLargura = innerWidth;
+      clearTimeout(caberTimer); caberTimer = setTimeout(caber, 150);
+    });
+    document.addEventListener('toggle', e => { if (e.target.open) caber(); }, true);
+    document.addEventListener('DOMContentLoaded', caber);
+  </script>
   {% if page.math %}
   <script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        tags: 'ams'
-      }{% if page.pseudocode %},
-      // o pseudocode.js usa MathJax.version e tex2chtml: só renderiza depois do MathJax pronto
+        tags: 'all'
+      },
       startup: {
         ready() {
           MathJax.startup.defaultReady();
           MathJax.startup.promise.then(() => {
+            // o pseudocode.js usa MathJax.version e tex2chtml: só renderiza depois do MathJax pronto
             if (window.pseudocode) pseudocode.renderClass('pseudocode');
+            caber();
           });
         }
-      }{% endif %}
+      }
     };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous"></script>
@@ -31,4 +62,102 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pseudocode@2.4.1/build/pseudocode.min.css" integrity="sha384-ff9LEHNvuDqxJT/JRjAeQ1cWTWambRLe5j49SnOzhaotb23KEQkCanV+ooL+ch4k" crossorigin="anonymous">
   <!-- síncrono de propósito: precisa existir antes do startup.promise do MathJax -->
   <script src="https://cdn.jsdelivr.net/npm/pseudocode@2.4.1/build/pseudocode.min.js" integrity="sha384-i3+YbLfC66kxqBVtgH6I+lEFAr+57mVZY/MSthCK/oTPo0rWCRzW/kSg2mJnTKLs" crossorigin="anonymous"></script>
+  {% endif %}
+  {%- if content contains 'class="footnotes"' %}
+  <style>
+    a.footnote::before { content: "["; }
+    a.footnote::after { content: "]"; }
+    /* URL longa não quebra: no texto justificado ela espalha as palavras da linha */
+    .footnotes p { text-align: left; }
+    .footnotes a { overflow-wrap: anywhere; }
+    .nota-pop { position: absolute; z-index: 10; max-width: 26em; padding: 0.6em 0.8em;
+                font-size: small; text-align: left; background: #fff; border: 1px solid #ccc;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+    .nota-pop p { margin: 0; text-align: left; }
+  </style>
+  <script>
+    // passar o mouse (ou o foco do teclado) sobre o [n] mostra a referência num balão, como na Wikipédia
+    document.addEventListener('DOMContentLoaded', function () {
+      var pop = document.createElement('div'), timer = null;
+      pop.className = 'nota-pop';
+      pop.hidden = true;
+      document.body.appendChild(pop);
+      function esconde() { timer = setTimeout(function () { pop.hidden = true; }, 300); }
+      pop.addEventListener('mouseenter', function () { clearTimeout(timer); });
+      pop.addEventListener('mouseleave', esconde);
+      document.querySelectorAll('a.footnote').forEach(function (a) {
+        function mostra() {
+          var li = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+          if (!li) return;
+          clearTimeout(timer);
+          pop.innerHTML = li.innerHTML;
+          pop.querySelectorAll('.reversefootnote').forEach(function (r) { r.remove(); });
+          var box = a.getBoundingClientRect();
+          pop.hidden = false;
+          var left = Math.min(window.scrollX + box.left, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 8);
+          pop.style.left = Math.max(8, left) + 'px';
+          pop.style.top = (window.scrollY + box.bottom + 6) + 'px';
+        }
+        a.addEventListener('mouseenter', mostra);
+        a.addEventListener('focus', mostra);
+        a.addEventListener('mouseleave', esconde);
+        a.addEventListener('blur', esconde);
+      });
+    });
+  </script>
+  {%- endif %}
+  {%- if page.diagramas %}
+  <script defer src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js" integrity="sha384-GGX4llYprEPGp9w5caepn95YWAEflHnsA5ewt+Y+cBEb95og5cXKllnWKSELlzbx" crossorigin="anonymous"></script>
+  <style>
+    img[src$=".svg"] { cursor: zoom-in; }
+    dialog.diagrama { width: 100vw; height: 100vh; max-width: none; max-height: none;
+                      margin: 0; padding: 0; border: 0; background: #fff; }
+    dialog.diagrama > svg { width: 100%; height: 100%; }
+    dialog.diagrama > button { position: fixed; top: 1em; right: 1em; z-index: 1; }
+  </style>
+  <script>
+    // o svg-pan-zoom não age sobre <img>: o SVG é buscado e posto inline num <dialog>
+    document.addEventListener('DOMContentLoaded', function () {
+      var dlg = document.createElement('dialog'), pz = null;
+      dlg.className = 'diagrama';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('close', function () {
+        if (pz) { pz.destroy(); pz = null; }
+        dlg.textContent = '';
+        if (document.fullscreenElement) document.exitFullscreen();
+      });
+      // o primeiro Esc sai da tela cheia do navegador; sair dela fecha o dialog também
+      document.addEventListener('fullscreenchange', function () {
+        if (!document.fullscreenElement && dlg.open) dlg.close();
+        else if (pz) { pz.resize(); pz.fit(); pz.center(); }
+      });
+      document.querySelectorAll('img[src$=".svg"]').forEach(function (img) {
+        // a própria imagem vira o botão, inclusive pelo teclado (Tab e Enter)
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'abrir em tela cheia: ' + img.alt);
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); }
+        });
+        img.addEventListener('click', function () {
+          dlg.innerHTML = '<button type="button">fechar</button>';
+          dlg.querySelector('button').addEventListener('click', function () { dlg.close(); });
+          dlg.showModal();
+          // pedido ainda dentro do clique: depois do fetch o navegador recusa a tela cheia
+          if (dlg.requestFullscreen) dlg.requestFullscreen().catch(function () {});
+          fetch(img.src).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (svgText) {
+            if (!dlg.open) return;
+            dlg.insertAdjacentHTML('beforeend', svgText);
+            var svg = dlg.querySelector('svg');
+            svg.removeAttribute('width');
+            svg.removeAttribute('height');
+            pz = svgPanZoom(svg, { controlIconsEnabled: true, fit: true, center: true });
+          }).catch(function () {
+            // sem rede ou 404: fecha o dialog em vez de deixar a tela branca
+            dlg.close();
+          });
+        });
+      });
+    });
+  </script>
   {% endif %}

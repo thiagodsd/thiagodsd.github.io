@@ -1,7 +1,6 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-{% include head.html %}
+---
+layout: default
+---
   <style>
       h2 { text-align     : center; 
             font-weight    : 600;
@@ -28,14 +27,5 @@
             font-weight    : 500;
             vertical-align : middle; }
   </style>
-</head>
-<body>
-  {% include header.html %}
 
-  {{ content }}
-
-  <p style="text-align: center; font-size: small; color: #666; margin-top: 2em;">
-    <i>orgulhosamente escrito sob a garoa cortante de são paulo, as copas melódicas de maringá e o sol escaldante de presidente prudente</i>
-  </p>
-</body>
-</html>
+{{ content }}

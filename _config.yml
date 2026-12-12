@@ -7,8 +7,16 @@ baseurl: ""
 
 kramdown:
   parse_block_html: true
+  # linhas numeradas em todo bloco de código; o formatter está em _plugins/rouge_linhas.rb
+  syntax_highlighter_opts:
+    block:
+      formatter: HTMLLinhas
 
 timezone: Etc/UTC
+
+# fora do site e do watcher do serve: o hook grava em .remember/ a cada ferramenta e disparava um rebuild de 15 s;
+# o Jekyll soma isto às exclusões padrão (vendor/, Gemfile...)
+exclude: [.remember, utils, .playwright-mcp]
 
 plugins:
   - jekyll-paginate
@@ -16,6 +24,16 @@ plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
   - jekyll-redirect-from
+  - jekyll-scholar
+
+# referências: {% reference chave %} formata a obra do .bib; ver utils/CLAUDE.md
+scholar:
+  source: assets/_bib
+  bibliography: "*.bib"
+  style: apa
+  locale: pt-BR
+  # os padrões do jekyll-scholar mais o markdown, que transforma o url do .bib em link
+  bibtex_filters: [smallcaps, superscript, italics, textit, lowercase, textregistered, tiny, latex, markdown]
 
 paginate: 10
 paginate_path: /page-:num

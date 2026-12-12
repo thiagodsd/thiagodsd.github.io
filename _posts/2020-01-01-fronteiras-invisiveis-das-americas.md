@@ -2,7 +2,7 @@
 layout: post
 title:  "fronteiras invisíveis das américas"
 description: 
-date:   2020-01-01 15:25:40 +0300
+date:   2020-01-01 15:25:40 -0300
 tags: história
 ---
 
