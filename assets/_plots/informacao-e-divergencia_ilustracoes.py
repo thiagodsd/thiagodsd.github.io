@@ -16,7 +16,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse, Rectangle
 
-plt.rcParams.update({"font.size": 16, "axes.spines.top": False, "axes.spines.right": False})
+from pathlib import Path
+from matplotlib import font_manager
+for f in Path("/usr/share/texmf/fonts/opentype/public/lm").glob("lmroman10-*.otf"):  # Latin Modern, a fonte do LaTeX
+    font_manager.fontManager.addfont(str(f))
+plt.rcParams.update({"font.size": 16, "font.family": "serif", "font.serif": ["Latin Modern Roman", "CMU Serif", "DejaVu Serif"],
+                     "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True, "axes.spines.top": False, "axes.spines.right": False})
 VERMELHO, CINZA, CLARO = "#c00", "0.45", "0.82"
 rng = np.random.default_rng(0)
 
@@ -175,7 +180,7 @@ for ax, (nome, (prod, b)) in zip(axs.flat, cenarios.items()):
     ax.hist(dev, bins, density=True, color=CLARO)
     ax.hist(prod, bins, density=True, histtype="step", color=VERMELHO, lw=1.5)
     r = res16[nome]
-    psi = "∞" if np.isinf(r["PSI"]) else f"{r['PSI']:.3f}"
+    psi = r"$\infty$" if np.isinf(r["PSI"]) else f"{r['PSI']:.3f}"
     ax.set_title(nome, fontsize=12)
     ax.text(0.03, 0.95, f"PSI {psi}\nKS {r['KS']:.3f}\nJSD {r['JSD']:.4f}", transform=ax.transAxes, va="top", fontsize=10)
     ax.set_yticks([]); ax.set_xlim(300, 850)
@@ -268,7 +273,7 @@ print(f"0.5 ln 3 = {0.5 * np.log(3):.4f}; escala x2: S = {S_q(rho, (2 * rho) / n
 
 fig = plt.figure(figsize=(7, 6.5))
 casos = [("referência", np.eye(2), (0, 0), 1), ("deslocada", np.eye(2), (0.6, 0.4), 1),
-         ("escala ×2", np.eye(2), (0, 0), 2), ("girada 60°", rot(np.radians(60)), (0, 0), 1)]
+         (r"escala $\times 2$", np.eye(2), (0, 0), 2), ("girada 60°", rot(np.radians(60)), (0, 0), 1)]
 for j, (nome, Rm, c, esc) in enumerate(casos):
     ax = fig.add_subplot(2, 4, j + 1)
     elipse(ax, Rm @ rho @ Rm.T * esc**2, c, 1, ec=VERMELHO if j == 3 else "k", lw=2)

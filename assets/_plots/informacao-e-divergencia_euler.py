@@ -33,7 +33,12 @@ print(f"chi_P(0) = {chi(cP, 0.0)}, chi_Q(0) = {chi(cQ, 0.0)}, chi_P(1) = {chi(cP
 print(f"chi_P(0.5) = {chi(cP, 0.5)}, chi_Q(0.5) = {chi(cQ, 0.5)}")
 print(f"area exata = {area:.4f}; Riemann (2001 pontos) = {riemann:.4f}")
 
-plt.rcParams["font.size"] = 16
+from pathlib import Path
+from matplotlib import font_manager
+for f in Path("/usr/share/texmf/fonts/opentype/public/lm").glob("lmroman10-*.otf"):  # Latin Modern, a fonte do LaTeX
+    font_manager.fontManager.addfont(str(f))
+plt.rcParams.update({"font.size": 16, "font.family": "serif", "font.serif": ["Latin Modern Roman", "CMU Serif", "DejaVu Serif"],
+                     "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True})
 fig, ax = plt.subplots(figsize=(7, 5))
 ax.step(t, yP, where="post", color="k", label="P: dois blocos")
 ax.step(t, yQ, where="post", color="0.55", label="Q: sem estrutura")

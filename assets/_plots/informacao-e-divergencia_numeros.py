@@ -65,7 +65,12 @@ print(f"   H(X) = {HX:.4f} | H(X|y) = {[round(h, 4) for h in HX_y]} | H(X|Y) = {
 
 # diagrama das áreas (figura 8.1 do MacKay) com os números de N = 10
 H_X_Y, H_Y_X = H_XY - H_Y, H_XY - H_X
-plt.rcParams["font.size"] = 15
+from pathlib import Path
+from matplotlib import font_manager
+for f in Path("/usr/share/texmf/fonts/opentype/public/lm").glob("lmroman10-*.otf"):  # Latin Modern, a fonte do LaTeX
+    font_manager.fontManager.addfont(str(f))
+plt.rcParams.update({"font.size": 15, "font.family": "serif", "font.serif": ["Latin Modern Roman", "CMU Serif", "DejaVu Serif"],
+                     "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True})
 fig, ax = plt.subplots(figsize=(8, 3.6))
 barras = [(3, 0, H_XY, r"$H(X, Y)$"), (2, 0, H_X, r"$H(X)$"), (1, H_XY - H_Y, H_Y, r"$H(Y)$"),
           (0, 0, H_X_Y, r"$H(X \mid Y)$"), (0, H_X_Y, I, r"$I(X; Y)$"), (0, H_X, H_Y_X, r"$H(Y \mid X)$")]

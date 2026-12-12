@@ -28,7 +28,12 @@ r_lin = np.sqrt(1 - np.exp(-2 * np.clip(I_est, 0, None)))  # Linfoot da estimati
 for a, b, c, d in zip(rhos, I_ex, I_est, r_lin):
     print(f"rho={a:.2f}  I_exata={b:.4f}  I_KSG={c:.4f}  r_Linfoot={d:.4f}")
 
-plt.rcParams["font.size"] = 16
+from pathlib import Path
+from matplotlib import font_manager
+for f in Path("/usr/share/texmf/fonts/opentype/public/lm").glob("lmroman10-*.otf"):  # Latin Modern, a fonte do LaTeX
+    font_manager.fontManager.addfont(str(f))
+plt.rcParams.update({"font.size": 16, "font.family": "serif", "font.serif": ["Latin Modern Roman", "CMU Serif", "DejaVu Serif"],
+                     "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True})
 fig, ax = plt.subplots(figsize=(7, 5))
 ax.plot(rhos, I_ex, "k-", label="$I$ exata $= -\\frac{1}{2}\\ln(1-\\rho^2)$")
 ax.plot(rhos, I_est, "o", color="0.55", label="KSG, $k=3$, $n=1000$ (nats)")

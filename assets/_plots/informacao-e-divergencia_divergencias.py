@@ -29,7 +29,12 @@ for m in [0.1, 0.5, 1.0, 2.0, 3.0, 6.0]:
     print(f"{m:4.1f} {k:7.4f} {J[i]:7.4f} {js[i]:7.4f} {lim[i]:7.4f} {J[i]/4:7.4f} {J[i]/8:7.4f} {js[i]/J[i]:7.4f}")
 print(f"ln 2 = {np.log(2):.4f}")
 
-plt.rcParams["font.size"] = 16
+from pathlib import Path
+from matplotlib import font_manager
+for f in Path("/usr/share/texmf/fonts/opentype/public/lm").glob("lmroman10-*.otf"):  # Latin Modern, a fonte do LaTeX
+    font_manager.fontManager.addfont(str(f))
+plt.rcParams.update({"font.size": 16, "font.family": "serif", "font.serif": ["Latin Modern Roman", "CMU Serif", "DejaVu Serif"],
+                     "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True})
 fig, ax = plt.subplots(figsize=(7, 5))
 ax.plot(mus, kl, color="0.6", label=r"KL$(P\|Q)$")
 ax.plot(mus, J, color="k", label="Jeffreys (KL+KL)")

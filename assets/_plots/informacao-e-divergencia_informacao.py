@@ -23,7 +23,12 @@ H, I = zip(*[informacao(N) for N in Ns])
 for N, h, i in zip(Ns, H, I):
     print(f"N = {N:3d}: H(X|Y) = {h:.3f}, I(X;Y) = {i:.3f}")
 
-plt.rcParams["font.size"] = 16
+from pathlib import Path
+from matplotlib import font_manager
+for f in Path("/usr/share/texmf/fonts/opentype/public/lm").glob("lmroman10-*.otf"):  # Latin Modern, a fonte do LaTeX
+    font_manager.fontManager.addfont(str(f))
+plt.rcParams.update({"font.size": 16, "font.family": "serif", "font.serif": ["Latin Modern Roman", "CMU Serif", "DejaVu Serif"],
+                     "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True})
 fig, ax = plt.subplots(figsize=(7, 5))
 ax.axhline(1, color="gray", ls=":", label="$H(X)$")
 ax.plot(Ns, I, "o-", color="#c00", label="$I(X; Y)$")

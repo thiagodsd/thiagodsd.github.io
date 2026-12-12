@@ -163,80 +163,21 @@ Então, finalmente
 
 $$\boxed{ P(u  \mid  n_B, N) = \frac{1}{11}\frac{1}{P(n_B  \mid  N)} \frac{N!}{n_B!(N-n_B)!}\left( \frac{u}{10} \right)^{n_B}\left(1 - \frac{u}{10} \right)^{N-n_B}} \label{eq:formula-de-bayes-8} $$
 
-Visualizando a distribuição dados $N$ e $n_B$
-
 <div class="two-column-section">
 <div class="two-column-row">
 <div class="two-column-column">
 <div class="left-column" markdown="1">
 
-```python
-from math import factorial as fac
-import matplotlib.pyplot as plt
-%matplotlib inline
-
-def comb(a,b):
-    return  fac(a) / (fac(b)*fac(a-b))
-
-def P(u, nb, N):
-    marg = (1/11) * sum( [ comb(N, nb)*((U/10)**nb)*(1-(U/10))**(N-nb) for U in range(11) ] )
-    return (1/11)*(1/marg)*comb(N, nb)*((u/10)**nb)*(1-(u/10))**(N-nb)
-
-def g(sorteios, bolas_p):
-    plt.bar( [i for i in range(11)], [P(j, bolas_p, sorteios) for j in range(11)], width=0.0005)
-    plt.xlim([-0.5, 10.5])
-    plt.title('Probabilidade de ser a urna u')
-    plt.xticks([i for i in range(11)]);
-    
-def l(sorteios, bolas_p):
-    L = []
-    for i,v in enumerate([j for j in range(11)]):
-        L.append(float('{:.7f}'.format(P(v, bolas_p, sorteios))))
-    return L
-```
-
-Por exemplo $N=10, n_B=6$:
-
-```python
-g(10,6)
-```
+Com $N = 10$ sorteios e $n_B = 6$ bolas pretas, a urna mais provável é a $u = 6$, com probabilidade 0.276, e as urnas de 5 a 7 somam 0.722 (figura de cima). A figura de baixo mostra a distribuição para cada $n_B$ de 0 a 10, com $N = 10$: cada coluna é um resultado, cada linha é uma urna, e o ponto vermelho marca a urna mais provável, que é sempre $u = n_B$[^script_urnas].
 
 </div>
 </div>
 <div class="two-column-column">
 <div class="right-column" markdown="1">
 
-<img src="/img/informacao-e-divergencia_2.png" alt="gráfico de barras da probabilidade de ser cada urna u, com pico em u=6" loading="lazy"/>
+<img src="/img/informacao-e-divergencia_2.svg" alt="gráfico de barras cinza da probabilidade de cada urna u, de 0 a 10, dados 6 bolas pretas em 10 sorteios, com a barra de u igual a 6 em vermelho, a mais alta, com 0.276" loading="lazy"/>
 
-</div>
-</div>
-</div>
-</div>
-
-Visualizando a distribuição em toda sua extensão
-
-<div class="two-column-section">
-<div class="two-column-row">
-<div class="two-column-column">
-<div class="left-column" markdown="1">
-
-```python
-plt.figure(figsize=(12,9))
-plt.imshow([l(10, i) for i in range(11)], interpolation='nearest')
-plt.colorbar()
-plt.title('Probabilidade')
-plt.ylabel('u')
-plt.xlabel('nb')
-plt.yticks([i for i in range(11)]);
-plt.xticks([i for i in range(11)]);
-```
-
-</div>
-</div>
-<div class="two-column-column">
-<div class="right-column" markdown="1">
-
-<img src="/img/informacao-e-divergencia_3.png" alt="mapa de calor da probabilidade de cada urna u em função do número de bolas pretas n_B" loading="lazy"/>
+<img src="/img/informacao-e-divergencia_3.svg" alt="mapa em tons de cinza da probabilidade de cada urna u, nas linhas, para cada número de bolas pretas n_B de 0 a 10, nas colunas; a diagonal é a parte mais escura, e pontos vermelhos marcam a urna mais provável, sempre u igual a n_B" loading="lazy"/>
 
 </div>
 </div>
@@ -616,50 +557,14 @@ Na figura, a velocidade está cortada em 20 faixas, cada uma com 5% das corridas
 <details class="exercicio" markdown="1">
 <summary markdown="span">Exemplo 7</summary>
 
-Com 10 jogadas, $I(X; Y) = 1 - 0.408 = 0.592$ bit. A divergência entre a conjunta e o produto das marginais dá o mesmo valor, e a média das divergências entre posterior e prior também[^script_numeros]. Quanto mais jogadas, mais o número de 6 conta sobre o dado:
-
 <div class="two-column-section">
 <div class="two-column-row">
 <div class="two-column-column">
 <div class="left-column" markdown="1">
 
-```python
-from math import comb, log2
+Com 10 jogadas, $I(X; Y) = 1 - 0.408 = 0.592$ bit. A divergência entre a conjunta e o produto das marginais dá o mesmo valor, e a média das divergências entre posterior e prior também[^script_numeros]. Quanto mais jogadas, mais o número de 6 conta sobre o dado.
 
-import matplotlib.pyplot as plt
-
-seis = {"honesto": 1 / 6, "viciado": 1 / 2}  # chance de sair 6 em cada dado
-
-
-def entropia(ps):
-    return sum(p * log2(1 / p) for p in ps if p > 0)
-
-
-def informacao(N):
-    """H(X | Y) e I(X; Y), com X = qual dado e Y = número de 6 em N jogadas"""
-    P = {(x, n): comb(N, n) * p ** n * (1 - p) ** (N - n) / 2
-         for x, p in seis.items() for n in range(N + 1)}
-    P_n = [P["honesto", n] + P["viciado", n] for n in range(N + 1)]
-    H_X_dado_Y = entropia(P.values()) - entropia(P_n)  # regra da cadeia
-    return H_X_dado_Y, 1 - H_X_dado_Y  # H(X) = 1 bit
-
-
-Ns = [1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70, 100]
-H, I = zip(*[informacao(N) for N in Ns])
-for N, h, i in zip(Ns, H, I):
-    print(f"N = {N:3d}: H(X|Y) = {h:.3f}, I(X;Y) = {i:.3f}")
-
-plt.rcParams["font.size"] = 16
-fig, ax = plt.subplots(figsize=(7, 5))
-ax.axhline(1, color="gray", ls=":", label="$H(X)$")
-ax.plot(Ns, I, "o-", color="#c00", label="$I(X; Y)$")
-ax.plot(Ns, H, "s--", color="k", label=r"$H(X \mid Y)$")
-ax.set(xscale="log", xlabel="$N$ (jogadas)", ylabel="bits")
-ax.set_xticks([1, 10, 100], ["1", "10", "100"])
-ax.legend()
-fig.tight_layout()
-fig.savefig("informacao-e-divergencia_4.svg")
-```
+A informação mútua sobe de 0.09 bit com 1 jogada para 0.59 com 10 e 0.92 com 30, e encosta em $H(X) = 1$ bit com 100 jogadas. **A informação que as jogadas dão sobre o dado nunca passa da que a escolha do dado tem**[^script_informacao].
 
 </div>
 </div>
@@ -672,8 +577,6 @@ fig.savefig("informacao-e-divergencia_4.svg")
 </div>
 </div>
 </div>
-
-A informação mútua sobe de 0.09 bit com 1 jogada para 0.59 com 10 e 0.92 com 30, e encosta em $H(X) = 1$ bit com 100 jogadas. **A informação que as jogadas dão sobre o dado nunca passa da que a escolha do dado tem.**
 
 </details>
 
@@ -1046,56 +949,14 @@ O limitante vale para quaisquer $P$ e $Q$, e é útil entre gaussianas porque as
 <details class="exercicio" markdown="1">
 <summary markdown="span">Exemplo 11</summary>
 
-Seja $P = \mathcal{N}(0, 1)$ e $Q = \mathcal{N}(\mu, 1)$, com $\mu$ de 0 a 6. As duas KL valem $\mu^2 / 2$, a Jeffreys vale $\mu^2$, a JSD sai por integração numérica, e o limitante, da fórmula $\eqref{eq:jensen-shannon-e-limitada-por-5}$:
-
 <div class="two-column-section">
 <div class="two-column-row">
 <div class="two-column-column">
 <div class="left-column" markdown="1">
 
-```python
-# P = N(0,1), Q = N(mu,1): KL, Jeffreys, JSD (integração numérica) e o limitante softplus
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.integrate import quad
-from scipy.stats import norm
+Seja $P = \mathcal{N}(0, 1)$ e $Q = \mathcal{N}(\mu, 1)$, com $\mu$ de 0 a 6. As duas KL valem $\mu^2 / 2$, a Jeffreys vale $\mu^2$, a JSD sai por integração numérica, e o limitante, da fórmula $\eqref{eq:jensen-shannon-e-limitada-por-5}$.
 
-def jsd(mu):
-    # JSD = 1/2 KL(P||M) + 1/2 KL(Q||M), M = (P+Q)/2, em nats
-    p = lambda x: norm.pdf(x)
-    q = lambda x: norm.pdf(x, mu)
-    m = lambda x: 0.5 * (p(x) + q(x))
-    f = lambda x: 0.5 * (p(x) * np.log(p(x) / m(x)) + q(x) * np.log(q(x) / m(x)))
-    return quad(f, -12, mu + 12, limit=200)[0]
-
-def limitante(kl_pq, kl_qp):
-    # ln 2 - 1/2 softplus(-KL(P||Q)) - 1/2 softplus(-KL(Q||P))
-    return np.log(2) - 0.5 * np.log1p(np.exp(-kl_pq)) - 0.5 * np.log1p(np.exp(-kl_qp))
-
-mus = np.linspace(0, 6, 121)
-kl = mus**2 / 2                      # KL(P||Q) = KL(Q||P) = mu^2/2
-J = 2 * kl                           # Jeffreys (1946): soma das duas KL
-js = np.array([jsd(m) for m in mus])
-lim = limitante(kl, kl)
-assert np.all(js <= lim + 1e-9) and np.all(lim <= J / 4 + 1e-12)  # JSD <= limitante <= J/4 (Lin 1991)
-
-print("mu     KL      J       JSD     limit.  J/4     J/8     JSD/J")
-for m in [0.1, 0.5, 1.0, 2.0, 3.0, 6.0]:
-    i = np.argmin(abs(mus - m)); k = kl[i]
-    print(f"{m:4.1f} {k:7.4f} {J[i]:7.4f} {js[i]:7.4f} {lim[i]:7.4f} {J[i]/4:7.4f} {J[i]/8:7.4f} {js[i]/J[i]:7.4f}")
-print(f"ln 2 = {np.log(2):.4f}")
-
-plt.rcParams["font.size"] = 16
-fig, ax = plt.subplots(figsize=(7, 5))
-ax.plot(mus, kl, color="0.6", label=r"KL$(P\|Q)$")
-ax.plot(mus, J, color="k", label="Jeffreys (KL+KL)")
-ax.plot(mus, lim, "k--", label="limitante softplus")
-ax.plot(mus, js, color="#c00", lw=2.5, label="JSD (numérica)")
-ax.axhline(np.log(2), color="gray", lw=1, ls=":", label=r"$\ln 2$")
-ax.set_ylim(0, 2); ax.set_xlabel(r"$\mu$"); ax.set_ylabel("nats")
-ax.legend(fontsize=12); fig.tight_layout()
-fig.savefig("informacao-e-divergencia_6.svg")
-```
+Com $\mu = 1$, a JSD vale $0.1114$ e o limitante, $0.2191$. Com $\mu = 0.1$, a JSD vale $0.0012$ e o limitante, $0.0025$, o dobro. Com $\mu = 6$, a JSD vale $0.6893$ e o limitante, $0.6931$, enquanto a KL já está em $18$ e a Jeffreys em $36$[^script_divergencias].
 
 </div>
 </div>
@@ -1108,8 +969,6 @@ fig.savefig("informacao-e-divergencia_6.svg")
 </div>
 </div>
 </div>
-
-Com $\mu = 1$, a JSD vale $0.1114$ e o limitante, $0.2191$. Com $\mu = 0.1$, a JSD vale $0.0012$ e o limitante, $0.0025$, o dobro. Com $\mu = 6$, a JSD vale $0.6893$ e o limitante, $0.6931$, enquanto a KL já está em $18$ e a Jeffreys em $36$.
 
 </details>
 
@@ -1293,53 +1152,14 @@ A correlação de Pearson dos seis pontos é 0.95, e uma gaussiana com essa corr
 <details class="exercicio" markdown="1">
 <summary markdown="span">Exemplo 12</summary>
 
-Gaussianas bivariadas com $\rho$ de 0 a 0.95 e $n = 1000$, estimadas com o KSG e convertidas no $r$ de Linfoot:
-
 <div class="two-column-section">
 <div class="two-column-row">
 <div class="two-column-column">
 <div class="left-column" markdown="1">
 
-```python
-# KSG (algoritmo 1, k=3) contra a informação mútua exata da gaussiana bivariada
-import numpy as np, matplotlib.pyplot as plt
-from scipy.spatial import cKDTree
-from scipy.special import digamma
-from sklearn.feature_selection import mutual_info_regression
+Gaussianas bivariadas com $\rho$ de 0 a 0.95 e $n = 1000$, estimadas com o KSG e convertidas no $r$ de Linfoot.
 
-def ksg(x, y, k=3):
-    x, y = x / x.std(), y / y.std()  # mesma escala que a referência; a norma do máximo depende dela
-    n = len(x); xy = np.c_[x, y]
-    # distância (norma do máximo) ao k-ésimo vizinho; o 1o resultado é o próprio ponto
-    eps = cKDTree(xy).query(xy, k + 1, p=np.inf)[0][:, -1]
-    r = np.nextafter(eps, 0)  # contagem estrita: distância < eps
-    nx = cKDTree(x[:, None]).query_ball_point(x[:, None], r, p=np.inf, return_length=True) - 1
-    ny = cKDTree(y[:, None]).query_ball_point(y[:, None], r, p=np.inf, return_length=True) - 1
-    return digamma(k) + digamma(n) - np.mean(digamma(nx + 1) + digamma(ny + 1))
-
-rng = np.random.default_rng(0)
-n, rhos = 1000, np.round(np.arange(0, 0.951, 0.05), 2)
-I_ex, I_est = -0.5 * np.log(1 - rhos**2) + 0.0, []
-for rho in rhos:
-    x = rng.standard_normal(n); y = rho * x + np.sqrt(1 - rho**2) * rng.standard_normal(n)
-    I_est.append(ksg(x, y))
-    if rho == 0.5:  # conferência com a implementação de referência
-        sk = mutual_info_regression(x[:, None], y, n_neighbors=3, random_state=0)[0]
-        print(f"rho=0.5: KSG próprio {I_est[-1]:.4f}, scikit-learn {sk:.4f}")
-I_est = np.array(I_est)
-r_lin = np.sqrt(1 - np.exp(-2 * np.clip(I_est, 0, None)))  # Linfoot da estimativa
-for a, b, c, d in zip(rhos, I_ex, I_est, r_lin):
-    print(f"rho={a:.2f}  I_exata={b:.4f}  I_KSG={c:.4f}  r_Linfoot={d:.4f}")
-
-plt.rcParams["font.size"] = 16
-fig, ax = plt.subplots(figsize=(7, 5))
-ax.plot(rhos, I_ex, "k-", label="$I$ exata $= -\\frac{1}{2}\\ln(1-\\rho^2)$")
-ax.plot(rhos, I_est, "o", color="0.55", label="KSG, $k=3$, $n=1000$ (nats)")
-ax.plot(rhos, r_lin, "s", color="#c00", label="$r$ de Linfoot da estimativa")
-ax.plot(rhos, rhos, "k:", label="$r=\\rho$")
-ax.set_xlabel("$\\rho$ verdadeiro"); ax.legend(fontsize=11); fig.tight_layout()
-fig.savefig("informacao-e-divergencia_7.svg")
-```
+Com $\rho = 0.5$, o KSG dá $0.1470$ nats, igual ao do scikit-learn, contra $0.1438$ exatos. Com $\rho = 0.05$, a informação mútua exata é $0.0013$, a estimativa dá $0.0376$, e o $r$ de Linfoot sai $0.27$: o erro pequeno de $I$ vira um erro grande de $r$, como no item 3[^script_informacao_mutua].
 
 </div>
 </div>
@@ -1352,8 +1172,6 @@ fig.savefig("informacao-e-divergencia_7.svg")
 </div>
 </div>
 </div>
-
-Com $\rho = 0.5$, o KSG dá $0.1470$ nats, igual ao do scikit-learn, contra $0.1438$ exatos. Com $\rho = 0.05$, a informação mútua exata é $0.0013$, a estimativa dá $0.0376$, e o $r$ de Linfoot sai $0.27$: o erro pequeno de $I$ vira um erro grande de $r$, como no item 3.
 
 </details>
 
@@ -1584,60 +1402,14 @@ O custo cresce rápido. Em $t = 0$ o complexo tem todos os $2^p - 1$ subconjunto
 <details class="exercicio" markdown="1">
 <summary markdown="span">Exemplo 14</summary>
 
-Duas matrizes de correlação com 8 variáveis e 300 observações: em $P$, dois blocos de 4 variáveis movidos por dois fatores, com $\lvert r \rvert$ de pelo menos $0.752$ dentro de cada bloco e no máximo $0.090$ entre blocos; em $Q$, variáveis independentes, com $\lvert r \rvert$ até $0.123$:
-
 <div class="two-column-section">
 <div class="two-column-row">
 <div class="two-column-column">
 <div class="left-column" markdown="1">
 
-```python
-# Curvas de Euler de duas matrizes de correlação (8 variáveis) e a área entre elas.
-from itertools import combinations
-import numpy as np
-import matplotlib.pyplot as plt
+Duas matrizes de correlação com 8 variáveis e 300 observações: em $P$, dois blocos de 4 variáveis movidos por dois fatores, com $\lvert r \rvert$ de pelo menos $0.752$ dentro de cada bloco e no máximo $0.090$ entre blocos; em $Q$, variáveis independentes, com $\lvert r \rvert$ até $0.123$.
 
-rng = np.random.default_rng(7)
-n_obs, p = 300, 8
-# P: dois blocos de 4 variáveis movidos por dois fatores latentes (r esperado = 1/(1+0.25) = 0.8 dentro do bloco)
-f = rng.normal(size=(n_obs, 2))
-XP = np.repeat(f, 4, axis=1) + 0.5 * rng.normal(size=(n_obs, p))
-XQ = rng.normal(size=(n_obs, p))  # Q: variáveis independentes, sem estrutura
-RP, RQ = np.abs(np.corrcoef(XP.T)), np.abs(np.corrcoef(XQ.T))
-
-def contribuicoes(R):
-    # cada clique S com |S| >= 2 existe enquanto t <= min |r_ij| em S; contribui (-1)^(|S|-1)
-    return [(min(R[i, j] for i, j in combinations(S, 2)), (-1) ** (k - 1))
-            for k in range(2, p + 1) for S in combinations(range(p), k)]
-
-def chi(contrib, t):
-    return p + sum(s for v, s in contrib if v >= t)  # p vértices sempre presentes
-
-cP, cQ = contribuicoes(RP), contribuicoes(RQ)
-# chi é constante em cada intervalo (b_i, b_{i+1}] entre valores de corte consecutivos
-b = np.unique(np.clip([0.0, 1.0] + [v for v, _ in cP + cQ], 0, 1))
-area = sum((b1 - b0) * abs(chi(cP, b1) - chi(cQ, b1)) for b0, b1 in zip(b[:-1], b[1:]))
-t = np.linspace(0, 1, 2001)
-yP = np.array([chi(cP, x) for x in t]); yQ = np.array([chi(cQ, x) for x in t])
-riemann = np.mean(np.abs(yP - yQ))  # conferência numérica da integral em [0, 1]
-
-print(f"|r| intra-bloco em P: min {min(RP[i, j] for i, j in combinations(range(4), 2)):.3f}, "
-      f"max entre blocos {RP[:4, 4:].max():.3f}; max |r| em Q: {RQ[np.triu_indices(p, 1)].max():.3f}")
-print(f"chi_P(0) = {chi(cP, 0.0)}, chi_Q(0) = {chi(cQ, 0.0)}, chi_P(1) = {chi(cP, 1.0)}, chi_Q(1) = {chi(cQ, 1.0)}")
-print(f"chi_P(0.5) = {chi(cP, 0.5)}, chi_Q(0.5) = {chi(cQ, 0.5)}")
-print(f"area exata = {area:.4f}; Riemann (2001 pontos) = {riemann:.4f}")
-
-plt.rcParams["font.size"] = 16
-fig, ax = plt.subplots(figsize=(7, 5))
-ax.step(t, yP, where="post", color="k", label="P: dois blocos")
-ax.step(t, yQ, where="post", color="0.55", label="Q: sem estrutura")
-ax.fill_between(t, yP, yQ, step="post", alpha=0.2, color="#c00", label=f"área = {area:.2f}")
-ax.set_xlabel("limiar $t$ (aresta se $|r_{ij}| \\geq t$)")
-ax.set_ylabel(r"$\chi(t)$")
-ax.legend(loc="lower right")
-fig.tight_layout()
-fig.savefig("informacao-e-divergencia_8.svg")
-```
+Em $t = 0.5$, $\chi_P = 2$, os dois blocos cheios, e $\chi_Q = 8$, oito vértices isolados. A área entre as curvas é $4.2128$; uma soma de Riemann com 2001 pontos dá $4.2109$[^script_euler].
 
 </div>
 </div>
@@ -1650,8 +1422,6 @@ fig.savefig("informacao-e-divergencia_8.svg")
 </div>
 </div>
 </div>
-
-Em $t = 0.5$, $\chi_P = 2$, os dois blocos cheios, e $\chi_Q = 8$, oito vértices isolados. A área entre as curvas é $4.2128$; uma soma de Riemann com 2001 pontos dá $4.2109$.
 
 </details>
 
@@ -1672,6 +1442,11 @@ Em $t = 0.5$, $\chi_P = 2$, os dois blocos cheios, e $\chi_Q = 8$, oito vértice
 [^script_ksg_vies]: {% reference script_ksg_vies %}
 [^script_quantica]: {% reference script_quantica %}
 [^script_euler_checagens]: {% reference script_euler_checagens %}
+[^script_urnas]: {% reference script_urnas %}
+[^script_informacao]: {% reference script_informacao %}
+[^script_divergencias]: {% reference script_divergencias %}
+[^script_informacao_mutua]: {% reference script_informacao_mutua %}
+[^script_euler]: {% reference script_euler %}
 [^cover2006]: {% reference cover2006 %} Cap. 8 (entropia diferencial), seções 8.1 a 8.6.
 [^jeffreys1946]: {% reference jeffreys1946 %} Definição de J como a soma das duas KL, conferida em Lin (1991), eq. 2.2.
 [^lpc_yurdakul]: {% reference lpc_yurdakul %} Teorema 3.3 e conclusão.
