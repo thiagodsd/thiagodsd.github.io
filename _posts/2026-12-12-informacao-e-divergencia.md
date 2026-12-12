@@ -10,11 +10,17 @@ math: true
 
 Anotações sobre probabilidade, teoria da informação, divergências entre distribuições, estatística multivariada e um pouco de topologia.
 
-## probabilidade
+## unidimensional
 
-<p class="topico">probabilidade</p>
+<p class="topico">uma variável</p>
 
-### construção axiomática de kolmogorov
+Esta parte trata de variáveis aleatórias cujos valores são números: uma de cada vez, ou um par delas, como o dado escolhido e o número de 6. A parte [multidimensional](#multidimensional) refaz os mesmos objetos quando cada observação é um vetor.
+
+### probabilidade
+
+#### construção axiomática de kolmogorov
+
+Num dado, o espaço amostral (_sample space_) $\Omega$ é o conjunto dos resultados possíveis, $$\{1, 2, 3, 4, 5, 6\}$$, e um evento (_event_) é um subconjunto dele, como "deu par", $$\{2, 4, 6\}$$. Dois eventos são disjuntos quando não têm resultado em comum. A $\sigma$-álgebra (_sigma-algebra_) $\mathcal{A}$ é a coleção dos eventos que recebem probabilidade: ela contém $\Omega$, o complemento de cada evento seu e a união de qualquer sequência de eventos seus. Num conjunto finito, como o do dado, ela pode ser a coleção de todos os subconjuntos; a exigência só pesa em conjuntos infinitos, como a reta, em que dar probabilidade a todo subconjunto leva a contradições.
 
 Dados eventos $A_1, A_2, \dots ,A_n \in \mathcal{A}$, disjuntos, em que $\mathcal{A}$ é uma $\sigma$-álgebra do conjunto $\Omega$, denotando $P(A_i)$ a probabilidade de $A_i$, segue uma função $P$ definida em $\mathcal{A}$ satisfazendo
 
@@ -38,13 +44,13 @@ P5. $A_n \uparrow A \Rightarrow P(A_n) \uparrow P(A)$ e $A_n \downarrow A \Right
 
 <br/>
 
-### probabilidade condicional
+#### probabilidade condicional
 
 A probabilidade condicional do evento $A$ dada observação de $B$ pode ser definida como
 
 $$P(A  \mid  B) = \frac{P(A \cap B)}{P(B)} \label{eq:probabilidade-condicional-1} $$
 
-expressando um resultado intuitivo. Em $n$ ensaios, com $n_{AB}$ ocorrências de $A$ e $B$ juntos e $n_B$ ocorrências de $B$, as frequências $n_{AB}/n$ e $n_B/n$ tendem a $P(A \cap B)$ e $P(B)$ quando $n \to \infty$, e o $n$ se cancela na razão:
+A definição tem uma leitura por frequências. Em $n$ ensaios, com $n_{AB}$ ocorrências de $A$ e $B$ juntos e $n_B$ ocorrências de $B$, as frequências $n_{AB}/n$ e $n_B/n$ tendem a $P(A \cap B)$ e $P(B)$ quando $n \to \infty$, e o $n$ se cancela na razão:
 
 $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} \approx \frac{n_{AB}/n}{n_B/n} = \frac{n_{AB}}{n_B} \label{eq:probabilidade-condicional-2} $$
 
@@ -69,7 +75,7 @@ $$\boxed{P(B) = \sum_i P(A_i \cap B) = \sum_i P(A_i)P(B \mid A_i)} \label{eq:pro
 
 <br/>
 
-### fórmula de bayes
+#### fórmula de bayes
 
 Combinando os resultados anteriores segue a fórmula de Bayes
 
@@ -100,16 +106,16 @@ Definindo o estado de saúde de uma pessoa como
 + $d=1$ a pessoa tem a doença $D$
 + $d=0$ a pessoa não tem a doença $D$
 
-sabendo que um teste $T$ possui 95% de acurácia para detectar a doença em pacientes que de fato possuem a doença $D$, e que esse mesmo teste possui 95% de acurácia para detectar que pacientes saudáveis não possuem a doença $D$.
+Um teste $T$ acerta 95% dos doentes, a _sensitivity_ (sensibilidade), e 95% dos saudáveis, a _specificity_ (especificidade).
 
-Se apenas 1% da população mundial possui a doença $D$, qual a chance de alguém obter positivo no teste $T$ e realmente ter a doença $D$?
+Se 1% da população tem a doença $D$, qual a probabilidade de quem testou positivo estar doente?
 
 Denotando por
 
 + $t=1$ o resultado do teste sendo positivo
 + $t=0$ o resultado do teste sendo negativo
 
-seguem das informações de acurácia do teste que
+seguem da sensibilidade e da especificidade que
 
 + $P(t=1  \mid  d=1) = 0.95$
 + $P(t=0  \mid  d=1) = 0.05$
@@ -124,6 +130,8 @@ e das informações da população mundial segue que
 então a fórmula de Bayes mostra que
 
 $$P(d=1  \mid  t=1) = \frac{P(t=1 \mid d=1)P(d=1)}{P(t=1 \mid d=1)P(d=1)+P(t=1 \mid d=0)P(d=0)} = 0.16 \label{eq:formula-de-bayes-3} $$
+
+Em 10 000 pessoas, 100 estão doentes, e 95 delas testam positivo. Das 9 900 saudáveis, 495 testam positivo. Dos 590 positivos, só 95 estão doentes: 16%. O teste é bom, mas a doença é rara, e os falsos positivos dos saudáveis superam os verdadeiros positivos.
 
 </details>
 
@@ -142,6 +150,8 @@ Pela fórmula de Bayes
 
 $$P(u  \mid  n_B, N) = \frac{P(n_B  \mid  u, N)P(u  \mid  N)}{P(n_B  \mid  N)}. \label{eq:formula-de-bayes-4} $$
 
+Cada termo tem um nome, e os de uso são os ingleses. $P(u \mid N)$ é a _prior_, a crença sobre a urna antes dos sorteios. $P(n_B \mid u, N)$ é a _likelihood_ (verossimilhança), a probabilidade dos dados se a urna fosse $u$. $P(u \mid n_B, N)$ é a _posterior_, a crença depois dos sorteios. $P(n_B \mid N)$ é a _evidence_, a probabilidade dos dados somada sobre todas as urnas; ela não depende de $u$ e só normaliza a posterior para que some 1.
+
 $P(n_B  \mid  u, N)$ é a probabilidade de se obter $n_B$ bolas pretas dado que $N$ sorteios foram realizados na urna $u$. 
 A probabilidade de sortear uma bola preta, na urna $u$, em um sorteio único é $$\frac{u}{10}$$ enquanto a probabilidade da bola sorteada não ser preta é $$\left(1 - \frac{u}{10} \right).$$
 
@@ -153,9 +163,9 @@ Como a ordem não importa, segue que
 
 $$P(n_B  \mid  u, N) = \frac{N!}{n_B!(N-n_B)!}\left( \frac{u}{10} \right)^{n_B}\left(1 - \frac{u}{10} \right)^{N-n_B}. \label{eq:formula-de-bayes-6} $$
 
-$P(u  \mid  N)$ é a probabilidade de escolher a urna $u$ - que essencialmente não depende de N, portanto $$P(u  \mid  N)=P(u)=\frac{1}{11}.$$
+$P(u  \mid  N)$ é a probabilidade de escolher a urna $u$, que não depende de $N$; portanto $$P(u  \mid  N)=P(u)=\frac{1}{11}.$$
 
-$P(n_B  \mid  N)$ é a probabilidade marginal de $n_B$ - eventualmente chamada de _evidência_, uma vez que depende das informações dadas. Reescrevendo a evidência usando as _regra do produto_ e _regra da soma_:
+$P(n_B  \mid  N)$ é a _evidence_, a probabilidade marginal de $n_B$. Reescrevendo a _evidence_ com a regra da soma, $P(a) = \sum_b P(a, b)$, e a regra do produto, $P(a, b) = P(b) P(a \mid b)$:
 
 $$P(n_B  \mid  N) = \sum_{u} P(n_B, u  \mid  N) = \sum_{u} P(n_B  \mid  u, N)P(u  \mid  N). \label{eq:formula-de-bayes-7} $$
 
@@ -186,9 +196,7 @@ Com $N = 10$ sorteios e $n_B = 6$ bolas pretas, a urna mais provável é a $u = 
 
 </details>
 
-## teoria da informação
-
-<p class="topico">informação</p>
+### informação
 
 Jogar um dado honesto envolve três coisas: a face que saiu, as faces possíveis, de 1 a 6, e a chance de 1/6 de cada uma. Um ensemble $X$ é essa tripla, $$(x, \mathcal{A}_X, \mathcal{P}_X)$$, em que:
 
@@ -196,7 +204,7 @@ Jogar um dado honesto envolve três coisas: a face que saiu, as faces possíveis
 - $$\mathcal{A}_X = \{a_1, \dots, a_I\}$$ é o conjunto dos valores possíveis (o $$\mathcal{A}$$ é de _alfabeto_);
 - $$\mathcal{P}_X = \{p_1, \dots, p_I\}$$ são as probabilidades, com $P(x = a_i) = p_i$, $p_i \geq 0$ e soma 1.
 
-A tripla separa três coisas que o dia a dia mistura: a variável, o valor que ela assume e a afirmação de que ela assumiu esse valor. Daqui em diante, $P(x)$ abrevia $P(x = a_i)$, como no MacKay[^mackay].
+A notação do MacKay distingue a variável, o valor $a_i$ que ela pode assumir e o evento $x = a_i$, e $P(x = a_i)$ é a probabilidade desse evento. Daqui em diante, $P(x)$ abrevia $P(x = a_i)$, como no MacKay[^mackay].
 
 Um ensemble conjunto $XY$ tem como resultado o par ordenado $(x, y)$, com $x \in \mathcal{A}_X$ e $y \in \mathcal{A}_Y$, e probabilidade conjunta $P(x, y)$. As duas variáveis não precisam ser independentes. A marginal e a condicional saem da conjunta como na seção de [probabilidade condicional](#probabilidade-condicional):
 
@@ -213,22 +221,26 @@ em que $p_x$ é a chance de sair 6 no dado $x$: 1/6 no honesto e 1/2 no viciado.
 
 </details>
 
-### conteúdo de informação e entropia
+#### conteúdo de informação e entropia
 
-Saber que o dado honesto deu 6 informa mais do que saber que ele deu um número par, porque o 6 é mais raro. Uma função $h$ da probabilidade $p = P(x)$ que meça quanto um resultado informa precisa de quatro propriedades:
+Saber que o dado honesto deu 6 informa mais do que saber que ele deu um número par, porque o 6 sai uma vez em 6, e um par sai uma vez em 2. A medida construída abaixo dará 2.58 bits ao 6 e 1 bit ao par. Uma função $h$ da probabilidade $p = P(x)$ que meça quanto um resultado informa precisa de quatro propriedades:
 
 1. um resultado certo não informa nada: $h(1) = 0$;
 2. quanto mais raro o resultado, mais ele informa: $h$ decresce com $p$;
 3. dois resultados independentes informam a soma do que cada um informa: $h(pq) = h(p) + h(q)$;
 4. $h$ é contínua.
 
-A terceira decide. Com $g(t) = h(e^{-t})$, ela vira $g(s + t) = g(s) + g(t)$, e a única função contínua com essa propriedade é $g(t) = c\,t$, pela [equação funcional de Cauchy][w_cauchy]. Voltando para $p = e^{-t}$:
+Dois dados honestos jogados juntos dão o par (6, 6) com probabilidade $1/36$. Saber o par deve informar o mesmo que saber as duas faces, e a propriedade 3 exige $h(1/36) = h(1/6) + h(1/6)$. Probabilidades de eventos independentes se multiplicam, e informações devem se somar. A função que transforma produto em soma é o logaritmo, e é a propriedade 3 que obriga $h$ a ser um logaritmo; as outras três só fixam o sinal e descartam funções patológicas.
+
+A prova usa o expoente. Toda probabilidade $p \in (0, 1]$ se escreve como $p = e^{-t}$, com $t = \ln(1/p) \geq 0$, e um produto $pq$ vira a soma dos expoentes, $e^{-(s + t)}$. Definindo $g(t) = h(e^{-t})$, a propriedade 3 vira $g(s + t) = g(s) + g(t)$. Pela [equação funcional de Cauchy][w_cauchy], a única função contínua com essa propriedade é $g(t) = c\,t$. Voltando para $p = e^{-t}$:
 
 $$h(p) = -c \ln p = c \ln \frac{1}{p} \label{eq:conteudo-de-informacao-1} $$
 
-em que $c > 0$, porque $h$ decresce. Escolher $c$ é escolher a unidade. Com $c = 1/\ln 2$ sai o conteúdo de informação de Shannon, em _bits_:
+em que $c > 0$, porque $h$ decresce. Escolher $c$ é escolher a unidade. Com $c = 1/\ln 2$, uma moeda honesta, $p = 1/2$, vale exatamente 1, a unidade é o _bit_, e sai o conteúdo de informação de Shannon:
 
 $$h(x) = \log_2 \frac{1}{P(x)} \label{eq:conteudo-de-informacao-3} $$
+
+O conteúdo de informação também se chama surpresa; na literatura em inglês, _surprisal_ ou _self-information_.
 
 Uma moeda honesta vale 1 bit, e um resultado com probabilidade 1/1024 vale 10 bits[^shannon]. Com $c = 1$ a unidade é o _nat_, e 1 nat vale $1/\ln 2 = 1.443$ bit.
 
@@ -252,12 +264,14 @@ O zero acontece só quando um resultado é certo, e o máximo só quando todos o
 O dado honesto está no máximo, $\log_2 6 = 2.58$ bits. O viciado, que concentra metade da probabilidade no 6, fica em 2.16 bits.
 {: .ilustracao}
 
-A média tem uma leitura operacional. Descobrir o resultado com perguntas de sim ou não é o mesmo que escrevê-lo num código binário, e o melhor esquema de perguntas gasta, em média, entre $H$ e $H + 1$ perguntas[^cover_20q]. Uma pergunta rende no máximo 1 bit, e só rende 1 bit quando as duas respostas são igualmente prováveis.
+Quantas perguntas de sim ou não são precisas, em média, para descobrir a face de um dado? Cada resposta é um dígito binário, e a sequência de respostas que leva a uma face é uma palavra de código para ela. O melhor esquema de perguntas gasta, em média, entre $H$ e $H + 1$ perguntas[^cover_20q]. Uma pergunta rende no máximo 1 bit, e só rende 1 bit quando as duas respostas são igualmente prováveis.
 
-Com o dado honesto, o melhor esquema separa primeiro {1, 2} das outras quatro faces. Duas faces saem em 2 perguntas e quatro em 3, e a média é $(2 \cdot 2 + 4 \cdot 3)/6 = 2.67$ perguntas, contra $H = 2.58$ bits.
+Com o dado honesto, um esquema ótimo separa primeiro {1, 2} das outras quatro faces. Duas faces saem em 2 perguntas e quatro em 3, e a média é $(2 \cdot 2 + 4 \cdot 3)/6 = 2.67$ perguntas, contra $H = 2.58$ bits. Separar 3 contra 3 na primeira pergunta dá a mesma média; a diferença de 0.08 vem de que 6 faces não se dividem ao meio em todas as perguntas.
 {: .ilustracao}
 
-A fórmula é a da mecânica estatística. Em nats, $k_B H$ é a entropia de Gibbs, $S = -k_B \sum_i p_i \ln p_i$, com $p_i$ a probabilidade de cada microestado. Com $W$ microestados igualmente prováveis, ela vira a de Boltzmann, $S = k_B \ln W$, que é o teto $\log \lvert \mathcal{A}_X \rvert$ da caixa acima. O nome veio dessa semelhança[^wiki_entropia_termo].
+A fórmula $\eqref{eq:entropia-1}$ já existia na mecânica estatística. Em nats, $k_B H$ é a entropia de Gibbs, $S = -k_B \sum_i p_i \ln p_i$, em que $p_i$ é a probabilidade de cada microestado e $k_B$ é a constante de Boltzmann. Com $W$ microestados igualmente prováveis, ela vira a entropia de Boltzmann, $S = k_B \ln W$, que é o teto da $\eqref{eq:entropia-2}$ com $W$ no lugar de $\lvert \mathcal{A}_X \rvert$[^wiki_entropia_termo].
+
+Shannon chamou a sua medida de entropia por causa dessa semelhança de fórmula, e diz isso no artigo de 1948[^shannon]. Uma história mais conhecida atribui o nome a [John von Neumann][w_vonneumann_p], que teria dito a Shannon que usasse "entropia" porque "ninguém sabe o que a entropia realmente é, então num debate você sempre leva vantagem"; ela vem de um relato de Myron Tribus, de 1971[^tribus1971]. Numa entrevista publicada em 1984, Shannon disse ter certeza de que a conversa não aconteceu entre ele e von Neumann[^price1984].
 
 Num target de classificação binária, a entropia é a entropia binária
 
@@ -301,7 +315,7 @@ As corridas de táxi de Nova York de janeiro a junho de 2016, uma base pública 
 
 </details>
 
-### entropia conjunta e condicional
+#### entropia conjunta e condicional
 
 A entropia conjunta de $X$ e $Y$ é a entropia do ensemble conjunto,
 
@@ -324,7 +338,7 @@ Em palavras, a incerteza do par é a de uma variável mais a que sobra da outra.
 <details class="exercicio" markdown="1">
 <summary markdown="span">Exemplo 5</summary>
 
-Com 10 jogadas, o script dá $H(X, Y) = 3.463$ e $H(Y) = 3.055$ bits. Pela regra da cadeia, $H(X \mid Y) = 3.463 - 3.055 = 0.408$ bit: as 10 jogadas derrubam a incerteza sobre o dado de 1 bit para 0.41, em média.
+Volta o Exemplo 4: um dado escolhido ao acaso entre o honesto e o viciado, e 10 jogadas. A escolha vale $H(X) = 1$ bit. A conta dá $H(X, Y) = 3.463$ e $H(Y) = 3.055$ bits[^script_numeros]. Pela regra da cadeia, $H(X \mid Y) = 3.463 - 3.055 = 0.408$ bit: as 10 jogadas derrubam a incerteza sobre o dado de 1 bit para 0.41, em média.
 
 Para cada resultado, a queda é outra. Com nenhum 6, $H(X \mid n = 0) = 0.05$ bit: o dado é quase com certeza o honesto. Com três 6, $H(X \mid n = 3) = 0.99$ bit, porque três 6 em 10 são plausíveis nos dois dados. Com cinco 6, $H(X \mid n = 5) = 0.29$ bit, e o viciado tem 95% de chance.
 
@@ -368,35 +382,87 @@ porque a linha 4, que zera a incerteza, compensa a linha 3. A prova de que a mé
 
 </details>
 
-Com o dado honesto isso não acontece, porque a incerteza sobre a face já está no máximo. Com o viciado acontece. A face dele tem entropia de 2.16 bits, porque o 6 sai metade das vezes. Saber que não deu 6 deixa as faces 1 a 5 igualmente prováveis, e a incerteza sobe para $\log_2 5 = 2.32$ bits. Na média, porém, ela cai para 1.16 bit, porque na outra metade das vezes sai 6 e a incerteza vai a zero.
+Um exemplo menor, com um dado só. A variável $X$ é a face, e a variável observada $Y$ diz se saiu 6 ou não. No viciado, $H(X) = 2.16$ bits. Saber que não saiu 6 deixa as faces 1 a 5 igualmente prováveis, e a incerteza sobe para $\log_2 5 = 2.32$ bits; saber que saiu 6 a zera. Cada caso ocorre metade das vezes, e a média é $H(X \mid Y) = 1.16$ bit, abaixo de 2.16. No honesto, saber que não saiu 6 deixa 2.32 bits, abaixo dos 2.58 iniciais: a incerteza do honesto já está no máximo e não tem como subir.
 {: .ilustracao}
 
 ### divergência KL e informação mútua
 
-O [conteúdo de informação](#conteúdo-de-informação-e-entropia) de um resultado, $\log_2 \frac{1}{P(x)}$, depende do modelo que dá a probabilidade. Se os dados vêm de $P$ e cada resultado é medido com outro modelo, $Q$, o conteúdo médio passa a ser
+O dado viciado dá 6 metade das vezes. Quem acha que o dado é honesto dá 1/6 a cada face. Para essa pessoa, cada 6 tem surpresa $\log_2 6 = 2.58$ bits, mas a surpresa de um 6 para quem conhece o dado é $\log_2 2 = 1$ bit: ela se surpreende demais com a face mais comum.
 
-$$\sum_x P(x) \log_2 \frac{1}{Q(x)} \label{eq:divergencia-de-kullback-4} $$
+A [surpresa](#conteúdo-de-informação-e-entropia) $\log_2 \frac{1}{P(x)}$ depende da distribuição que dá a probabilidade, e duas distribuições entram na conta. A verdadeira, $P$, decide quantas vezes cada resultado aparece. O modelo, $Q$, decide a surpresa atribuída a cada resultado. A surpresa média de quem usa $Q$ diante de dados de $P$ é a entropia cruzada, a _cross-entropy_:
 
-Medido com o próprio $P$, o conteúdo médio é a entropia $H(P)$. A diferença entre os dois é **o que se paga, em média, por usar o modelo errado**:
+$$H(P, Q) = \sum_x P(x) \log_2 \frac{1}{Q(x)} \label{eq:divergencia-de-kullback-4} $$
+
+Com o viciado no papel de $P$ e o honesto no de $Q$, toda face custa 2.58 bits, e $H(P, Q) = 2.58$ bits. Quem conhece o dado paga em média a entropia do viciado, $H(P) = 2.16$ bits. A diferença entre os dois é **o que se paga, em média, por usar o modelo errado**:
 
 $$\sum_x P(x) \log_2 \frac{1}{Q(x)} - \sum_x P(x) \log_2 \frac{1}{P(x)} = \sum_x P(x) \log_2 \frac{P(x)}{Q(x)} \label{eq:divergencia-de-kullback-5} $$
 
-Esse excesso é a entropia relativa, ou [divergência de Kullback-Leibler][w_kl] (KL), entre duas distribuições $P$ e $Q$ sobre o mesmo alfabeto. [Solomon Kullback][w_kullback] e [Richard Leibler][w_leibler], criptoanalistas do governo americano que fizeram carreira na NSA (_National Security Agency_), a definiram em 1951 como a informação média que uma observação dá para decidir entre duas hipóteses[^kullback1951]:
+Esse excesso é a entropia relativa (_relative entropy_), ou [divergência de Kullback-Leibler][w_kl] (KL), entre duas distribuições $P$ e $Q$ sobre o mesmo alfabeto:
 
 $$D_{KL}(P \Vert Q) = \sum_x P(x) \log_2 \frac{P(x)}{Q(x)} \label{eq:divergencia-de-kullback-1} $$
 
+Com o dado, $D_{KL}(\text{viciado} \Vert \text{honesto}) = 2.58 - 2.16 = 0.42$ bit.
+
+Cada parcela da soma, $\log_2 \frac{P(x)}{Q(x)}$, tem uma leitura própria. Ela é o logaritmo da razão de verossimilhança (_log-likelihood ratio_) entre as hipóteses "os dados vêm de $P$" e "os dados vêm de $Q$" diante do resultado $x$: quantos bits de evidência $x$ dá a favor de $P$. A KL é a média dessa evidência quando os dados vêm de fato de $P$. [Solomon Kullback][w_kullback] e [Richard Leibler][w_leibler], criptoanalistas do governo americano que fizeram carreira na NSA (_National Security Agency_), a definiram em 1951 com essa leitura, como a informação média por observação para discriminar entre duas hipóteses[^kullback1951]. As duas leituras, bits a mais e evidência média, são a mesma conta, porque $\log_2 \frac{1}{Q(x)} - \log_2 \frac{1}{P(x)} = \log_2 \frac{P(x)}{Q(x)}$.
+
 Em compressão, a leitura é literal: um código com palavras de $\log_2 \frac{1}{Q(x)}$ bits, montado para $Q$, gasta em média $H(P) + D_{KL}(P \Vert Q)$ bits por símbolo de $P$; arredondando as palavras para bits inteiros, gasta menos de 1 bit além disso[^cover_kl].
 
-Num target binário com 10% de positivos, a entropia vale 0.47 bit. Um modelo que dá 50% a cada classe mede cada rótulo com 1 bit, e o excesso é $D_{KL} = 1 - 0.47 = 0.53$ bit por exemplo.
+O código de Huffman montado para o dado viciado dá 1 bit ao 6, 3 bits a três faces e 4 bits às outras duas, e gasta em média 2.20 bits por jogada do viciado, contra a entropia de 2.16. Usado no dado honesto, o mesmo código gasta 3.00 bits por jogada, contra os 2.67 do melhor código para o honesto e os 2.58 da entropia dele. Com palavras de $\log_2 \frac{1}{Q(x)}$ bits, sem arredondar, o gasto seria exatamente $H(\text{honesto})$ $+ D_{KL}(\text{honesto} \Vert \text{viciado})$ $= 2.58 + 0.35 = 2.93$ bits[^script_ilustracoes].
 {: .ilustracao}
 
-**Nenhum modelo mede os dados de $P$, em média, com menos bits que o próprio $P$.** Essa é a [desigualdade de Gibbs][w_gibbs], que o MacKay diz ser provavelmente a mais importante do livro:
+<div class="ilustracao" markdown="1">
+
+Num target binário com 10% de positivos, quem conhece a proporção paga 3.32 bits por positivo e 0.15 bit por negativo, e a média é a entropia, 0.47 bit. Um modelo que dá 50% a cada classe paga 1 bit por rótulo, qualquer que seja ele.
+
+<br/>
+
+| | positivo (10%) | negativo (90%) | média |
+|:--|:--|:--|:--|
+| surpresa com $P$ (10%) | 3.32 bits | 0.15 bit | $H(P) = 0.47$ bit |
+| surpresa com $Q$ (50%) | 1 bit | 1 bit | $H(P, Q) = 1$ bit |
+| diferença ponderada | $0.1 \times (1 - 3.32) = -0.23$ | $0.9 \times (1 - 0.15) = 0.76$ | $D_{KL} = 0.53$ bit |
+
+<br/>
+
+O modelo meio a meio ganha 2.32 bits em cada positivo, porque se surpreende menos com eles, e perde 0.85 bit em cada negativo. Os negativos são 9 vezes mais frequentes, e o saldo é uma perda de 0.53 bit por exemplo.
+
+Em nats, essas médias são a _log loss_ de um classificador que prevê sempre a mesma probabilidade. O modelo de 50% tem _log loss_ $\ln 2 = 0.693$; o de 10% tem 0.325, a entropia do target em nats, e nenhum valor constante faz melhor. A KL é a diferença entre a _log loss_ do modelo e esse piso.
+
+</div>
+
+<details class="exercicio" markdown="1">
+<summary markdown="span">Ilustração 2</summary>
+
+<div class="two-column-section">
+<div class="two-column-row">
+<div class="two-column-column">
+<div class="left-column" markdown="1">
+
+A figura mostra a _log loss_ média de todos os modelos constantes: a cross-entropy $H(p, q)$, em bits, contra a probabilidade $q$ que o modelo dá ao positivo, com 10% de positivos nos dados. O mínimo, 0.47 bit, fica em $q = 0.1$, a proporção verdadeira, e a altura de cada barra vermelha até a curva é a $D_{KL}$ daquele $q$.
+
+A curva sobe mais depressa à esquerda do mínimo que à direita. Dar 1% aos positivos custa 0.21 bit de KL, e dar 30% custa 0.17, embora 30% esteja mais longe de 10% que 1%. Subestimar a classe rara é mais caro, porque cada positivo passa a custar $\log_2 100 = 6.64$ bits[^script_ilustracoes].
+
+</div>
+</div>
+<div class="two-column-column">
+<div class="right-column" markdown="1">
+
+<img src="/img/informacao-e-divergencia_23.svg" alt="curva preta da log loss média em bits contra a probabilidade q que o modelo dá ao positivo, de 0 a 0.8, com mínimo 0.47 em q igual a 0.1 marcado em vermelho; linha pontilhada cinza no mínimo; barras verticais vermelhas da linha até a curva, com KL de 0.21 em q igual a 0.01, 0.17 em 0.3 e 0.53 em 0.5" loading="lazy"/>
+
+</div>
+</div>
+</div>
+</div>
+
+</details>
+
+Na tabela do target binário, o modelo errado pagou menos que o certo nos positivos: 1 bit contra 3.32. Um modelo pode ganhar em alguns resultados, desde que dê a eles mais probabilidade que $P$. As probabilidades somam 1, e o que sobra para os outros resultados é menos probabilidade, logo mais surpresa. A [desigualdade de Gibbs][w_gibbs] diz que essa troca nunca compensa na média ponderada por $P$:
 
 $$\boxed{D_{KL}(P \Vert Q) \geq 0} \label{eq:divergencia-de-kullback-2} $$
 
-com igualdade só quando $P = Q$.
+com igualdade só quando $Q = P$. Em palavras: **a cross-entropy $H(P, Q)$ nunca fica abaixo da entropia $H(P)$, e o único modelo que a atinge é o próprio $P$**. Minimizar a _log loss_ empurra $Q$ em direção a $P$, porque só a KL depende do modelo, e o mínimo dela está em $Q = P$. O MacKay a chama de provavelmente a desigualdade mais importante do livro[^mackay]. Ela prova o teto da entropia e $I(X; Y) \geq 0$.
 
-A prova sai de $\ln t \leq t - 1$, que vale para todo $t > 0$, com igualdade só em $t = 1$: a reta $t - 1$ é a tangente do logaritmo em $t = 1$, e o logaritmo, côncavo, fica abaixo de todas as suas tangentes. Somando sobre os $x$ com $P(x) > 0$:
+A prova sai de $\ln t \leq t - 1$, que vale para todo $t > 0$, com igualdade só em $t = 1$: a reta $t - 1$ é a tangente do logaritmo em $t = 1$, e o logaritmo, côncavo, fica abaixo de todas as suas tangentes (uma função é côncava quando o gráfico fica acima de toda corda entre dois pontos dele; convexa, quando fica abaixo). Somando sobre os $x$ com $P(x) > 0$:
 
 $$
 \begin{aligned}
@@ -410,15 +476,15 @@ A desigualdade de Gibbs prova o teto da entropia. Com $U$ a distribuição unifo
 
 $$H(X) = \log_2 \lvert \mathcal{A}_X \rvert - D_{KL}(P \Vert U) \leq \log_2 \lvert \mathcal{A}_X \rvert \label{eq:divergencia-de-kullback-6} $$
 
-com igualdade só na uniforme[^cover_kl]. A entropia é o teto menos a distância até a uniforme.
+com igualdade só na uniforme[^cover_kl]. A entropia é o teto menos a divergência até a uniforme.
 
 **A divergência não é simétrica** e, por isso, não é uma distância: $D_{KL}(Q \Vert P)$ mede dados de $Q$ com o modelo $P$, outra pergunta.
 
-No target binário, a inversa vale 0.74 bit. Com os dois dados, $D_{KL}(\text{honesto} \Vert \text{viciado}) = 0.35$ bit e $D_{KL}(\text{viciado} \Vert \text{honesto}) = 0.42$ bit. Um dado adulterado, com dois 6 e nenhum 1, mostra o caso extremo. O honesto tira 1 uma vez em 6, e o adulterado diz que isso é impossível, então $D_{KL}(\text{honesto} \Vert \text{adulterado})$ é infinita: **um resultado que o modelo dá como impossível tem conteúdo de informação infinito**. A inversa vale 0.33 bit.
+No target binário, trocar os papéis muda o número: se os rótulos viessem meio a meio e o modelo dissesse 10% de positivos, o excesso seria $D_{KL} = 0.74$ bit, e não 0.53. Com os dois dados, $D_{KL}(\text{honesto} \Vert \text{viciado}) = 0.35$ bit e $D_{KL}(\text{viciado} \Vert \text{honesto}) = 0.42$ bit. Um dado adulterado, com dois 6 e nenhum 1, mostra o caso extremo. O honesto tira 1 uma vez em 6, e o adulterado diz que isso é impossível, então $D_{KL}(\text{honesto} \Vert \text{adulterado})$ é infinita: **um resultado que o modelo dá como impossível tem conteúdo de informação infinito**. A inversa vale 0.33 bit.
 {: .ilustracao}
 
 <details class="exercicio" markdown="1">
-<summary markdown="span">Ilustração 2</summary>
+<summary markdown="span">Ilustração 3</summary>
 
 <div class="two-column-section">
 <div class="two-column-row">
@@ -456,7 +522,35 @@ No táxi, a hora do embarque dá $D_{KL}(\text{útil} \Vert \text{fds}) = 0.16$ 
 </details>
 
 <details class="exercicio" markdown="1">
-<summary markdown="span">Ilustração 3</summary>
+<summary markdown="span">Ilustração 4</summary>
+
+<div class="two-column-section">
+<div class="two-column-row">
+<div class="two-column-column">
+<div class="left-column" markdown="1">
+
+A leitura da KL como evidência média vira um desenho. Rola-se o dado honesto, e a cada jogada soma-se $\log_2 \frac{P_\text{honesto}(x)}{P_\text{viciado}(x)}$: 0.74 bit quando sai de 1 a 5, e $-1.58$ bit quando sai 6. A soma é a evidência acumulada a favor de "honesto". Cada trajetória cinza é um sorteio de 100 jogadas. Elas tremem, mas sobem em média com a inclinação $D_{KL}(\text{honesto} \Vert \text{viciado}) = 0.35$ bit por jogada, a reta vermelha (a média das 20 trajetórias deu 0.39). Juntar 10 bits, uma razão de 1024 para 1, leva em média 28.6 jogadas.
+
+Com os dados do viciado e a evidência a favor de "viciado", a inclinação é $D_{KL}(\text{viciado} \Vert \text{honesto}) = 0.42$ bit, e os 10 bits chegam em 23.6 jogadas. **A assimetria da KL é a diferença entre essas duas inclinações.** Com dados do viciado, a evidência cresce mais depressa, porque cada 6 dá 1.58 bit e o 6 sai metade das vezes.
+
+Cover e Thomas tiram dessa taxa o lema de Chernoff-Stein: fixando em no máximo $\varepsilon$ a chance de rejeitar $P$ quando ela é verdadeira, a menor chance de aceitar $P$ quando os dados vêm de $Q$ cai como $2^{-n D_{KL}(P \Vert Q)}$, com $n$ observações[^cover_stein][^script_ilustracoes].
+
+</div>
+</div>
+<div class="two-column-column">
+<div class="right-column" markdown="1">
+
+<img src="/img/informacao-e-divergencia_22.svg" alt="dois painéis de evidência acumulada em bits contra o número de jogadas, de 0 a 100; em cima, com dados do dado honesto, 20 trajetórias cinza sobem tremendo em torno de uma reta vermelha de inclinação 0.35 bit por jogada; embaixo, com dados do viciado, as trajetórias sobem em torno de uma reta vermelha mais inclinada, 0.42 bit; uma linha pontilhada marca 10 bits" loading="lazy"/>
+
+</div>
+</div>
+</div>
+</div>
+
+</details>
+
+<details class="exercicio" markdown="1">
+<summary markdown="span">Ilustração 5</summary>
 
 <div class="two-column-section">
 <div class="two-column-row">
@@ -468,9 +562,9 @@ Quando o modelo é mais simples que os dados, minimizar cada direção dá um mo
 1. minimizando $D_{KL}(P \Vert Q)$, sai $\mathcal{N}(0, 2.09^2)$, a gaussiana com a média e a variância de $P$. Os pesos são de $P$, e onde $P$ tem massa e $Q$ dá densidade baixa, a parcela explode; $Q$ se espalha para cobrir as duas corcovas, mesmo pondo massa no vale;
 2. minimizando $D_{KL}(Q \Vert P)$, sai $\mathcal{N}(2.00, 0.61^2)$, sobre uma corcova só. Agora os pesos são de $Q$: pôr massa no vale, onde $p(0) = 0.0026$, custa caro, e ignorar a outra corcova não custa nada.
 
-Tom Minka chama a primeira de inclusiva e a segunda de exclusiva[^minka2005], e a figura repete, em uma dimensão, a 10.3 do livro de [Christopher Bishop][w_bishop][^bishop2006]. Cada ajuste é ruim na régua do outro: a gaussiana larga tem $D_{KL}(Q \Vert P) = 1.27$ nats, e a estreita, $D_{KL}(P \Vert Q) = 10.2$ nats.
+A primeira é a _forward KL_, e o ajuste por ela tende a cobrir toda a massa de $P$, o comportamento chamado _mass-covering_. A segunda é a _reverse KL_, e o ajuste tende a se fixar num modo de $P$, o _mode-seeking_; Tom Minka, seguindo Frey et al., chama as duas de _inclusive_ e _exclusive_[^minka2005]. A figura repete, em uma dimensão, a 10.3 do livro de [Christopher Bishop][w_bishop][^bishop2006]. Cada ajuste é ruim na régua do outro: a gaussiana larga tem $D_{KL}(Q \Vert P) = 1.27$ nats, e a estreita, $D_{KL}(P \Vert Q) = 10.2$ nats.
 
-Um classificador de risco de crédito treinado com _log loss_ está na primeira direção. A log loss média é a entropia cruzada $\eqref{eq:divergencia-de-kullback-4}$, isto é, $H(P) + D_{KL}(P \Vert Q)$, com $P$ a frequência dos rótulos e $Q$ o modelo, e só a KL depende do modelo[^cover_kl]. Um único mau pagador a quem o modelo dá probabilidade zero leva a log loss ao infinito.
+Um classificador de risco de crédito treinado com _log loss_ está na primeira direção. A _log loss_ média, em nats, é a cross-entropy $\eqref{eq:divergencia-de-kullback-4}$, isto é, $H(P) + D_{KL}(P \Vert Q)$, com $P$ a frequência dos rótulos e $Q$ o modelo, e só a KL depende do modelo[^cover_kl]. Um único mau pagador a quem o modelo dá probabilidade zero leva a log loss ao infinito.
 
 </div>
 </div>
@@ -512,7 +606,7 @@ Escrevendo $P(x, y) = P(y) P(x \mid y)$, o $P(y)$ se cancela dentro do logaritmo
 
 $$\sum_{x, y} P(x, y) \log_2 \frac{P(x, y)}{P(x) P(y)} = \sum_y P(y) \sum_x P(x \mid y) \log_2 \frac{P(x \mid y)}{P(x)} \label{eq:informacao-mutua-5} $$
 
-A soma de dentro é a KL entre a posterior e a prior, e a informação mútua é **quanto, em média, a posterior se afasta da prior**:
+A soma de dentro é a KL entre a posterior $P(x \mid y)$, a crença sobre $x$ depois de ver $y$, e a prior $P(x)$, a crença antes,, e a informação mútua é **quanto, em média, a posterior se afasta da prior**:
 
 $$\boxed{I(X; Y) = \sum_y P(y) \, D_{KL}\big(P(x \mid y) \,\Vert\, P(x)\big)} \label{eq:informacao-mutua-4} $$
 
@@ -527,7 +621,7 @@ As três barras de baixo somam $H(X, Y) = 3.46$ bits: $H(X \mid Y) = 0.41$, $I(X
 </div>
 
 <details class="exercicio" markdown="1">
-<summary markdown="span">Ilustração 4</summary>
+<summary markdown="span">Ilustração 6</summary>
 
 <div class="two-column-section">
 <div class="two-column-row">
@@ -580,10 +674,9 @@ A informação mútua sobe de 0.09 bit com 1 jogada para 0.59 com 10 e 0.92 com 
 
 </details>
 
+### variáveis contínuas
 
-### informação em variáveis contínuas
-
-Tudo até aqui usou alfabetos finitos. Para uma variável contínua $X$, com densidade $f$, a tentação é trocar a soma pela integral e seguir em frente, mas vale o caminho mais lento: aproximar $X$ por uma variável discreta e ver o que acontece com a entropia quando a aproximação melhora.
+Tudo até aqui usou alfabetos finitos. Para uma variável contínua $X$, a probabilidade de um valor exato é zero, e quem descreve $X$ é a densidade (_probability density_) $f$: a probabilidade de $X$ cair num intervalo pequeno de largura $\Delta$ em torno de $x$ é perto de $f(x)\,\Delta$. A fórmula natural troca a soma da entropia pela integral. O problema é que $f(x)$ não é uma probabilidade: ela pode passar de 1, e $\ln f(x)$ pode ser positivo. Para ver o que a integral mede, aproxima-se $X$ por uma variável discreta e acompanha-se a entropia quando a aproximação melhora.
 
 Fatiando a reta em intervalos de largura $\Delta$, a variável fatiada $X^\Delta$ cai no intervalo $i$ com probabilidade $p_i \approx f(x_i) \, \Delta$, em que $x_i$ é um ponto do intervalo. A entropia dela é uma entropia discreta comum:
 
@@ -605,12 +698,12 @@ Daqui em diante troco $\log_2$ por $\ln$. A base do logaritmo só escolhe a unid
 
 O preço de jogar fora $-\ln \Delta$ é que $h$ herdou a régua. Duas consequências:
 
-1. $h$ pode ser negativa. Para $X \sim \mathcal{N}(\mu, \sigma^2)$, o logaritmo da densidade é $$\ln f(x) = -\tfrac{1}{2} \ln (2 \pi \sigma^2) - \tfrac{(x - \mu)^2}{2 \sigma^2}$$, e a esperança do segundo termo é $1/2$, porque $\mathbb{E}[(X - \mu)^2] = \sigma^2$. Juntando, $h(X) = \tfrac{1}{2} \ln (2 \pi e \sigma^2)$, negativa para $\sigma < 1/\sqrt{2 \pi e} = 0.242$. Não é informação negativa: $e^{h}$ é o tamanho do intervalo em que a variável praticamente cabe (seção 8.2 do Cover e Thomas), e esse intervalo pode ser menor que uma unidade da régua.
+1. $h$ pode ser negativa. Para $X \sim \mathcal{N}(\mu, \sigma^2)$, o logaritmo da densidade é $$\ln f(x) = -\tfrac{1}{2} \ln (2 \pi \sigma^2) - \tfrac{(x - \mu)^2}{2 \sigma^2}$$, e a esperança do segundo termo (_expected value_, a média ponderada pela densidade) é $1/2$, porque $\mathbb{E}[(X - \mu)^2] = \sigma^2$. Juntando, $h(X) = \tfrac{1}{2} \ln (2 \pi e \sigma^2)$, negativa para $\sigma < 1/\sqrt{2 \pi e} = 0.242$. Não é informação negativa. A uniforme num intervalo de comprimento $L$ tem $h = \ln L$, e $e^{h}$ é o comprimento da uniforme com a mesma entropia (seção 8.2 do Cover e Thomas). Para $\mathcal{N}(0, 1)$, $e^{h} = \sqrt{2 \pi e} = 4.13$, e o intervalo de $-2.07$ a $2.07$ guarda 96% da massa. Com $\sigma < 0.242$, esse comprimento fica abaixo de 1, a unidade da régua, e $h$ fica negativa.
 2. $h$ muda com a unidade. Se $Y = g(X)$, com $g$ bijetora e diferenciável, a mudança de variável dá $f_Y(g(x)) = f_X(x) / \lvert \det J_g(x) \rvert$, e o jacobiano fica dentro do logaritmo:
 
    $$h(Y) = h(X) + \mathbb{E}\left[ \ln \lvert \det J_g(X) \rvert \right] \label{eq:informacao-em-variaveis-2} $$
 
-   em que $J_g$ é a matriz jacobiana de $g$.
+   em que $J_g$ é a matriz jacobiana de $g$, a tabela das derivadas parciais $\partial g_i / \partial x_j$. Em uma dimensão, $\lvert \det J_g \rvert$ é só $\lvert g'(x) \rvert$, o fator pelo qual $g$ estica comprimentos perto de $x$; o determinante de uma matriz é o assunto da seção [de uma variável a várias](#de-uma-variável-a-várias).
 
    Uma altura medida em metros, $X$, vira $Y = 100X$ em centímetros. A derivada de $g(x) = 100x$ vale 100 em todo ponto, e a fórmula dá $h(Y) = h(X) + \ln 100 = h(X) + 4.61$ nats. A altura é a mesma, com a mesma incerteza, e a entropia diferencial subiu 4.61 nats só pela troca de unidade.
    {: .ilustracao}
@@ -629,7 +722,7 @@ Por fim, uma ferramenta para as [divergências entre gaussianas](#divergências-
 
 $$\boxed{h(X) = \tfrac{1}{2} \ln \left( (2 \pi e)^d \det \Sigma \right)} \label{eq:informacao-em-variaveis-4} $$
 
-em que $\Sigma$ é a matriz de covariância, definida positiva. A média não entra, e $\det \Sigma$ mede o volume da nuvem de pontos.
+em que $\Sigma$ é a matriz de covariância, construída na seção [de uma variável a várias](#de-uma-variável-a-várias), e $\det \Sigma$ é o seu determinante. A média não entra.
 
 <details class="exercicio" markdown="1">
 <summary markdown="span">Exemplo 8</summary>
@@ -642,178 +735,15 @@ Um script refaz o caminho da seção[^script_continua]:
 
 </details>
 
-## estatística multivariada
+A KL entre duas gaussianas de uma variável tem forma fechada, e é o modelo do caso multidimensional. Sejam $P = \mathcal{N}(\mu_P, \sigma_P^2)$ e $Q = \mathcal{N}(\mu_Q, \sigma_Q^2)$. O logaritmo da razão das densidades é
 
-<p class="topico">estatística</p>
+$$\ln \frac{p(x)}{q(x)} = \ln \frac{\sigma_Q}{\sigma_P} - \frac{(x - \mu_P)^2}{2 \sigma_P^2} + \frac{(x - \mu_Q)^2}{2 \sigma_Q^2} \label{eq:informacao-em-variaveis-8} $$
 
-As divergências entre gaussianas, na seção seguinte, só veem os dados pela média e pela covariância estimadas. Esta seção junta o que é preciso saber dessas estimativas: como a covariância se calcula, quando ela deixa de ser uma covariância e como consertá-la.
+e a KL é a média disso sob $P$. A média de $(x - \mu_P)^2$ é $\sigma_P^2$, e a de $(x - \mu_Q)^2$ é $\sigma_P^2 + (\mu_P - \mu_Q)^2$, a variância mais o quadrado do deslocamento. Juntando:
 
-### covariância e correlação
+$$\boxed{D_{KL}(P \Vert Q) = \ln \frac{\sigma_Q}{\sigma_P} + \frac{\sigma_P^2 + (\mu_P - \mu_Q)^2}{2 \sigma_Q^2} - \frac{1}{2}} \label{eq:informacao-em-variaveis-9} $$
 
-Com $n$ observações $x_1, \dots, x_n \in \mathbb{R}^p$ de média $\bar{x}$, a covariância amostral é
-
-$$S = \frac{1}{n - \text{ddof}} \sum_{k=1}^{n} (x_k - \bar{x})(x_k - \bar{x})^\top \label{eq:covariancia-e-correlacao-1} $$
-
-em que ddof (_delta degrees of freedom_, o nome do parâmetro no NumPy) é o que se tira de $n$ no denominador, 0 ou 1. Tirar 1 compensa a média: $\bar{x}$ sai dos mesmos dados, os desvios $x_k - \bar{x}$ somam zero, e só $n - 1$ deles variam livremente. Com ddof = 0 sai o estimador de máxima verossimilhança sob um modelo normal, com viés $(n - 1)/n$; com ddof = 1 (correção de Bessel), o estimador é não viesado para amostras iid (independentes e identicamente distribuídas). O padrão muda entre bibliotecas: `np.var` divide por $n$, e `np.cov` e o pandas (`.var()`, `.cov()`) dividem por $n - 1$.
-
-A [correlação de Pearson][w_pearson] é $r_{ij} = S_{ij} / \sqrt{S_{ii} S_{jj}}$, e o ddof se cancela. Com $D = \operatorname{diag}(\sqrt{S_{11}}, \dots, \sqrt{S_{pp}})$ e $R$ a matriz de correlações, $S = D R D$.
-
-A covariância é semidefinida positiva porque, para qualquer vetor $v$,
-
-$$\boxed{v^\top S v = \frac{1}{n - \text{ddof}} \sum_{k} \left( v^\top (x_k - \bar{x}) \right)^2 \geq 0} \label{eq:covariancia-e-correlacao-2} $$
-
-isto é, $v^\top S v$ é a variância amostral da combinação $v^\top x$.
-
-A [correlação de Spearman][w_spearman] é a de Pearson calculada sobre os postos, e capta qualquer relação monótona. Para a normal bivariada, ela vale $\rho_S = \frac{6}{\pi} \arcsin(\rho / 2)$, que difere de $\rho$ em até $0.018$, perto de $\rho = 0.594$[^lu2024].
-
-### dados faltantes e regularização
-
-Com dados faltantes, a deleção por pares calcula cada $S_{ij}$ só com as linhas em que $i$ e $j$ foram observados. Cada entrada sai de um conjunto de linhas diferente, não há uma única matriz de dados centrada por trás de $S$, e a conta acima deixa de valer: $S$ pode ter autovalor negativo[^higham2002].
-
-<details class="exercicio" markdown="1">
-<summary markdown="span">Exemplo 9</summary>
-
-Três variáveis em três blocos de 200 linhas: o primeiro observa só $(x, y)$, com correlação $0.9$; o segundo, só $(x, z)$, com $-0.9$; o terceiro, só $(y, z)$, com $0.9$. Nenhuma matriz de correlação aceita esses três valores juntos, e a covariância por pares sai com autovalores $-0.7076$, $1.5393$ e $1.891$. A decomposição de Cholesky falha. Um piso de autovalores em $0.0091$ (1% da variância média) a torna definida positiva, mas muda as variâncias da diagonal de $(0.964, 0.833, 0.926)$ para $(1.215, 1.063, 1.162)$[^script_multivariada].
-
-</details>
-
-Toda matriz simétrica real se escreve como $S = Q \Lambda Q^\top$, com $Q$ ortogonal (colunas de comprimento 1, perpendiculares entre si) e $\Lambda = \operatorname{diag}(\lambda_i)$. É o [teorema espectral][w_espectral]. [Euler][w_leuler] achou os eixos principais de um corpo que gira, [Lagrange][w_lagrange] viu que eles são os autovetores da matriz de inércia, e [Cauchy][w_acauchy] provou em 1829, estudando as órbitas dos planetas, que toda matriz simétrica tem autovalores reais e se diagonaliza por uma rotação[^hawkins1975].
-
-Lida da direita para a esquerda, a fatoração age num vetor em três passos: $Q^\top$ gira o vetor até os eixos de $S$, $\Lambda$ estica cada eixo pelo seu autovalor, e $Q$ gira de volta. O círculo de raio 1 vira uma elipse com os eixos nas colunas de $Q$ e semieixos $\lambda_i$. Numa covariância, a elipse da nuvem de pontos tem os mesmos eixos e semieixos $\sqrt{\lambda_i}$, porque cada autovalor é a variância ao longo do seu eixo.
-
-<div class="ilustracao" markdown="1">
-
-Com $S$ de diagonal 2 e fora da diagonal 1, o vetor $(1, 1)$ sai multiplicado por 3 e o $(1, -1)$, por 1: são os autovetores, com autovalores 3 e 1. Normalizados, eles são as colunas de $Q$, $(1, 1)/\sqrt{2}$ e $(-1, 1)/\sqrt{2}$ (com esse sinal, $Q$ é a rotação de 45°), e
-
-$$
-\begin{aligned}
-Q \Lambda Q^\top &= \tfrac{1}{2} \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix} \\
-&= \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}
-\end{aligned} \label{eq:dados-faltantes-e-regularizacao-1}
-$$
-
-</div>
-
-<details class="exercicio" markdown="1">
-<summary markdown="span">Ilustração 5</summary>
-
-<div class="two-column-section">
-<div class="two-column-row">
-<div class="two-column-column">
-<div class="left-column" markdown="1">
-
-No táxi, o logaritmo da distância (em km) e o da duração (em s) têm covariância
-
-$$S = \begin{pmatrix} 0.752 & 0.502 \\ 0.502 & 0.529 \end{pmatrix} \label{eq:dados-faltantes-e-regularizacao-2} $$
-
-e correlação 0.80. O autovalor maior, 1.155, tem o autovetor $(0.780, 0.626)$, a 38.7° do eixo da distância; o menor, 0.126, fica no eixo perpendicular. As setas vermelhas têm comprimento $\sqrt{1.155} = 1.07$ e $\sqrt{0.126} = 0.35$, os semieixos da elipse de 1 desvio, numa razão de 3 para 1[^script_taxi].
-
-A elipse é a régua da [distância de Mahalanobis](#distância-de-mahalanobis-e-funções-de-matriz). Os pontos A e B estão à mesma distância euclidiana do centro, 1, mas A está no eixo longo e B no curto: em desvios, A está a $1/\sqrt{1.155} = 0.93$, e B, a $1/\sqrt{0.126} = 2.82$. A é uma corrida mais longa e mais demorada que a típica, na proporção da nuvem; B percorre mais e demora menos que a típica, e é ela que destoa.
-
-</div>
-</div>
-<div class="two-column-column">
-<div class="right-column" markdown="1">
-
-<img src="/img/informacao-e-divergencia_13.svg" alt="nuvem cinza de 4 mil corridas de táxi com ln distância no eixo horizontal e ln duração no vertical, inclinada para cima; elipses pretas de 1 e 2 desvios; duas setas vermelhas a partir do centro, a longa a 38.7 graus e a curta perpendicular; o ponto A no eixo longo, com Mahalanobis 0.93, e o ponto B no eixo curto, com 2.82" loading="lazy"/>
-
-</div>
-</div>
-</div>
-</div>
-
-</details>
-
-Com $S = Q \Lambda Q^\top$, três regularizações comuns mexem só nos autovalores e mantêm os autovetores:
-
-1. **ridge**, $S + \lambda I$, soma $\lambda$ a todos os autovalores;
-2. **encolhimento de Ledoit e Wolf**[^ledoit2004], uma média ponderada entre $S$ e $m I$, com $m = \operatorname{Tr}(S)/p$: cada autovalor vira $\alpha m + (1 - \alpha) \lambda_i$, com a intensidade $\alpha \in [0, 1]$ escolhida pelos dados. Ledoit e Wolf trabalhavam com carteiras de ações, em que a covariância amostral de centenas de ativos tem erro grande[^ledoit2004honey]. O peso $\alpha$ é a fração do quadrado da distância entre $S$ e $m I$ que se atribui a ruído amostral, e o ruído se mede pela dispersão das matrizes $x_k x_k^\top$ de uma observação só em torno de $S$;
-3. **piso de autovalores**, $Q \operatorname{diag}(\max(\lambda_i, \varepsilon)) Q^\top$, que só muda os autovalores abaixo de $\varepsilon$; com $\varepsilon = 0$, é a matriz semidefinida mais próxima na norma de Frobenius[^higham2002].
-
-No Exemplo 9, o ridge que leva o menor autovalor ao mesmo piso soma $0.7167$ a todos: os autovalores $1.5393$ e $1.891$ viram $2.256$ e $2.6077$. O piso deixa esses dois como estavam. Nos três casos as entradas da matriz mudam, inclusive as variâncias da diagonal.
-{: .ilustracao}
-
-<details class="exercicio" markdown="1">
-<summary markdown="span">Ilustração 6</summary>
-
-<div class="two-column-section">
-<div class="two-column-row">
-<div class="two-column-column">
-<div class="left-column" markdown="1">
-
-Uma matriz simétrica só é uma covariância possível se $v^\top S v \geq 0$ para todo $v$, porque $v^\top S v$ seria a variância da combinação $v^\top x$, como na $\eqref{eq:covariancia-e-correlacao-2}$. O painel de baixo mostra essa variância para cada direção $v = (\cos \theta, \sin \theta)$.
-
-A matriz de diagonal 1 e fora da diagonal 1.2 diz que $x_1$ e $x_2$ têm variância 1 e covariância 1.2, uma correlação de 1.2, impossível. Os autovalores são 2.2, na direção $(1, 1)$, e $-0.2$, na direção $(1, -1)$: a combinação $(x_1 - x_2)/\sqrt{2}$ teria variância $-0.2$, o mergulho da curva vermelha em 135°.
-
-O painel de cima mostra a curva $x^\top A x = 1$ para $A = S$ e para as três regularizações. Para uma matriz definida positiva, ela é uma elipse de semieixos $1/\sqrt{\lambda_i}$; com um autovalor negativo, a equação na direção dele não tem solução, e a curva se abre numa hipérbole. As três regularizações levam o autovalor negativo a 0.1 e fecham a hipérbole[^script_ilustracoes]:
-
-1. o ridge soma 0.3 aos dois autovalores, que vão a 2.5 e 0.1, e a diagonal vai a 1.3;
-2. Ledoit-Wolf, com $\alpha = 0.25$ e $m = 1$, leva os autovalores a $0.25 + 0.75 \cdot 2.2 = 1.9$ e 0.1, e mantém a diagonal em 1, porque preserva o traço;
-3. o piso só troca o $-0.2$ por 0.1, e a diagonal vai a 1.15.
-
-O eixo longo depende só do autovalor menor, igual nas três, e as três elipses quase coincidem. Elas diferem no eixo curto e, mais visivelmente, na diagonal.
-
-</div>
-</div>
-<div class="two-column-column">
-<div class="right-column" markdown="1">
-
-<img src="/img/informacao-e-divergencia_14.svg" alt="dois painéis; em cima, no plano x1 por x2, a hipérbole vermelha de x transposto S x igual a 1 e três elipses quase coincidentes, alongadas na direção (1, -1), das regularizações ridge, Ledoit-Wolf e piso; embaixo, a variância v transposto A v contra a direção de 0 a 180 graus, com a curva vermelha de S abaixo de zero perto de 135 graus e as três curvas regularizadas acima de zero" loading="lazy"/>
-
-</div>
-</div>
-</div>
-</div>
-
-</details>
-
-### distância de mahalanobis e funções de matriz
-
-A [distância de Mahalanobis][w_mahal] é o primeiro termo da KL entre gaussianas. [Prasanta Chandra Mahalanobis][w_pcmahal], fundador do Instituto Indiano de Estatística, a propôs nos anos 1930 para comparar medidas antropométricas de populações da Índia, numa forma que não depende das unidades de cada medida; a versão geral é de 1936[^mahalanobis1936]. Ela mede o afastamento de $x$ em relação a uma nuvem de média $\mu$ e covariância $\Sigma$:
-
-$$\Delta^2(x) = (x - \mu)^\top \Sigma^{-1} (x - \mu) = \sum_{i=1}^{p} \frac{y_i^2}{\lambda_i}, \qquad y_i = u_i^\top (x - \mu) \label{eq:distancia-de-mahalanobis-1} $$
-
-em que $u_i$ e $\lambda_i$ são os autovetores e autovalores de $\Sigma$. Cada direção é medida em unidades do seu desvio-padrão; com $\Sigma = I$, é a distância euclidiana. Uma direção de variância quase zero na referência faz qualquer desvio nela valer muito, e é isso que vai fazer a KL entre gaussianas explodir, [mais adiante](#a-kl-entre-gaussianas). Com a [decomposição de Cholesky][w_cholesky] $\Sigma = L L^\top$, em que $L$ é triangular inferior, $\Delta^2 = \lVert L^{-1}(x - \mu) \rVert^2$, calculada sem inverter $\Sigma$. [André-Louis Cholesky][w_alcholesky], oficial de artilharia e geodesista francês, criou a fatoração para resolver à mão as equações de mínimos quadrados dos levantamentos de terreno, com menos contas que a eliminação de Gauss. Ele morreu em combate em 1918, e um colega, o comandante Benoît, publicou o método em 1924[^benoit1924].
-
-Para $A$ simétrica, $A = Q \Lambda Q^\top$, e uma função de matriz é $f(A) = Q \operatorname{diag}(f(\lambda_i)) Q^\top$: a raiz quadrada, o logaritmo (que exige todo $\lambda_i > 0$) e a exponencial são todas assim. Traço e determinante saem dos autovalores, $\operatorname{Tr} A = \sum_i \lambda_i$ e $\det A = \prod_i \lambda_i$, e daí
-
-$$\boxed{\ln \det A = \sum_i \ln \lambda_i = \operatorname{Tr} \ln A = 2 \sum_i \ln L_{ii}} \label{eq:funcoes-de-matriz-agem-nos-1} $$
-
-em que $L$ é o fator de Cholesky de $A$ definida positiva. A última forma é a usada na prática, porque evita o produto dos autovalores, que transborda ou zera em dimensão alta.
-
-O determinante é um volume: $\lvert \det A \rvert$ é a área (em $d$ dimensões, o volume) do paralelogramo formado pelas colunas de $A$, e numa covariância mede o tamanho da nuvem. Como $\det A = \det L \det L^\top$ e o determinante de uma triangular é o produto da diagonal, $\det A = \prod_i L_{ii}^2$, e daí a última forma da $\eqref{eq:funcoes-de-matriz-agem-nos-1}$.
-
-Com $A$ de linhas $(4, 2)$ e $(2, 2)$, as colunas formam um paralelogramo de área $4 \cdot 2 - 2 \cdot 2 = 4$. O fator de Cholesky tem linhas $(2, 0)$ e $(1, 1)$, e $2(\ln 2 + \ln 1) = \ln 4$. Os autovalores, $3 \pm \sqrt{5}$, isto é, 5.236 e 0.764, têm produto 4.
-{: .ilustracao}
-
-## divergências entre gaussianas
-
-<p class="topico">informação</p>
-
-Quando um conjunto de dados é resumido por média e covariância, a gaussiana $\mathcal{N}(\mu, \Sigma)$ é a escolha que menos supõe: entre todas as distribuições com média e covariância dadas, ela é a de maior entropia diferencial, a $\eqref{eq:informacao-em-variaveis-4}$[^cover_maxent]. Qualquer outra forma acrescentaria informação que os dois resumos não têm. Comparar dois conjuntos vira, então, comparar duas gaussianas. A KL entre elas tem forma fechada, e cada termo tem uma leitura; traço, determinante e distância de Mahalanobis estão na seção de [estatística multivariada](#estatística-multivariada), logo acima.
-
-### a KL entre gaussianas
-
-Sejam $P = \mathcal{N}(\mu_P, \Sigma_P)$ e $Q = \mathcal{N}(\mu_Q, \Sigma_Q)$ em $\mathbb{R}^d$, com $\delta = \mu_Q - \mu_P$ e $A = \Sigma_Q^{-1}$. O logaritmo da razão das densidades é
-
-$$\ln p(x) - \ln q(x) = \tfrac{1}{2} (x - \mu_Q)^\top A (x - \mu_Q) - \tfrac{1}{2} (x - \mu_P)^\top \Sigma_P^{-1} (x - \mu_P) + \tfrac{1}{2} \ln \frac{\det \Sigma_Q}{\det \Sigma_P} \label{eq:a-kl-entre-gaussianas-tem-1} $$
-
-e a KL é a esperança disso sob $P$. Termo a termo, usando que $z^\top B z = \operatorname{Tr}(B z z^\top)$ e que $\mathbb{E}_P[(x - \mu_P)(x - \mu_P)^\top] = \Sigma_P$. A primeira identidade é a propriedade cíclica do traço: $z^\top B z$ é um número, isto é, uma matriz 1 por 1 igual ao próprio traço, e $\operatorname{Tr}(z^\top (B z)) = \operatorname{Tr}((B z) z^\top)$. O ganho é que $z$ sai do meio do produto e se junta em $z z^\top$, e a esperança passa a agir só nesse fator, cuja média é a covariância.
-
-Com $B$ de linhas $(2, 1)$ e $(1, 3)$ e $z = (1, 2)$, $z^\top B z = 18$. Do outro lado, $B z z^\top$ tem linhas $(4, 8)$ e $(7, 14)$, e o traço é $4 + 14 = 18$.
-{: .ilustracao}
-
-Os três termos:
-
-1. o segundo termo tem esperança $\operatorname{Tr}(\Sigma_P^{-1} \Sigma_P) = d$;
-2. no primeiro, $x - \mu_Q = (x - \mu_P) - \delta$, o termo cruzado tem média zero, e sobra $\operatorname{Tr}(A \Sigma_P) + \delta^\top A \delta$;
-3. o log-determinante é constante.
-
-Juntando:
-
-$$\boxed{D_{KL}(P \Vert Q) = \tfrac{1}{2} \left[ \delta^\top \Sigma_Q^{-1} \delta + \operatorname{Tr}(\Sigma_Q^{-1} \Sigma_P) + \ln \frac{\det \Sigma_Q}{\det \Sigma_P} - d \right]} \label{eq:a-kl-entre-gaussianas-tem-2} $$
-
-O primeiro termo é o quadrado da distância de Mahalanobis entre as médias, medida na métrica de $Q$. Os outros três só dependem das covariâncias: com $\lambda_1, \dots, \lambda_d$ os autovalores de $\Sigma_Q^{-1} \Sigma_P$, eles somam $\tfrac{1}{2} \sum_i (\lambda_i - \ln \lambda_i - 1)$, e cada parcela é $\geq 0$, com zero só em $\lambda_i = 1$. A KL é assimétrica porque a métrica é a de $Q$.
+O deslocamento das médias entra medido em desvios de $Q$, $(\mu_P - \mu_Q)^2 / \sigma_Q^2$, e as larguras entram pela razão de variâncias $\lambda = \sigma_P^2 / \sigma_Q^2$: com as médias iguais, a KL vale $\tfrac{1}{2}(\lambda - \ln \lambda - 1)$. As duas peças, o deslocamento medido na régua de $Q$ e a razão de variâncias, são as que a seção [de uma variável a várias](#de-uma-variável-a-várias) transforma em matrizes.
 
 <details class="exercicio" markdown="1">
 <summary markdown="span">Ilustração 7</summary>
@@ -823,21 +753,25 @@ O primeiro termo é o quadrado da distância de Mahalanobis entre as médias, me
 <div class="two-column-column">
 <div class="left-column" markdown="1">
 
-Em duas dimensões, $P = \mathcal{N}(0, I)$, e $Q$ tem média $\delta = (0, 1)$ e desvios 1 em $x_1$ e 0.5 em $x_2$. O deslocamento é o mesmo nas duas direções da KL, mas a régua muda:
+Com $P = \mathcal{N}(0, 1)$ e $Q = \mathcal{N}(0.5, 0.6^2)$, a $\eqref{eq:informacao-em-variaveis-9}$ dá
 
-1. em $D_{KL}(P \Vert Q)$, $\delta$ é medido nas elipses de $Q$, em vermelho, e o centro de $P$ cai na elipse de 2 desvios de $Q$: $\delta^\top \Sigma_Q^{-1} \delta = 4$;
-2. em $D_{KL}(Q \Vert P)$, a régua é a de $P$, em cinza, e o centro de $Q$ cai na elipse de 1 desvio: $\delta^\top \Sigma_P^{-1} \delta = 1$.
+$$
+\begin{aligned}
+D_{KL}(P \Vert Q) &= \ln 0.6 + \frac{1 + 0.25}{2 \cdot 0.36} - \frac{1}{2} \\
+&= -0.511 + 1.736 - 0.5 = 0.725 \text{ nat}
+\end{aligned} \label{eq:informacao-em-variaveis-10}
+$$
 
-Com os termos de covariância, $D_{KL}(P \Vert Q) = 2.81$ nats e $D_{KL}(Q \Vert P) = 0.82$[^script_ilustracoes].
+e, na outra direção, $\ln \frac{1}{0.6} + \frac{0.36 + 0.25}{2} - \frac{1}{2} = 0.316$ nat. A integral numérica dá os mesmos valores[^script_ilustracoes].
 
-A covariância tem a mesma assimetria, escrita na parcela $\lambda - \ln \lambda - 1$, em que $\lambda$ é a razão entre a variância de $P$ e a de $Q$ numa direção. A parcela é a distância vertical entre a reta $\lambda - 1$ e a curva $\ln \lambda$, a mesma tangente da prova da desigualdade de Gibbs. Ela é zero em $\lambda = 1$ e cresce dos dois lados, mas não por igual: $Q$ estreito demais, com $\lambda = 4$, dá parcela 1.61, e $Q$ largo demais, com $\lambda = 1/4$, dá 0.64; com o fator $\tfrac{1}{2}$ da KL, 0.81 e 0.32 nats. Com $\lambda = 10$ e $1/10$, as parcelas são 6.70 e 1.40. Em $D_{KL}(P \Vert Q)$, um modelo estreito que deixa dados de fora custa mais que um largo que sobra, a mesma preferência da Ilustração 3.
+A figura mostra o integrando de cada direção. Em $p \ln \frac{p}{q}$, a maior parte da área vem da cauda esquerda de $P$, perto de $x = -1.2$, onde $P$ ainda tem massa e $Q$, estreita e deslocada para a direita, quase não tem. Em $q \ln \frac{q}{p}$, a massa de $Q$ fica dentro da de $P$, e a área é menor. A parte cinza, negativa, é onde o segundo argumento tem mais densidade que o primeiro; a área total nunca fica negativa, pela desigualdade de Gibbs.
 
 </div>
 </div>
 <div class="two-column-column">
 <div class="right-column" markdown="1">
 
-<img src="/img/informacao-e-divergencia_15.svg" alt="dois painéis; em cima, círculos cinza de 1 e 2 desvios de P centrados na origem e elipses vermelhas achatadas de 1 e 2 desvios de Q centradas em (0, 1), com uma seta delta da origem ao centro de Q; o centro de P cai na elipse de 2 desvios de Q e o centro de Q cai no círculo de 1 desvio de P; embaixo, a curva lambda menos ln lambda menos 1 em escala logarítmica de lambda, com mínimo zero em 1 e pontos vermelhos de 0.64 em 1/4 e 1.61 em 4" loading="lazy"/>
+<img src="/img/informacao-e-divergencia_24.svg" alt="três painéis contra x, de -4 a 4; em cima, a densidade de P, cinza e larga, e a de Q, vermelha, mais estreita e deslocada para a direita; no meio, o integrando p ln(p/q), com uma área vermelha grande à esquerda, perto de x igual a -1.2, e uma área cinza negativa à direita, total 0.73 nat; embaixo, o integrando q ln(q/p), com uma área vermelha à direita e uma cinza à esquerda, total 0.32 nat" loading="lazy"/>
 
 </div>
 </div>
@@ -846,54 +780,11 @@ A covariância tem a mesma assimetria, escrita na parcela $\lambda - \ln \lambda
 
 </details>
 
-A pergunta prática seguinte é qual variável mudou, e para respondê-la é preciso repartir a KL entre as variáveis. Os termos de média e de traço são somas sobre elas:
-
-$$\delta^\top A \delta = \sum_i \delta_i (A \delta)_i, \qquad \operatorname{Tr}(A \Sigma_P) = \sum_i (A \Sigma_P)_{ii} \label{eq:so-dois-termos-se-dividem-por-1} $$
-
-Essa divisão é natural, mas não única: outras divisões somam o mesmo total. O log-determinante nem isso tem. Ele é o logaritmo do produto dos autovalores, os autovalores misturam as variáveis, e qualquer divisão dele por variável é uma convenção. Repartir igualmente soma a mesma constante a todas as variáveis e não diz nada sobre qual mudou. As parcelas de cada variável podem ser negativas, embora a soma seja $\geq 0$.
-
-<details class="exercicio" markdown="1">
-<summary markdown="span">Exemplo 10</summary>
-
-Em 3 variáveis, $P$ tem média zero e covariância com correlações $0.6$, $0.3$ e $0.5$. $Q$ desloca a média da variável 1 em $0.5$, perde a correlação entre as variáveis 2 e 3 e tem desvio-padrão $1.5$ vezes maior na variável 3. Com $c_i$ igual à soma das três parcelas da variável $i$ menos $1/2$ (a parte do $-d$):
-
-<br/>
-
-| Variável | Média | Traço | Log-det (repartido) | $c_i$ |
-|:--|:--|:--|:--|:--|
-| 1 | 0.2273 | 0.5273 | 0.1578 | 0.4124 |
-| 2 | 0 | 0.5545 | 0.1578 | 0.2124 |
-| 3 | 0 | 0.2586 | 0.1578 | $-0.0836$ |
-
-<br/>
-
-A soma dá $0.541208$, igual à forma fechada; Monte Carlo com 400 mil pontos dá $0.5395 \pm 0.0015$. A variável 3, a única com variância mudada, tem parcela negativa, e a variável 2, que não mudou nada sozinha, tem parcela positiva, porque perdeu a correlação com a 3. O termo de média da variável 1 vale $0.4545 / 2 = 0.2273$, e não $\tfrac{1}{2} \cdot 0.25 = 0.125$, a conta que ignora as correlações ($0.25 = \delta_1^2 / \Sigma_{Q,11}$): a métrica de $Q$ leva as correlações em conta[^script_decomposicao_kl].
-
-</details>
-
-Se $\Sigma_Q$ é singular, como quando uma variável é constante na referência, $Q$ vive num subespaço de medida zero, e se $P$ põe massa fora dele a KL é infinita, como no caso discreto da seção de [divergência de kullback-leibler](#divergência-kl-e-informação-mútua). Na base dos autovetores $v_j$ de $\Sigma_Q$, com autovalores $\lambda_j$:
-
-$$D_{KL}(P \Vert Q) = \tfrac{1}{2} \sum_j \left[ \frac{(v_j^\top \delta)^2 + v_j^\top \Sigma_P v_j}{\lambda_j} + \ln \lambda_j \right] - \tfrac{1}{2} \ln \det \Sigma_P - \tfrac{d}{2} \label{eq:a-kl-explode-quando-a-1} $$
-
-Um piso, $\lambda_j \to \max(\lambda_j, \lambda_{\min})$, torna a conta finita, mas a direção cortada ainda contribui com $\frac{(v_j^\top \delta)^2 + v_j^\top \Sigma_P v_j}{2 \lambda_{\min}}$: o deslocamento de média e a variância atual entram juntos, e o valor cresce como $1/\lambda_{\min}$.
-
-No script do Exemplo 10, com a variável 3 zerada na referência e $\lambda_{\min} = 0.0067$, a KL vai a $90.89$; o termo de média da variável 3 dá $18.75$ e o de traço, $75.00$.
-{: .ilustracao}
-
-### jeffreys e jensen-shannon
+### comparar duas amostras: jeffreys, PSI, KS e JSD
 
 A KL pede um lado de referência. Para comparar duas amostras sem que nenhuma seja a verdade, soma-se a KL nas duas direções, e sai a divergência de Jeffreys. [Harold Jeffreys][w_jeffreys] a usou em 1946, ao procurar uma distribuição a priori que não mudasse com a troca de parâmetros[^jeffreys1946], e Kullback e Leibler chamaram de "divergência" essa soma[^kullback1951]:
 
 $$J(P, Q) = D_{KL}(P \Vert Q) + D_{KL}(Q \Vert P) = \int (p - q) \ln \frac{p}{q} \label{eq:jeffreys-e-a-soma-das-duas-1} $$
-
-Para gaussianas, os log-determinantes das duas direções têm sinais opostos e se cancelam. A Jeffreys fica só com médias e traços, que se repartem por variável, e perde o termo que não se reparte:
-
-$$\boxed{J(P, Q) = \tfrac{1}{2} \delta^\top (\Sigma_P^{-1} + \Sigma_Q^{-1}) \delta + \tfrac{1}{2} \operatorname{Tr}\left( \Sigma_Q^{-1} \Sigma_P + \Sigma_P^{-1} \Sigma_Q - 2 I \right)} \label{eq:jeffreys-e-a-soma-das-duas-2} $$
-
-Na definição de 1946, $J$ é a soma, sem fator $1/2$; há textos que chamam de Jeffreys a média $J/2$, e aí os coeficientes viram $1/4$. Uma fórmula de Jeffreys com coeficientes 1/4 usa a média.
-
-No Exemplo 10, $J = 1.429656$ pela soma das duas KL e pela forma sem log-determinante.
-{: .ilustracao}
 
 O PSI (_population stability index_, índice de estabilidade da população) é a medida que o crédito usa para ver se a população mudou. Ele compara a distribuição do score, ou de uma variável, na amostra em que o modelo foi desenvolvido com a distribuição na produção: se o público mudou, o modelo pode estar fora do domínio em que foi treinado. O nome aparece em Karakoulas (2004), e o livro de _scorecards_ de Siddiqi o popularizou, para o score e para cada variável[^taplin2019]. **O PSI é a Jeffreys calculada sobre bins:**
 
@@ -905,7 +796,7 @@ Os cortes usuais (abaixo de 0.1, nenhuma mudança relevante; de 0.1 a 0.25, muda
 
 A mesma fórmula, com bons e maus pagadores no lugar de desenvolvimento e produção, é o IV (_information value_, valor de informação), a medida do poder de separação de uma variável num scorecard[^siddiqi2005]. O fator logarítmico de cada parcela, $\ln(p_i / q_i)$, é o WOE (_weight of evidence_, peso da evidência), nome do logaritmo da razão de verossimilhança que [Alan Turing][w_turing] e [I. J. Good][w_good] usaram em Bletchley Park, em 1941, contra as cifras alemãs; Turing mostrou a Good que o WOE esperado nunca é negativo, a desigualdade de Gibbs com outro nome[^good1979].
 
-O valor do PSI depende dos bins. Com bins de largura $\Delta$, o PSI é a Jeffreys da variável fatiada, como na seção de [variáveis contínuas](#informação-em-variáveis-contínuas): o $\Delta$ cancela na razão, mas a contagem em cada bin, com uma amostra finita, não. Dois métodos clássicos escolhem quantos bins um histograma de $n$ pontos deve ter:
+O valor do PSI depende dos bins. Com bins de largura $\Delta$, o PSI é a Jeffreys da variável fatiada, como na seção de [variáveis contínuas](#variáveis-contínuas): o $\Delta$ cancela na razão, mas a contagem em cada bin, com uma amostra finita, não. Dois métodos clássicos escolhem quantos bins um histograma de $n$ pontos deve ter:
 
 1. **Sturges** (1926)[^sturges1926]: $k = 1 + \log_2 n$ classes. O original fixa a largura em $C = R / (1 + 3.322 \log_{10} n)$, com $R$ a amplitude, e o arredondamento para cima é convenção posterior;
 2. **Freedman e Diaconis** (1981)[^freedman1981]: largura $\Delta = 2 \cdot \mathrm{IQR} \cdot n^{-1/3}$, com $\mathrm{IQR}$ (_interquartile range_) a amplitude interquartil, a distância entre os quantis de 25% e 75%.
@@ -947,7 +838,7 @@ $$\mathrm{JSD}(P, Q) \leq \ln 2 - \tfrac{1}{2} \ln\left(1 + e^{-D_{KL}(P \Vert Q
 O limitante vale para quaisquer $P$ e $Q$, e é útil entre gaussianas porque as duas KL têm forma fechada.[^durrieu2012] Com deslocamento pequeno, o limitante vale cerca de $J/4$, e a JSD verdadeira, cerca de $J/8$: o limitante superestima por um fator 2. Com deslocamento grande, os dois encostam em $\ln 2$.
 
 <details class="exercicio" markdown="1">
-<summary markdown="span">Exemplo 11</summary>
+<summary markdown="span">Exemplo 9</summary>
 
 <div class="two-column-section">
 <div class="two-column-row">
@@ -1037,7 +928,7 @@ As fraquezas da JSD e do KS estão na comparação de métodos de drift do Nanny
 <div class="two-column-column">
 <div class="left-column" markdown="1">
 
-O táxi dá um caso real. Cada dia de janeiro a junho de 2016 é comparado com janeiro inteiro pela distribuição da hora do embarque, em 24 bins. A mediana é de 7 986 corridas por dia, e a do PSI, 0.062. Dos 26 domingos, 25 passam de 0.1 sem que nada tenha mudado, contra 1 dos 130 dias úteis, porque janeiro mistura dias úteis e fins de semana, e o domingo tem outro perfil de hora, o da Ilustração 2.
+O táxi dá um caso real. Cada dia de janeiro a junho de 2016 é comparado com janeiro inteiro pela distribuição da hora do embarque, em 24 bins. A mediana é de 7 986 corridas por dia, e a do PSI, 0.062. Dos 26 domingos, 25 passam de 0.1 sem que nada tenha mudado, contra 1 dos 130 dias úteis, porque janeiro mistura dias úteis e fins de semana, e o domingo tem outro perfil de hora, o da Ilustração 3.
 
 Em 23 de janeiro, um sábado, uma nevasca levou o governo do estado a proibir a circulação de veículos na cidade por volta do meio-dia[^wiki_nevasca2016]. Saíram 1 617 corridas, nenhuma depois das 18h: 6 bins vazios. Para não dividir por zero, soma-se um $\varepsilon$ às frações, e o PSI do dia passa a depender dele: 5.33 com $\varepsilon = 10^{-6}$, 3.78 com $10^{-4}$ e 1.88 com $10^{-2}$. A JSD do mesmo dia é 0.42 bit, sem $\varepsilon$ nenhum, num teto de 1 bit[^script_taxi].
 
@@ -1055,9 +946,514 @@ Em 23 de janeiro, um sábado, uma nevasca levou o governo do estado a proibir a 
 
 </details>
 
-## informação mútua estimada
+## multidimensional
 
-<p class="topico">informação</p>
+<p class="topico">vetores e matrizes</p>
+
+Até aqui, cada observação era um número. Um cliente de crédito chega com renda, idade, dívida e score ao mesmo tempo, e uma corrida de táxi, com distância, duração e hora. A observação passa a ser um vetor, e a variância passa a ser uma matriz.
+
+### de uma variável a várias
+
+Cada objeto da parte unidimensional tem uma versão para vetores. A tabela dá a correspondência, e o resto da seção constrói cada linha.
+
+<br/>
+
+| Uma variável | Várias variáveis |
+|:--|:--|
+| média $\mu = \mathbb{E}[x]$ | vetor de médias $\mu = \mathbb{E}[x]$ |
+| variância $\sigma^2$ | matriz de covariância $\Sigma$ |
+| padronização $(x - \mu)/\sigma$ | _whitening_ $L^{-1}(x - \mu)$ |
+| $(x - \mu)^2 / \sigma^2$ | distância de Mahalanobis ao quadrado |
+| intervalo $\mu \pm \sigma$ | elipsoide de 1 desvio |
+| fator $\lvert a \rvert$ de $y = a x$ | fator $\lvert \det A \rvert$ de $y = A x$ |
+| $h = \tfrac{1}{2} \ln (2 \pi e \sigma^2)$ | $h = \tfrac{1}{2} \ln ((2 \pi e)^d \det \Sigma)$ |
+| razão de variâncias | autovalores de $\Sigma_Q^{-1} \Sigma_P$ |
+| correlação | cosseno entre vetores |
+
+<br/>
+
+#### média, covariância e combinações lineares
+
+Com uma variável, a variância é a média do quadrado do desvio, $\sigma^2 = \mathbb{E}[(x - \mu)^2]$, em que $\mathbb{E}$ é a esperança (_expectation_), a média ponderada pelas probabilidades. Com um vetor $x = (x_1, \dots, x_d)$, o desvio $x - \mu$ é um vetor, e o "quadrado" que guarda tudo é o produto externo (_outer product_) $(x - \mu)(x - \mu)^\top$, uma matriz $d \times d$ cuja entrada $(i, j)$ é $(x_i - \mu_i)(x_j - \mu_j)$. A média dessas matrizes é a covariância:
+
+$$\Sigma = \mathbb{E}\big[(x - \mu)(x - \mu)^\top\big], \qquad \Sigma_{ij} = \operatorname{Cov}(x_i, x_j) \label{eq:de-uma-variavel-a-varias-1} $$
+
+em que $^\top$ é a transposta, que troca linhas por colunas. A diagonal tem a variância de cada variável, e fora dela ficam as covariâncias entre pares. A matriz é simétrica, $\Sigma_{ij} = \Sigma_{ji}$.
+
+Um ponto com desvio $(1, 2)$ dá a matriz de linhas $(1, 2)$ e $(2, 4)$: variância 1 na primeira variável, 4 na segunda e covariância 2. A covariância de uma nuvem é a média dessas matrizes, uma por ponto.
+{: .ilustracao}
+
+Uma combinação linear $a^\top x = a_1 x_1 + \dots + a_d x_d$ é de novo uma variável de um número só. O desvio dela é $a^\top (x - \mu)$, o quadrado do desvio é $a^\top (x - \mu)(x - \mu)^\top a$, e a média dá
+
+$$\operatorname{Var}(a^\top x) = a^\top \Sigma a, \qquad \operatorname{Cov}(A x + b) = A \Sigma A^\top \label{eq:de-uma-variavel-a-varias-2} $$
+
+em que $A$ é uma matriz qualquer e $b$ um vetor fixo; e a segunda repete a conta com duas linhas $a_i$ e $a_j$ de $A$: a entrada $(i, j)$ é $a_i^\top \Sigma a_j$.
+
+Com $\Sigma$ de linhas $(4, 2)$ e $(2, 3)$ e $a = (1, -1)$, $\operatorname{Var}(x_1 - x_2) = 4 - 2 \cdot 2 + 3 = 3$, menos que $4 + 3 = 7$, porque as duas variáveis andam juntas e a diferença cancela parte do movimento.
+{: .ilustracao}
+
+Uma variância nunca é negativa, então $a^\top \Sigma a \geq 0$ para todo $a$. Uma matriz simétrica com essa propriedade se chama semidefinida positiva (_positive semidefinite_, PSD); com $a^\top \Sigma a > 0$ para todo $a \neq 0$, definida positiva. Toda covariância é PSD, e a Ilustração 11 mostra o que acontece com uma matriz que não é.
+
+#### padronização, whitening e Mahalanobis
+
+Com uma variável, $z = (x - \mu)/\sigma$ tem média 0 e variância 1. Com um vetor, dividir por $\sigma$ vira multiplicar pela inversa de uma "raiz" de $\Sigma$: uma matriz $L$ com $L L^\top = \Sigma$. Pela $\eqref{eq:de-uma-variavel-a-varias-2}$, $z = L^{-1}(x - \mu)$ tem covariância $L^{-1} \Sigma L^{-\top} = I$, a identidade: variáveis sem correlação e de variância 1. A operação é o _whitening_, e a escolha mais barata de $L$ é o fator da [decomposição de Cholesky][w_cholesky], triangular inferior (zeros acima da diagonal). [André-Louis Cholesky][w_alcholesky], oficial de artilharia e geodesista francês, criou a fatoração para resolver à mão as equações de mínimos quadrados dos levantamentos de terreno, com menos contas que a eliminação de Gauss; ele morreu em combate em 1918, e um colega, o comandante Benoît, publicou o método em 1924[^benoit1924]. Há infinitas outras raízes, e cada uma dá um _whitening_ diferente, todos com covariância $I$[^kessy2018].
+
+Depois do _whitening_, a distância euclidiana ao centro é a [distância de Mahalanobis][w_mahal]:
+
+$$\lVert z \rVert^2 = (x - \mu)^\top L^{-\top} L^{-1} (x - \mu) = (x - \mu)^\top \Sigma^{-1} (x - \mu) \label{eq:de-uma-variavel-a-varias-3} $$
+
+o análogo de $(x - \mu)^2 / \sigma^2$. [Prasanta Chandra Mahalanobis][w_pcmahal], fundador do Instituto Indiano de Estatística, a propôs nos anos 1930 para comparar medidas antropométricas de populações da Índia, numa forma que não depende das unidades de cada medida; a versão geral é de 1936[^mahalanobis1936].
+
+<div class="two-column-section">
+<div class="two-column-row">
+<div class="two-column-column">
+<div class="left-column" markdown="1">
+
+Com $\Sigma$ de diagonal 1 e fora da diagonal 0.8, o fator de Cholesky tem linhas $(1, 0)$ e $(0.8, 0.6)$. Na figura, os três pontos vermelhos estão perto do centro em distância euclidiana, entre 1.34 e 1.41, mas a nuvem os mede de outro jeito:
+
+1. $(1, 1)$, ao longo da nuvem, está a 1.05 desvio;
+2. $(1, -1)$, atravessado à nuvem, está a 3.16 desvios;
+3. $(-1.2, -0.6)$ está a 1.34.
+
+Depois de $L^{-1}$, a elipse vira um círculo, e a distância euclidiana de cada ponto passa a ser o número ao lado dele[^script_multidimensional].
+
+</div>
+</div>
+<div class="two-column-column">
+<div class="right-column" markdown="1">
+
+<img src="/img/informacao-e-divergencia_27.svg" alt="dois painéis; à esquerda, nuvem cinza correlacionada inclinada para cima, com a elipse de 1 desvio e três pontos vermelhos rotulados 1.05, 3.16 e 1.34; à direita, a mesma nuvem depois de L inverso, redonda, com o círculo de raio 1 e os mesmos três pontos nas distâncias 1.05, 3.16 e 1.34 do centro" loading="lazy"/>
+
+</div>
+</div>
+</div>
+</div>
+
+#### a gaussiana em várias dimensões
+
+A densidade de várias variáveis sai da de uma em três passos[^deisenroth2020]:
+
+1. a gaussiana padronizada de uma variável tem densidade $(2 \pi)^{-1/2} e^{-z^2/2}$;
+2. com $d$ cópias independentes, a densidade conjunta é o produto, $(2 \pi)^{-d/2} e^{-\lVert z \rVert^2 / 2}$, e as curvas de nível são esferas, porque só $\lVert z \rVert$ aparece;
+3. fazendo $x = \mu + L z$, a $\eqref{eq:de-uma-variavel-a-varias-3}$ troca $\lVert z \rVert^2$ pela Mahalanobis, e a mudança de variável divide a densidade por $\lvert \det L \rvert = \sqrt{\det \Sigma}$, o fator de volume da próxima subseção.
+
+Juntando:
+
+$$\boxed{p(x) = \frac{1}{(2 \pi)^{d/2} \sqrt{\det \Sigma}} \exp\left( -\tfrac{1}{2} (x - \mu)^\top \Sigma^{-1} (x - \mu) \right)} \label{eq:de-uma-variavel-a-varias-4} $$
+
+Com $d = 1$ e $\Sigma = \sigma^2$, é a gaussiana de sempre. As esferas de $z$ viram elipsoides em $x$ (hiperelipsoides, com $d > 3$), com eixos nas direções que a [teoria espectral](#teoria-espectral) encontra.
+
+<div class="two-column-section">
+<div class="two-column-row">
+<div class="two-column-column">
+<div class="left-column" markdown="1">
+
+Em cima, a gaussiana padrão de uma variável: o intervalo $\mu \pm \sigma$ guarda 68.3% da massa. Embaixo, a de duas variáveis com variâncias 1 e correlação 0.8, como superfície. A altura máxima é $1/(2 \pi \sqrt{0.36}) = 0.265$, e as curvas de nível projetadas no chão são as elipses de 1 desvio, em vermelho, e de 2 desvios, em cinza. A elipse é estreita porque a correlação de 0.8 deixa pouca variância na direção $(1, -1)$: 0.2, contra 1.8 na direção $(1, 1)$[^script_multidimensional].
+
+</div>
+</div>
+<div class="two-column-column">
+<div class="right-column" markdown="1">
+
+<img src="/img/informacao-e-divergencia_25.svg" alt="em cima, a densidade gaussiana de uma variável com a faixa de mu menos sigma a mu mais sigma em vermelho, 68.3 por cento; embaixo, a densidade de duas variáveis correlacionadas como superfície tridimensional em tons de cinza, em forma de crista inclinada, com duas elipses projetadas no chão, a de 1 desvio em vermelho e a de 2 desvios em cinza" loading="lazy"/>
+
+</div>
+</div>
+</div>
+</div>
+
+#### o determinante é um volume
+
+Com uma variável, $y = a x$ estica comprimentos pelo fator $\lvert a \rvert$. Com vetores, $y = A x$ leva o cubo de lado 1 num paralelepípedo, e o volume dele é $\lvert \det A \rvert$: o determinante de uma matriz quadrada é o volume, com sinal, do paralelepípedo formado pelas colunas dela[^deisenroth2020]. É por isso que a densidade da $\eqref{eq:de-uma-variavel-a-varias-4}$ é dividida por $\sqrt{\det \Sigma}$: a probabilidade se conserva, e se os volumes crescem por esse fator, a densidade cai pelo mesmo fator. O mesmo $\lvert \det A \rvert$ é o $\lvert \det J_g \rvert$ da mudança de variável da seção de [variáveis contínuas](#variáveis-contínuas), com $g(x) = A x$.
+
+<div class="two-column-section">
+<div class="two-column-row">
+<div class="two-column-column">
+<div class="left-column" markdown="1">
+
+Para uma covariância $3 \times 3$ com variâncias 2, 1 e 0.5, o fator de Cholesky $A$ leva o cubo cinza no paralelepípedo vermelho, de volume $\det A = 0.78 = \sqrt{\det \Sigma}$, com $\det \Sigma = 0.61$. O elipsoide de 1 desvio dessa gaussiana é a imagem da esfera de raio 1 e tem volume $\tfrac{4}{3} \pi \cdot 0.7785 = 3.26$[^script_multidimensional].
+
+</div>
+</div>
+<div class="two-column-column">
+<div class="right-column" markdown="1">
+
+<img src="/img/informacao-e-divergencia_28.svg" alt="cubo unitário cinza translúcido em três dimensões e, sobre ele, um paralelepípedo vermelho translúcido, mais comprido no eixo x1 e achatado no x3, de volume 0.78" loading="lazy"/>
+
+</div>
+</div>
+</div>
+</div>
+
+#### muitas dimensões
+
+A massa dentro do elipsoide de $k$ desvios é a probabilidade de $\lVert z \rVert^2 \leq k^2$. A soma de $d$ quadrados de gaussianas padronizadas segue a qui-quadrado com $d$ graus de liberdade (_chi-squared_), e a conta muda com a dimensão:
+
+<br/>
+
+| $d$ | 1 desvio | 2 desvios | 3 desvios |
+|:--|:--|:--|:--|
+| 1 | 0.683 | 0.954 | 0.997 |
+| 2 | 0.393 | 0.865 | 0.989 |
+| 3 | 0.199 | 0.739 | 0.971 |
+| 5 | 0.037 | 0.451 | 0.891 |
+| 10 | 0.0002 | 0.053 | 0.468 |
+| 100 | 0 | 0 | 0 |
+
+<br/>
+
+**A regra 68-95-99.7 só vale em uma dimensão.** Com 10 variáveis, o elipsoide de 3 desvios guarda 47% da massa. O comprimento típico de $z$ é $\sqrt{d}$, e quase toda a massa de uma gaussiana em muitas dimensões fica numa casca fina nesse raio, longe do centro, que é onde a densidade é máxima[^bishop_casca]. Num modelo de crédito com 100 variáveis, quase nenhum cliente está perto da média em todas ao mesmo tempo.
+
+<div class="two-column-section">
+<div class="two-column-row">
+<div class="two-column-column">
+<div class="left-column" markdown="1">
+
+Em cima, o elipsoide de 1 desvio da covariância $3 \times 3$ da subseção anterior, com os três eixos principais em vermelho; os semieixos são as raízes dos autovalores, 1.58, 0.75 e 0.66. Embaixo, a massa dentro dos elipsoides de 1, 2 e 3 desvios contra a dimensão: a curva vermelha, de 1 desvio, cai de 0.68 a quase zero antes de $d = 10$[^script_multidimensional].
+
+</div>
+</div>
+<div class="two-column-column">
+<div class="right-column" markdown="1">
+
+<img src="/img/informacao-e-divergencia_26.svg" alt="em cima, elipsoide em malha cinza em três dimensões, alongado e inclinado, com três eixos vermelhos; embaixo, três curvas da massa de probabilidade contra a dimensão d de 1 a 30: dentro de 1 desvio, em vermelho, cai de 0.68 a quase zero antes de d igual a 10; dentro de 2 desvios, preta, e de 3 desvios, cinza tracejada, caem mais devagar" loading="lazy"/>
+
+</div>
+</div>
+</div>
+</div>
+
+#### entropia e KL de gaussianas
+
+A entropia diferencial da gaussiana de uma variável, $\tfrac{1}{2} \ln (2 \pi e \sigma^2)$, vira $\tfrac{1}{2} \ln ((2 \pi e)^d \det \Sigma)$, a $\eqref{eq:informacao-em-variaveis-4}$: a variância vira o determinante, o volume da nuvem.
+
+A KL de uma variável, a $\eqref{eq:informacao-em-variaveis-9}$, tem duas peças, e cada uma ganha uma versão com matrizes na [KL entre gaussianas](#a-kl-entre-gaussianas):
+
+1. o deslocamento medido em desvios de $Q$, $(\mu_P - \mu_Q)^2 / \sigma_Q^2$, vira a Mahalanobis do deslocamento na régua de $Q$, $\delta^\top \Sigma_Q^{-1} \delta$;
+2. a razão de variâncias $\lambda$ vira uma razão por direção: os autovalores de $\Sigma_Q^{-1} \Sigma_P$, que a teoria espectral interpreta adiante.
+
+Com as médias iguais, a KL entre gaussianas é a soma de KLs de uma variável, uma por direção, $\tfrac{1}{2} \sum_i (\lambda_i - \ln \lambda_i - 1)$. Com $\Sigma_Q$ de linhas $(2, 1)$ e $(1, 1)$ e $\Sigma_P$ de linhas $(4.25, 0.25)$ e $(0.25, 0.25)$, as razões são 4 e 0.25, e a KL vale $0.807 + 0.318 = 1.125$ nats.
+
+#### correlação é cosseno
+
+Centrando e padronizando cada variável, as $n$ observações dela formam um vetor de $\mathbb{R}^n$, e a correlação de Pearson entre duas variáveis é o cosseno do ângulo entre os dois vetores. Correlação 1 é ângulo zero; correlação zero, ângulo reto. A matriz de correlação é a tabela desses cossenos, uma [matriz de Gram][w_gram], e por isso é semidefinida positiva; a Ilustração 14 mostra uma tabela de "correlações" que nenhum conjunto de vetores realiza.
+
+### teoria espectral
+
+A matriz simétrica $S$ de linhas $(2, 1)$ e $(1, 2)$, que pode ser uma covariância, dá a forma quadrática (_quadratic form_) $x^\top S x$ $= 2 x_1^2 + 2 x_1 x_2 + 2 x_2^2$, um número para cada vetor $x$. O termo cruzado $2 x_1 x_2$ mistura as duas direções. Girando os eixos 45°, com $u = (x_1 + x_2)/\sqrt{2}$ e $v = (x_2 - x_1)/\sqrt{2}$, a forma vira $3 u^2 + v^2$, sem termo cruzado: duas direções independentes, cada uma com a sua escala. A pergunta da teoria espectral é se sempre existe uma rotação assim. Para toda matriz simétrica real, existe.
+
+As direções que a matriz não gira, só estica, são os autovetores (_eigenvectors_): $S u = \lambda u$, em que o fator $\lambda$ é o autovalor (_eigenvalue_). O _eigen_ vem do alemão, "próprio". No exemplo, $(1, 1)$ sai multiplicado por 3, e $(-1, 1)$, por 1.
+
+A teoria nasceu da mecânica, não das matrizes. [Euler][w_leuler] mostrou, em trabalho lido em 1751 e publicado em 1760, que todo corpo rígido tem eixos principais de rotação, e [Lagrange][w_lagrange] viu que esses eixos são os autovetores da matriz de inércia. Lagrange e Laplace levaram a mesma conta às pequenas oscilações dos planetas, e a estabilidade do sistema solar passou a depender de as raízes de uma equação algébrica serem reais. [Cauchy][w_acauchy] provou em 1829 que elas são reais para toda matriz simétrica e que uma rotação a deixa diagonal; o problema dele era maximizar $x^\top A x$ com $x^\top x = 1$[^hawkins1975].
+
+Lord [Rayleigh][w_rayleigh], em _The Theory of Sound_ (1877), estimou frequências de vibração com o quociente que leva o nome dele[^rayleigh1877]. [David Hilbert][w_hilbert] chamou os autovalores de _Eigenwerte_ em 1904 e usou _Spektrum_ em 1906, para formas quadráticas em infinitas variáveis[^mactutor_eigen][^hilbert1906]. Ele pensava no teorema dos eixos principais de um elipsoide em dimensão infinita; uns vinte anos depois, a mecânica quântica mostrou que as linhas espectrais do átomo são autovalores de um operador, e o nome coincidiu por sorte[^wiki_spectral]. John von Neumann estendeu a teoria aos operadores e a fez a base matemática da mecânica quântica, por volta de 1930[^wiki_spectral]. A ordem histórica é o inverso da dos cursos: primeiro a equação das frequências, no século XVIII; depois os determinantes, por volta de 1830; e só no fim do século XIX a álgebra de matrizes[^mactutor_eigen].
+
+Os resultados abaixo usam a mesma $S$ de linhas $(2, 1)$ e $(1, 2)$, com autovalores 3 e 1 e autovetores $u_1 = (1, 1)/\sqrt{2}$ e $u_2 = (-1, 1)/\sqrt{2}$.
+
+#### autovalores, autovetores e a decomposição
+
+Se $S$ é simétrica e real, todo autovalor é real, e autovetores de autovalores diferentes são perpendiculares. A segunda parte tem prova de uma linha: $\lambda_1 \, u_2^\top u_1 = u_2^\top S u_1 = (S u_2)^\top u_1 = \lambda_2 \, u_2^\top u_1$, e com $\lambda_1 \neq \lambda_2$ sobra $u_2^\top u_1 = 0$. Em $2 \times 2$, os autovalores são as raízes de $\det(S - \lambda I) = 0$, e o discriminante dessa equação de grau 2, para $S$ de linhas $(a, b)$ e $(b, c)$, é $(a - c)^2 + 4 b^2$, que nunca é negativo: as raízes são sempre reais. Uma matriz simétrica estica o plano ao longo de duas direções perpendiculares e não gira nada; uma rotação por um ângulo que não seja 0° nem 180° não tem direção parada, e os autovalores dela são complexos.
+
+Juntando os autovetores nas colunas de uma matriz $U$, ortogonal (colunas de comprimento 1, perpendiculares entre si, de modo que $U^\top U = I$), sai o [teorema espectral][w_espectral] (_spectral theorem_):
+
+$$\boxed{S = U \Lambda U^\top = \sum_i \lambda_i \, u_i u_i^\top} \label{eq:teoria-espectral-1} $$
+
+em que $\Lambda = \operatorname{diag}(\lambda_i)$. Cada $u_i u_i^\top$ é a projeção sobre a reta de $u_i$: aplicada a um vetor, devolve só a componente dele nessa direção. Para aplicar $S$ a um vetor, decompõe-se o vetor nas direções $u_i$, multiplica-se cada pedaço por $\lambda_i$ e soma-se. Lida da direita para a esquerda, a fatoração faz o mesmo em três passos: $U^\top$ gira o vetor até os eixos de $S$, $\Lambda$ estica cada eixo, e $U$ gira de volta. O círculo de raio 1 vira uma elipse com eixos nas colunas de $U$ e semieixos $\lambda_i$; numa covariância, a elipse de 1 desvio tem os mesmos eixos e semieixos $\sqrt{\lambda_i}$, porque cada autovalor é a variância ao longo do seu eixo.
+
+<div class="two-column-section">
+<div class="two-column-row">
+<div class="two-column-column">
+<div class="left-column" markdown="1">
+
+As duas peças de $S$ são $3 u_1 u_1^\top$, de linhas $(1.5, 1.5)$ e $(1.5, 1.5)$, e $u_2 u_2^\top$, de linhas $(0.5, -0.5)$ e $(-0.5, 0.5)$, e a soma dá $S$. Cada peça leva o círculo pontilhado num segmento vermelho, de meio-comprimento 3 ao longo de $u_1$ e 1 ao longo de $u_2$; a soma leva o círculo na elipse preta. Com $v = (1, 0)$, as peças dão $(1.5, 1.5)$ e $(0.5, -0.5)$, e a soma é $S v = (2, 1)$[^script_multidimensional].
+
+</div>
+</div>
+<div class="two-column-column">
+<div class="right-column" markdown="1">
+
+<img src="/img/informacao-e-divergencia_30.svg" alt="círculo pontilhado cinza de raio 1 e elipse preta inclinada a 45 graus com semieixos 3 e 1; dois segmentos vermelhos, um longo ao longo da diagonal (1, 1) e um curto ao longo de (-1, 1); setas do vetor v igual a (1, 0) em cinza, das peças 3 u1 u1 transposto v e u2 u2 transposto v em vermelho e da soma S v igual a (2, 1) em preto" loading="lazy"/>
+
+</div>
+</div>
+</div>
+</div>
+
+#### o quociente de Rayleigh e o sinal dos autovalores
+
+O quociente de Rayleigh (_Rayleigh quotient_) $R(v) = v^\top S v / v^\top v$ é a altura da forma quadrática ao longo da direção $v$. Escrevendo $v$ na base dos autovetores, com coordenadas $y_i$, ele vira $\sum_i \lambda_i y_i^2 / \sum_i y_i^2$, uma média ponderada dos autovalores com pesos $y_i^2$. Média ponderada não passa do maior termo nem fica abaixo do menor: o máximo de $R$ é o maior autovalor, atingido no autovetor dele, e o mínimo é o menor. Com $v = (1, 0)$, os pesos são $\tfrac{1}{2}$ e $\tfrac{1}{2}$, e $R = 2$; com $v = (2, 1)$, os pesos são 0.9 e 0.1, e $R = 2.8$; com $v = u_1$, $R = 3$. É o problema de Cauchy de 1829 e o princípio de Rayleigh de 1877.
+
+O sinal dos autovalores decide a forma de $z = x^\top S x$. Nos eixos principais, $z = \lambda_1 u^2 + \lambda_2 v^2$, e cada $\lambda$ diz se a superfície sobe ou desce ao longo do seu eixo. Com todos os autovalores positivos, a superfície é uma tigela e a matriz é definida positiva; com autovalores de sinais opostos, é uma sela; com algum negativo, há direções em que a forma é negativa. **Uma matriz simétrica é semidefinida positiva se, e só se, todos os autovalores são $\geq 0$.** Uma covariância nunca é sela; se for singular, com um autovalor zero, a tigela vira uma calha.
+
+<div class="two-column-section">
+<div class="two-column-row">
+<div class="two-column-column">
+<div class="left-column" markdown="1">
+
+Em cima, $z = x^\top S x$ para a $S$ desta seção, com autovalores 3 e 1: uma tigela. Embaixo, a matriz de linhas $(1, 2)$ e $(2, 1)$, com autovalores 3 e $-1$ e os mesmos autovetores: uma sela, que sobe ao longo de $(1, 1)$ e desce ao longo de $(-1, 1)$. A curva vermelha é a forma sobre o círculo de raio 1, isto é, o quociente de Rayleigh; os pontos pretos, nos autovetores, são o máximo e o mínimo dela, os autovalores[^script_multidimensional].
+
+</div>
+</div>
+<div class="two-column-column">
+<div class="right-column" markdown="1">
+
+<img src="/img/informacao-e-divergencia_29.svg" alt="duas superfícies tridimensionais em cinza; em cima, uma tigela, z igual a x transposto S x com autovalores 3 e 1; embaixo, uma sela, com autovalores 3 e -1; em cada uma, a curva vermelha da forma quadrática sobre o círculo unitário e quatro pontos pretos nos autovetores, onde a curva atinge o máximo e o mínimo" loading="lazy"/>
+
+</div>
+</div>
+</div>
+</div>
+
+#### traço, determinante e funções de matriz
+
+O traço, a soma da diagonal, e o determinante não mudam quando se giram os eixos, e na base dos autovetores a matriz é diagonal. Logo $\operatorname{Tr} S = \sum_i \lambda_i$ e $\det S = \prod_i \lambda_i$: com a $S$ desta seção, $4 = 3 + 1$ e $3 = 3 \times 1$. O círculo de raio 1 vira uma elipse de semieixos 3 e 1, de área $3 \pi$: o determinante é o fator de área.
+
+Para $A$ simétrica, $A = U \Lambda U^\top$, e uma função de matriz é $f(A) = U \operatorname{diag}(f(\lambda_i)) U^\top$: a raiz quadrada, o logaritmo (que exige todo $\lambda_i > 0$) e a exponencial são todas assim. Com o determinante como produto dos autovalores,
+
+$$\boxed{\ln \det A = \sum_i \ln \lambda_i = \operatorname{Tr} \ln A = 2 \sum_i \ln L_{ii}} \label{eq:funcoes-de-matriz-agem-nos-1} $$
+
+em que $L$ é o fator de Cholesky de $A$ definida positiva. A última forma é a usada na prática, porque evita o produto dos autovalores, que transborda ou zera em dimensão alta.
+
+Como $\det A = \det L \det L^\top$ e o determinante de uma triangular é o produto da diagonal, $\det A = \prod_i L_{ii}^2$, e daí a última forma da $\eqref{eq:funcoes-de-matriz-agem-nos-1}$.
+
+Com $A$ de linhas $(4, 2)$ e $(2, 2)$, as colunas formam um paralelogramo de área $4 \cdot 2 - 2 \cdot 2 = 4$. O fator de Cholesky tem linhas $(2, 0)$ e $(1, 1)$, e $2(\ln 2 + \ln 1) = \ln 4$. Os autovalores, $3 \pm \sqrt{5}$, isto é, 5.236 e 0.764, têm produto 4.
+{: .ilustracao}
+
+Com a $S$ desta seção, $S^{1/2} = \sqrt{3} \, u_1 u_1^\top + u_2 u_2^\top$ tem linhas $(1.366, 0.366)$ e $(0.366, 1.366)$, e o quadrado dela devolve $S$. A inversa, $\tfrac{1}{3} u_1 u_1^\top + u_2 u_2^\top$, tem linhas $(0.667, -0.333)$ e $(-0.333, 0.667)$, e o logaritmo, $\ln 3 \, u_1 u_1^\top$, tem todas as entradas 0.549, com traço $\ln 3 = \ln \det S$. A raiz entrada por entrada, de linhas $(\sqrt{2}, 1)$ e $(1, \sqrt{2})$, não serve: o quadrado dela tem linhas $(3, 2.83)$ e $(2.83, 3)$.
+{: .ilustracao}
+
+#### a lei de inércia e os autovalores generalizados
+
+A [lei de inércia de Sylvester][w_sylvester], de 1852[^sylvester1852], diz que trocar $S$ por $C^\top S C$, com $C$ inversível, muda os autovalores, mas não quantos são positivos, negativos ou nulos. Uma mudança linear de coordenadas pode esticar e entortar a tigela, mas não a vira do avesso: tigela continua tigela, e sela continua sela.
+
+Com $C$ de linhas $(1, 1)$ e $(0, 2)$, a sela de linhas $(1, 2)$ e $(2, 1)$ vira a matriz de linhas $(1, 5)$ e $(5, 13)$, com autovalores $-0.81$ e $14.81$: ainda um de cada sinal. A tigela $S$ vira uma matriz com autovalores 0.79 e 15.21, os dois positivos.
+{: .ilustracao}
+
+Duas formas quadráticas ao mesmo tempo, como as covariâncias $\Sigma_P$ e $\Sigma_Q$ de duas gaussianas, também se diagonalizam juntas. O _whitening_ de $Q$ transforma o elipsoide dela numa esfera; depois, uma rotação alinha o elipsoide de $P$ aos eixos, e a rotação não estraga a esfera. Nos eixos finais, $P$ é a esfera de $Q$ esticada por $\sqrt{\lambda_i}$ em cada eixo, e os $\lambda_i$ são os autovalores de $\Sigma_Q^{-1} \Sigma_P$, chamados autovalores generalizados (_generalized eigenvalues_) do par: as razões entre a variância de $P$ e a de $Q$ em cada direção, com o maior e o menor sendo o máximo e o mínimo dessa razão.
+
+Com o par da seção anterior, os autovalores generalizados são 4 e 0.25: numa direção, $P$ tem variância 4 vezes a de $Q$ (desvio 2 vezes); na outra, um quarto. São as razões que deram a KL de 1.125 nats em [entropia e KL de gaussianas](#entropia-e-kl-de-gaussianas).
+{: .ilustracao}
+
+#### componentes principais
+
+[Karl Pearson][w_kpearson] procurou, em 1901, a reta mais próxima de uma nuvem de pontos[^pearson1901], e [Harold Hotelling][w_hotelling] chamou de componentes principais, em 1933, as direções que ela define[^hotelling1933]. A [análise de componentes principais][w_pca] (PCA, _principal component analysis_) procura a direção unitária $v$ que maximiza a variância da projeção, $\operatorname{Var}(v^\top x) = v^\top \Sigma v$. Pelo quociente de Rayleigh, é o autovetor do maior autovalor, e a variância capturada é esse autovalor. A segunda componente maximiza a mesma coisa entre as direções perpendiculares à primeira, e assim por diante. Maximizar a variância ao longo da reta é o mesmo que minimizar a soma dos quadrados das distâncias até ela, pelo teorema de Pitágoras, e por isso Pearson e Hotelling chegaram à mesma direção.
+
+<details class="exercicio" markdown="1">
+<summary markdown="span">Ilustração 10</summary>
+
+<div class="two-column-section">
+<div class="two-column-row">
+<div class="two-column-column">
+<div class="left-column" markdown="1">
+
+No táxi, o logaritmo da distância (em km) e o da duração (em s) têm covariância
+
+$$S = \begin{pmatrix} 0.752 & 0.502 \\ 0.502 & 0.529 \end{pmatrix} \label{eq:dados-faltantes-e-regularizacao-2} $$
+
+e correlação 0.80. O autovalor maior, 1.155, tem o autovetor $(0.780, 0.626)$, a 38.7° do eixo da distância; o menor, 0.126, fica no eixo perpendicular. As setas vermelhas têm comprimento $\sqrt{1.155} = 1.07$ e $\sqrt{0.126} = 0.35$, os semieixos da elipse de 1 desvio, numa razão de 3 para 1[^script_taxi].
+
+A elipse é a régua da [distância de Mahalanobis](#distância-de-mahalanobis). Os pontos A e B estão à mesma distância euclidiana do centro, 1, mas A está no eixo longo e B no curto: em desvios, A está a $1/\sqrt{1.155} = 0.93$, e B, a $1/\sqrt{0.126} = 2.82$. A é uma corrida mais longa e mais demorada que a típica, na proporção da nuvem; B percorre mais e demora menos que a típica, e é ela que destoa.
+
+</div>
+</div>
+<div class="two-column-column">
+<div class="right-column" markdown="1">
+
+<img src="/img/informacao-e-divergencia_13.svg" alt="nuvem cinza de 4 mil corridas de táxi com ln distância no eixo horizontal e ln duração no vertical, inclinada para cima; elipses pretas de 1 e 2 desvios; duas setas vermelhas a partir do centro, a longa a 38.7 graus e a curta perpendicular; o ponto A no eixo longo, com Mahalanobis 0.93, e o ponto B no eixo curto, com 2.82" loading="lazy"/>
+
+</div>
+</div>
+</div>
+</div>
+
+</details>
+
+### estatística multivariada
+
+As divergências entre gaussianas, na seção seguinte, só veem os dados pela média e pela covariância estimadas. Esta seção junta o que é preciso saber dessas estimativas: como a covariância se calcula, quando ela deixa de ser uma covariância e como consertá-la.
+
+#### covariância e correlação
+
+Com $n$ observações $x_1, \dots, x_n \in \mathbb{R}^p$ de média $\bar{x}$, a covariância amostral é
+
+$$S = \frac{1}{n - \text{ddof}} \sum_{k=1}^{n} (x_k - \bar{x})(x_k - \bar{x})^\top \label{eq:covariancia-e-correlacao-1} $$
+
+em que ddof (_delta degrees of freedom_, o nome do parâmetro no NumPy) é o que se tira de $n$ no denominador, 0 ou 1. Tirar 1 compensa a média: $\bar{x}$ sai dos mesmos dados, os desvios $x_k - \bar{x}$ somam zero, e só $n - 1$ deles variam livremente. Com ddof = 0 sai o estimador de máxima verossimilhança sob um modelo normal, cuja média é $(n - 1)/n$ vezes a variância verdadeira; com ddof = 1 (correção de Bessel), o estimador é não viesado para amostras iid (independentes e identicamente distribuídas). O padrão muda entre bibliotecas: `np.var` divide por $n$, e `np.cov` e o pandas (`.var()`, `.cov()`) dividem por $n - 1$.
+
+A [correlação de Pearson][w_pearson] é $r_{ij} = S_{ij} / \sqrt{S_{ii} S_{jj}}$, e o ddof se cancela. Com $D = \operatorname{diag}(\sqrt{S_{11}}, \dots, \sqrt{S_{pp}})$ e $R$ a matriz de correlações, $S = D R D$.
+
+A covariância é semidefinida positiva porque, para qualquer vetor $v$,
+
+$$\boxed{v^\top S v = \frac{1}{n - \text{ddof}} \sum_{k} \left( v^\top (x_k - \bar{x}) \right)^2 \geq 0} \label{eq:covariancia-e-correlacao-2} $$
+
+isto é, $v^\top S v$ é a variância amostral da combinação $v^\top x$.
+
+A [correlação de Spearman][w_spearman] é a de Pearson calculada sobre os postos, e capta qualquer relação monótona. Para a normal bivariada, ela vale $\rho_S = \frac{6}{\pi} \arcsin(\rho / 2)$, que difere de $\rho$ em até $0.018$, perto de $\rho = 0.594$[^lu2024].
+
+#### dados faltantes e regularização
+
+Com dados faltantes, a deleção por pares calcula cada $S_{ij}$ só com as linhas em que $i$ e $j$ foram observados. Cada entrada sai de um conjunto de linhas diferente, não há uma única matriz de dados centrada por trás de $S$, e a conta acima deixa de valer: $S$ pode ter autovalor negativo[^higham2002].
+
+<details class="exercicio" markdown="1">
+<summary markdown="span">Exemplo 10</summary>
+
+Três variáveis em três blocos de 200 linhas: o primeiro observa só $(x, y)$, com correlação $0.9$; o segundo, só $(x, z)$, com $-0.9$; o terceiro, só $(y, z)$, com $0.9$. Nenhuma matriz de correlação aceita esses três valores juntos, e a covariância por pares sai com autovalores $-0.7076$, $1.5393$ e $1.891$. A decomposição de Cholesky falha. Um piso de autovalores em $0.0091$ (1% da variância média) a torna definida positiva, mas muda as variâncias da diagonal de $(0.964, 0.833, 0.926)$ para $(1.215, 1.063, 1.162)$[^script_multivariada].
+
+</details>
+
+Com $S = U \Lambda U^\top$, a decomposição da [teoria espectral](#teoria-espectral), três regularizações comuns mexem só nos autovalores e mantêm os autovetores:
+
+1. **ridge**, $S + \lambda I$, soma $\lambda$ a todos os autovalores;
+2. **encolhimento de Ledoit e Wolf**[^ledoit2004], uma média ponderada entre $S$ e $m I$, com $m = \operatorname{Tr}(S)/p$: cada autovalor vira $\alpha m + (1 - \alpha) \lambda_i$, com a intensidade $\alpha \in [0, 1]$ escolhida pelos dados. Ledoit e Wolf trabalhavam com carteiras de ações, em que a covariância amostral de centenas de ativos tem erro grande[^ledoit2004honey]. O peso $\alpha$ é a fração do quadrado da distância entre $S$ e $m I$ que se atribui a ruído amostral, e o ruído se mede pela dispersão das matrizes $x_k x_k^\top$ de uma observação só em torno de $S$;
+3. **piso de autovalores**, $U \operatorname{diag}(\max(\lambda_i, \varepsilon)) U^\top$, que só muda os autovalores abaixo de $\varepsilon$; com $\varepsilon = 0$, é a matriz semidefinida mais próxima na norma de Frobenius[^higham2002].
+
+No Exemplo 10, o ridge que leva o menor autovalor ao mesmo piso soma $0.7167$ a todos: os autovalores $1.5393$ e $1.891$ viram $2.256$ e $2.6077$. O piso deixa esses dois como estavam. Nos três casos as entradas da matriz mudam, inclusive as variâncias da diagonal.
+{: .ilustracao}
+
+<details class="exercicio" markdown="1">
+<summary markdown="span">Ilustração 11</summary>
+
+<div class="two-column-section">
+<div class="two-column-row">
+<div class="two-column-column">
+<div class="left-column" markdown="1">
+
+Uma matriz simétrica só é uma covariância possível se $v^\top S v \geq 0$ para todo $v$, porque $v^\top S v$ seria a variância da combinação $v^\top x$, como na $\eqref{eq:covariancia-e-correlacao-2}$. O painel de baixo mostra essa variância para cada direção $v = (\cos \theta, \sin \theta)$.
+
+A matriz de diagonal 1 e fora da diagonal 1.2 diz que $x_1$ e $x_2$ têm variância 1 e covariância 1.2, uma correlação de 1.2, impossível. Os autovalores são 2.2, na direção $(1, 1)$, e $-0.2$, na direção $(1, -1)$: a combinação $(x_1 - x_2)/\sqrt{2}$ teria variância $-0.2$, o mergulho da curva vermelha em 135°.
+
+O painel de cima mostra a curva $x^\top A x = 1$ para $A = S$ e para as três regularizações. Para uma matriz definida positiva, ela é uma elipse de semieixos $1/\sqrt{\lambda_i}$; com um autovalor negativo, a equação na direção dele não tem solução, e a curva se abre numa hipérbole. As três regularizações levam o autovalor negativo a 0.1 e fecham a hipérbole[^script_ilustracoes]:
+
+1. o ridge soma 0.3 aos dois autovalores, que vão a 2.5 e 0.1, e a diagonal vai a 1.3;
+2. Ledoit-Wolf, com $\alpha = 0.25$ e $m = 1$, leva os autovalores a $0.25 + 0.75 \cdot 2.2 = 1.9$ e 0.1, e mantém a diagonal em 1, porque preserva o traço;
+3. o piso só troca o $-0.2$ por 0.1, e a diagonal vai a 1.15.
+
+O eixo longo depende só do autovalor menor, igual nas três, e as três elipses quase coincidem. Elas diferem no eixo curto e, mais visivelmente, na diagonal.
+
+</div>
+</div>
+<div class="two-column-column">
+<div class="right-column" markdown="1">
+
+<img src="/img/informacao-e-divergencia_14.svg" alt="dois painéis; em cima, no plano x1 por x2, a hipérbole vermelha de x transposto S x igual a 1 e três elipses quase coincidentes, alongadas na direção (1, -1), das regularizações ridge, Ledoit-Wolf e piso; embaixo, a variância v transposto A v contra a direção de 0 a 180 graus, com a curva vermelha de S abaixo de zero perto de 135 graus e as três curvas regularizadas acima de zero" loading="lazy"/>
+
+</div>
+</div>
+</div>
+</div>
+
+</details>
+
+#### distância de mahalanobis
+
+A [distância de Mahalanobis][w_mahal], apresentada na seção [de uma variável a várias](#de-uma-variável-a-várias), é o primeiro termo da KL entre gaussianas. Ela mede o afastamento de $x$ em relação a uma nuvem de média $\mu$ e covariância $\Sigma$:
+
+$$d_M^2(x) = (x - \mu)^\top \Sigma^{-1} (x - \mu) = \sum_{i=1}^{p} \frac{y_i^2}{\lambda_i}, \qquad y_i = u_i^\top (x - \mu) \label{eq:distancia-de-mahalanobis-1} $$
+
+em que $u_i$ e $\lambda_i$ são os autovetores e autovalores de $\Sigma$. Cada direção é medida em unidades do seu desvio-padrão; com $\Sigma = I$, é a distância euclidiana. Uma direção de variância quase zero na referência faz qualquer desvio nela valer muito, e é isso que vai fazer a KL entre gaussianas explodir, [mais adiante](#a-kl-entre-gaussianas). Com o fator de Cholesky, $d_M^2$ é a norma ao quadrado do vetor depois do _whitening_, a $\eqref{eq:de-uma-variavel-a-varias-3}$, calculada sem inverter $\Sigma$.
+
+### divergências entre gaussianas
+
+Quando um conjunto de dados é resumido por média e covariância, a gaussiana $\mathcal{N}(\mu, \Sigma)$ é a escolha que menos supõe: entre todas as distribuições com média e covariância dadas, ela é a de maior entropia diferencial, a $\eqref{eq:informacao-em-variaveis-4}$[^cover_maxent]. Qualquer outra forma acrescentaria informação que os dois resumos não têm. Comparar dois conjuntos vira, então, comparar duas gaussianas. A KL entre elas tem forma fechada, e cada termo tem uma leitura; traço e determinante estão na [teoria espectral](#teoria-espectral), e a distância de Mahalanobis, em [de uma variável a várias](#de-uma-variável-a-várias).
+
+#### a KL entre gaussianas
+
+Sejam $P = \mathcal{N}(\mu_P, \Sigma_P)$ e $Q = \mathcal{N}(\mu_Q, \Sigma_Q)$ em $\mathbb{R}^d$, com $\delta = \mu_Q - \mu_P$ e $A = \Sigma_Q^{-1}$. O logaritmo da razão das densidades é
+
+$$\ln p(x) - \ln q(x) = \tfrac{1}{2} (x - \mu_Q)^\top A (x - \mu_Q) - \tfrac{1}{2} (x - \mu_P)^\top \Sigma_P^{-1} (x - \mu_P) + \tfrac{1}{2} \ln \frac{\det \Sigma_Q}{\det \Sigma_P} \label{eq:a-kl-entre-gaussianas-tem-1} $$
+
+e a KL é a esperança disso sob $P$. Termo a termo, usando que $z^\top B z = \operatorname{Tr}(B z z^\top)$ e que $\mathbb{E}_P[(x - \mu_P)(x - \mu_P)^\top] = \Sigma_P$. A primeira identidade é a propriedade cíclica do traço: $z^\top B z$ é um número, isto é, uma matriz 1 por 1 igual ao próprio traço, e $\operatorname{Tr}(z^\top (B z)) = \operatorname{Tr}((B z) z^\top)$. O ganho é que $z$ sai do meio do produto e se junta em $z z^\top$, e a esperança passa a agir só nesse fator, cuja média é a covariância.
+
+Com $B$ de linhas $(2, 1)$ e $(1, 3)$ e $z = (1, 2)$, $z^\top B z = 18$. Do outro lado, $B z z^\top$ tem linhas $(4, 8)$ e $(7, 14)$, e o traço é $4 + 14 = 18$.
+{: .ilustracao}
+
+Os três termos:
+
+1. o segundo termo tem esperança $\operatorname{Tr}(\Sigma_P^{-1} \Sigma_P) = d$;
+2. no primeiro, $x - \mu_Q = (x - \mu_P) - \delta$, o termo cruzado tem média zero, e sobra $\operatorname{Tr}(A \Sigma_P) + \delta^\top A \delta$;
+3. o log-determinante é constante.
+
+Juntando:
+
+$$\boxed{D_{KL}(P \Vert Q) = \tfrac{1}{2} \left[ \delta^\top \Sigma_Q^{-1} \delta + \operatorname{Tr}(\Sigma_Q^{-1} \Sigma_P) + \ln \frac{\det \Sigma_Q}{\det \Sigma_P} - d \right]} \label{eq:a-kl-entre-gaussianas-tem-2} $$
+
+O primeiro termo é o quadrado da distância de Mahalanobis entre as médias, medida na métrica de $Q$. Os outros três só dependem das covariâncias: com $\lambda_1, \dots, \lambda_d$ os autovalores de $\Sigma_Q^{-1} \Sigma_P$, eles somam $\tfrac{1}{2} \sum_i (\lambda_i - \ln \lambda_i - 1)$, e cada parcela é $\geq 0$, com zero só em $\lambda_i = 1$. A KL é assimétrica porque a métrica é a de $Q$.
+
+<details class="exercicio" markdown="1">
+<summary markdown="span">Ilustração 12</summary>
+
+<div class="two-column-section">
+<div class="two-column-row">
+<div class="two-column-column">
+<div class="left-column" markdown="1">
+
+Em duas dimensões, $P = \mathcal{N}(0, I)$, e $Q$ tem média $\delta = (0, 1)$ e desvios 1 em $x_1$ e 0.5 em $x_2$. O deslocamento é o mesmo nas duas direções da KL, mas a régua muda:
+
+1. em $D_{KL}(P \Vert Q)$, $\delta$ é medido nas elipses de $Q$, em vermelho, e o centro de $P$ cai na elipse de 2 desvios de $Q$: $\delta^\top \Sigma_Q^{-1} \delta = 4$;
+2. em $D_{KL}(Q \Vert P)$, a régua é a de $P$, em cinza, e o centro de $Q$ cai na elipse de 1 desvio: $\delta^\top \Sigma_P^{-1} \delta = 1$.
+
+Com os termos de covariância, $D_{KL}(P \Vert Q) = 2.81$ nats e $D_{KL}(Q \Vert P) = 0.82$[^script_ilustracoes].
+
+A covariância tem a mesma assimetria, escrita na parcela $\lambda - \ln \lambda - 1$, em que $\lambda$ é a razão entre a variância de $P$ e a de $Q$ numa direção. A parcela é a distância vertical entre a reta $\lambda - 1$ e a curva $\ln \lambda$, a mesma tangente da prova da desigualdade de Gibbs. Ela é zero em $\lambda = 1$ e cresce dos dois lados, mas não por igual: $Q$ estreito demais, com $\lambda = 4$, dá parcela 1.61, e $Q$ largo demais, com $\lambda = 1/4$, dá 0.64; com o fator $\tfrac{1}{2}$ da KL, 0.81 e 0.32 nats. Com $\lambda = 10$ e $1/10$, as parcelas são 6.70 e 1.40. Em $D_{KL}(P \Vert Q)$, um modelo estreito que deixa dados de fora custa mais que um largo que sobra, a mesma preferência da Ilustração 5.
+
+</div>
+</div>
+<div class="two-column-column">
+<div class="right-column" markdown="1">
+
+<img src="/img/informacao-e-divergencia_15.svg" alt="dois painéis; em cima, círculos cinza de 1 e 2 desvios de P centrados na origem e elipses vermelhas achatadas de 1 e 2 desvios de Q centradas em (0, 1), com uma seta delta da origem ao centro de Q; o centro de P cai na elipse de 2 desvios de Q e o centro de Q cai no círculo de 1 desvio de P; embaixo, a curva lambda menos ln lambda menos 1 em escala logarítmica de lambda, com mínimo zero em 1 e pontos vermelhos de 0.64 em 1/4 e 1.61 em 4" loading="lazy"/>
+
+</div>
+</div>
+</div>
+</div>
+
+</details>
+
+A pergunta prática seguinte é qual variável mudou, e para respondê-la é preciso repartir a KL entre as variáveis. Os termos de média e de traço são somas sobre elas:
+
+$$\delta^\top A \delta = \sum_i \delta_i (A \delta)_i, \qquad \operatorname{Tr}(A \Sigma_P) = \sum_i (A \Sigma_P)_{ii} \label{eq:so-dois-termos-se-dividem-por-1} $$
+
+Essa divisão é natural, mas não única: outras divisões somam o mesmo total. O log-determinante nem isso tem. Ele é o logaritmo do produto dos autovalores, os autovalores misturam as variáveis, e qualquer divisão dele por variável é uma convenção. Repartir igualmente soma a mesma constante a todas as variáveis e não diz nada sobre qual mudou. As parcelas de cada variável podem ser negativas, embora a soma seja $\geq 0$.
+
+<details class="exercicio" markdown="1">
+<summary markdown="span">Exemplo 11</summary>
+
+Em 3 variáveis, $P$ tem média zero e covariância com correlações $0.6$, $0.3$ e $0.5$. $Q$ desloca a média da variável 1 em $0.5$, perde a correlação entre as variáveis 2 e 3 e tem desvio-padrão $1.5$ vezes maior na variável 3. Com $c_i$ igual à soma das três parcelas da variável $i$ menos $1/2$ (a parte do $-d$):
+
+<br/>
+
+| Variável | Média | Traço | Log-det (repartido) | $c_i$ |
+|:--|:--|:--|:--|:--|
+| 1 | 0.2273 | 0.5273 | 0.1578 | 0.4124 |
+| 2 | 0 | 0.5545 | 0.1578 | 0.2124 |
+| 3 | 0 | 0.2586 | 0.1578 | $-0.0836$ |
+
+<br/>
+
+A soma dá $0.541208$, igual à forma fechada; Monte Carlo com 400 mil pontos dá $0.5395 \pm 0.0015$. A variável 3, a única com variância mudada, tem parcela negativa, e a variável 2, que não mudou nada sozinha, tem parcela positiva, porque perdeu a correlação com a 3. O termo de média da variável 1 vale $0.4545 / 2 = 0.2273$, e não $\tfrac{1}{2} \cdot 0.25 = 0.125$, a conta que ignora as correlações ($0.25 = \delta_1^2 / \Sigma_{Q,11}$): a métrica de $Q$ leva as correlações em conta[^script_decomposicao_kl].
+
+</details>
+
+Se $\Sigma_Q$ é singular, como quando uma variável é constante na referência, $Q$ vive num subespaço de medida zero, e se $P$ põe massa fora dele a KL é infinita, como no caso discreto da seção de [divergência de kullback-leibler](#divergência-kl-e-informação-mútua). Na base dos autovetores $v_j$ de $\Sigma_Q$, com autovalores $\lambda_j$:
+
+$$D_{KL}(P \Vert Q) = \tfrac{1}{2} \sum_j \left[ \frac{(v_j^\top \delta)^2 + v_j^\top \Sigma_P v_j}{\lambda_j} + \ln \lambda_j \right] - \tfrac{1}{2} \ln \det \Sigma_P - \tfrac{d}{2} \label{eq:a-kl-explode-quando-a-1} $$
+
+Um piso, $\lambda_j \to \max(\lambda_j, \lambda_{\min})$, torna a conta finita, mas a direção cortada ainda contribui com $\frac{(v_j^\top \delta)^2 + v_j^\top \Sigma_P v_j}{2 \lambda_{\min}}$: o deslocamento de média e a variância atual entram juntos, e o valor cresce como $1/\lambda_{\min}$.
+
+No script do Exemplo 11, com a variável 3 zerada na referência, a média deslocada em 0.5 nessa variável e $\lambda_{\min} = 0.0067$, a KL vai a $90.89$; o termo de média da variável 3 dá $18.75$ e o de traço, $75.00$.
+{: .ilustracao}
+
+Para gaussianas, os log-determinantes das duas direções têm sinais opostos e se cancelam. A Jeffreys fica só com médias e traços, que se repartem por variável, e perde o termo que não se reparte:
+
+$$\boxed{J(P, Q) = \tfrac{1}{2} \delta^\top (\Sigma_P^{-1} + \Sigma_Q^{-1}) \delta + \tfrac{1}{2} \operatorname{Tr}\left( \Sigma_Q^{-1} \Sigma_P + \Sigma_P^{-1} \Sigma_Q - 2 I \right)} \label{eq:jeffreys-e-a-soma-das-duas-2} $$
+
+Na definição de 1946, $J$ é a soma, sem fator $1/2$; há textos que chamam de Jeffreys a média $J/2$, e aí os coeficientes viram $1/4$. Uma fórmula de Jeffreys com coeficientes 1/4 usa a média.
+
+No Exemplo 11, $J = 1.429656$ pela soma das duas KL e pela forma sem log-determinante.
+{: .ilustracao}
+
+### informação mútua estimada
 
 A correlação de Pearson só vê dependência linear. Com $X \sim \mathcal{N}(0, 1)$ e $Y = X^2 + Z$, em que $Z$ é um ruído, ela dá $-0.0082$, embora $Y$ seja quase função de $X$; a informação mútua, estimada pelo KSG mais abaixo, dá $0.8106$ nats.
 {: .ilustracao}
@@ -1082,7 +1478,7 @@ que leva $I \in [0, \infty)$ a $r \in [0, 1)$. Três propriedades:
 2. $r$ não tem sinal: dependências positiva e negativa de mesma intensidade dão o mesmo $r$;
 3. perto de zero, $r \approx \sqrt{2 I}$, o que amplifica qualquer erro de $I$.
 
-### vizinhos mais próximos estimam a informação mútua
+#### vizinhos mais próximos estimam a informação mútua
 
 Com dados, a densidade não é conhecida. O estimador de Kraskov, Stögbauer e Grassberger[^kraskov2004] (KSG), de 2004, a estima ponto a ponto; os autores queriam conferir se as componentes de uma análise de componentes independentes eram de fato independentes, e partiram do estimador de entropia por vizinhos de Kozachenko e Leonenko, de 1987[^kozachenko1987]. A bola em volta de um ponto que vai até o seu $k$-ésimo vizinho guarda cerca de $k$ dos $N$ pontos, então sua massa de probabilidade é $\approx k/N$, e massa dividida por volume é a densidade local. A conta exata com a distribuição dessa massa troca $\ln(k/N)$ por $\psi(k) - \psi(N)$, em que $\psi$ é a [função digama][w_digama], a derivada de $\ln \Gamma$. A massa $p$ da bola tem [distribuição beta][w_beta] de parâmetros $k$ e $N - k$, com média $k/N$, mas o estimador precisa da média de $\ln p$, e o logaritmo é côncavo: pela desigualdade de Jensen, $\mathbb{E}[\ln p] < \ln \mathbb{E}[p]$. A digama é a correção exata, $\mathbb{E}[\ln p] = \psi(k) - \psi(N)$ (eq. 17 do artigo).
 
@@ -1102,7 +1498,7 @@ em que $\langle \cdot \rangle$ é a média sobre os pontos. Usar o mesmo $\epsil
 Para uma variável discreta $X$ e uma contínua $Y$, Ross[^ross2014] troca as contagens: o raio sai do $k$-ésimo vizinho entre os pontos com o mesmo rótulo de $x_i$, e $m_i$ conta os pontos de todo o conjunto dentro desse raio, com $\hat{I} = \psi(N) - \langle \psi(N_x) \rangle + \psi(k) - \langle \psi(m) \rangle$, em que $N_x$ é o número de pontos com o rótulo de $x_i$. O scikit-learn implementa os dois estimadores em `mutual_info_regression` e `mutual_info_classif`, com $k = 3$, e troca estimativas negativas por zero.
 
 <details class="exercicio" markdown="1">
-<summary markdown="span">Ilustração 10</summary>
+<summary markdown="span">Ilustração 13</summary>
 
 <div class="two-column-section">
 <div class="two-column-row">
@@ -1178,7 +1574,7 @@ Com $\rho = 0.5$, o KSG dá $0.1470$ nats, igual ao do scikit-learn, contra $0.1
 Esse viés não é acaso de uma amostra. Em 300 réplicas com $\rho = 0$, a estimativa cortada em zero tem viés de $+0.0083$ nats com $n = 1000$, e o $r$ médio fica em $0.0793$[^script_ksg_vies]. Variáveis independentes aparecem com "correlação" perto de $0.08$.
 {: .ilustracao}
 
-### a matriz de coeficientes pode não ser uma covariância
+#### a matriz de coeficientes pode não ser uma covariância
 
 Com o $r$ de Linfoot em mãos, a tentação é montar com ele uma matriz, par a par, e usá-la onde se usaria a matriz de correlação, por exemplo na KL entre gaussianas. Uma matriz de covariância é sempre semidefinida positiva, porque $v^\top \Sigma v$ é a variância de $v^\top X$. Uma matriz montada par a par com coeficientes de Linfoot não tem essa garantia.
 
@@ -1186,14 +1582,14 @@ Para quatro gaussianas com correlações $R_{ij} = 0.9 \cos(\theta_i - \theta_j)
 {: .ilustracao}
 
 <details class="exercicio" markdown="1">
-<summary markdown="span">Ilustração 11</summary>
+<summary markdown="span">Ilustração 14</summary>
 
 <div class="two-column-section">
 <div class="two-column-row">
 <div class="two-column-column">
 <div class="left-column" markdown="1">
 
-Uma correlação é um cosseno. Centrando cada variável, as $n$ observações formam um vetor de $\mathbb{R}^n$, e a correlação de Pearson entre duas variáveis é o cosseno do ângulo entre os dois vetores. A matriz de correlação é a tabela dos produtos internos de vetores de comprimento 1, uma [matriz de Gram][w_gram], e por isso é semidefinida positiva: $v^\top R v$ é o comprimento ao quadrado do vetor $\sum_i v_i u_i$, com $u_i$ o vetor da variável $i$.
+Como em [correlação é cosseno](#correlação-é-cosseno), a matriz de correlação é a tabela dos produtos internos de vetores de comprimento 1, e por isso é semidefinida positiva: $v^\top R v$ é o comprimento ao quadrado do vetor $\sum_i v_i u_i$, com $u_i$ o vetor da variável $i$.
 
 Quatro variáveis cujos vetores fazem 0°, 45°, 90° e 135° com a primeira, num plano, têm $r_{14} = \cos 135° = -0.71$. A matriz de Linfoot troca isso por $\lvert r_{14} \rvert = 0.71$, que pede $x_4$ a 45° de $x_1$, como a seta vermelha. Nessa posição, porém, $x_4$ fica a 135° de $x_3$, e a matriz pede 45° também ali.
 
@@ -1213,7 +1609,7 @@ Nenhuma arrumação dos quatro vetores, em nenhuma dimensão, atende a todos os 
 
 </details>
 
-Multiplicar pelos desvios-padrão dos dois lados não conserta, porque a [lei de inércia de Sylvester][w_sylvester] preserva o número de autovalores negativos[^higham2002]. [James Joseph Sylvester][w_jjsylvester] publicou a prova em 1852[^sylvester1852]: trocar $S$ por $D S D$, com $D$ inversível, muda os autovalores, mas não quantos são positivos, negativos ou nulos. Na Ilustração 6, a matriz de diagonal 1 e fora da diagonal 1.2 tem determinante $-0.44$, um autovalor de cada sinal; com $D = \operatorname{diag}(2, 1)$, $D S D$ tem linhas $(4, 2.4)$ e $(2.4, 1)$ e determinante $4 - 5.76 = -1.76$, ainda um de cada sinal. A matriz precisa de regularização, como as da seção de [estatística multivariada](#estatística-multivariada).
+Multiplicar pelos desvios-padrão dos dois lados não conserta, porque a [lei de inércia](#a-lei-de-inércia-e-os-autovalores-generalizados) preserva o número de autovalores negativos[^higham2002].
 
 A informação mútua vê dependências que a covariância não vê, mas não todas.
 
@@ -1222,11 +1618,9 @@ No caso $Y = X^2 + Z$ do começo da seção, trocar $Y$ por $-Y$, ou por $2 - Y$
 
 Uma medida feita só de informação mútua par a par não distingue os dois casos, nem vê dependência que só aparece em três ou mais variáveis juntas.
 
-## entropia relativa quântica
+### entropia relativa quântica
 
-<p class="topico">informação</p>
-
-A KL entre gaussianas mistura três coisas: a média, a escala e a forma da covariância. Às vezes interessa só a forma, isto é, se os eixos principais e a fração da variância em cada eixo mudaram. A mecânica quântica já tem a ferramenta. Uma covariância dividida pelo traço é uma [matriz densidade][w_matdens] $\rho$, simétrica, semidefinida positiva e de traço 1, e pelo teorema espectral, $\rho = \sum_i p_i \, x_i x_i^\top$, os autovalores $p_i$ formam uma distribuição de probabilidade[^carlen2010]. Funções de matriz agem nos autovalores, como na seção de [estatística multivariada](#distância-de-mahalanobis-e-funções-de-matriz), e a [entropia de von Neumann][w_vonneumann] é a de Shannon dos autovalores:
+A KL entre gaussianas mistura três coisas: a média, a escala e a forma da covariância. Às vezes interessa só a forma, isto é, se os eixos principais e a fração da variância em cada eixo mudaram. A mecânica quântica já tem a ferramenta. Uma covariância dividida pelo traço é uma [matriz densidade][w_matdens] $\rho$, simétrica, semidefinida positiva e de traço 1, e pelo teorema espectral, $\rho = \sum_i p_i \, x_i x_i^\top$, os autovalores $p_i$ formam uma distribuição de probabilidade[^carlen2010]. Funções de matriz agem nos autovalores, como na [teoria espectral](#teoria-espectral), e a [entropia de von Neumann][w_vonneumann] é a de Shannon dos autovalores:
 
 $$S(\rho) = -\operatorname{Tr} \rho \ln \rho = -\sum_i p_i \ln p_i \label{eq:entropia-relativa-quantica-1} $$
 
@@ -1257,7 +1651,7 @@ Ela não é invariante, porém, a mudar a unidade de uma variável só: $\Sigma 
 Como a soma da diagonal é o traço, a matriz $M = \rho (\ln \rho - \ln \sigma)$ dá uma decomposição exata, $S(\rho \Vert \sigma) = \sum_j M_{jj}$. Os termos $M_{jj}$, porém, dependem da base: rodar as variáveis troca a diagonal e mantém o traço. Eles podem ser negativos, e o logaritmo de matriz mistura as variáveis, de modo que cada $M_{jj}$ carrega as correlações da variável $j$ com as outras.
 
 <details class="exercicio" markdown="1">
-<summary markdown="span">Ilustração 12</summary>
+<summary markdown="span">Ilustração 15</summary>
 
 <div class="two-column-section">
 <div class="two-column-row">
@@ -1314,9 +1708,7 @@ O valor populacional do último caso é $0.2867$; com 5 mil pontos, o erro típi
 
 </details>
 
-## topologia
-
-<p class="topico">topologia</p>
+### topologia
 
 As divergências até aqui veem a matriz de correlação entrada por entrada. A estrutura da dependência, quais variáveis andam juntas em blocos e onde há laços, pede outra ferramenta: contar, para cada limiar de correlação, quantos pedaços e buracos o grafo das correlações tem.
 
@@ -1341,7 +1733,7 @@ em que $\beta_p$ é o $p$-ésimo [número de Betti][w_betti]: $\beta_0$ conta co
 1. o simplexo cheio sobre $n$ vértices (todos os subconjuntos) tem $\chi = 1$, para todo $n$;
 2. a característica é aditiva em união disjunta, então $m$ blocos cheios e separados têm $\chi = m$, e $n$ vértices isolados têm $\chi = n$.
 
-### de uma matriz de correlação a um complexo
+#### de uma matriz de correlação a um complexo
 
 Dada uma matriz de correlação $R$ com $p$ variáveis e um limiar $t \in [0, 1]$, o grafo $G_t$ liga $i$ e $j$ quando $\lvert r_{ij} \rvert \geq t$. O complexo de cliques de $G_t$ tem como simplexos os conjuntos de vértices ligados dois a dois: um $k$-simplexo é uma [clique][w_clique] de $k + 1$ vértices. É o complexo de Vietoris-Rips da dissimilaridade $1 - \lvert r_{ij} \rvert$, com diâmetro $1 - t$.
 
@@ -1351,7 +1743,7 @@ $$\chi(t) = p + \sum_{S : \lvert S \rvert \geq 2} (-1)^{\lvert S \rvert - 1} \, 
 
 uma escada com degraus nos valores $\lvert r_{ij} \rvert$[^dlotko2023]. Em $t = 0$ o grafo é completo e $\chi(0) = 1$; em $t = 1$ sobram $p$ vértices isolados e $\chi(1) = p$. No meio, a curva pode ficar negativa, porque laços puxam $\chi$ para baixo.
 
-### distância entre curvas de euler
+#### distância entre curvas de euler
 
 Duas matrizes $P$ e $Q$ com as mesmas variáveis se comparam pela área entre as curvas:
 
@@ -1365,7 +1757,7 @@ Um anel de variáveis é um ciclo no grafo das correlações, e não o anel da �
 A curva só vê a soma alternada, e uma separação em grupos que preserve essa soma passa despercebida.
 
 <details class="exercicio" markdown="1">
-<summary markdown="span">Ilustração 13</summary>
+<summary markdown="span">Ilustração 16</summary>
 
 <div class="two-column-section">
 <div class="two-column-row">
@@ -1425,6 +1817,191 @@ Em $t = 0.5$, $\chi_P = 2$, os dois blocos cheios, e $\chi_Q = 8$, oito vértice
 
 </details>
 
+## glossário
+
+<p class="topico">termos</p>
+
+Os termos técnicos do texto, em ordem alfabética, com o nome em inglês e uma definição curta.
+
+<br/>
+
+| Termo | Em inglês | Definição |
+|:--|:--|:--|
+| $\sigma$-álgebra | _sigma-algebra_ | É a coleção dos eventos aos quais se dá probabilidade; contém $\Omega$ e é fechada para complemento e para união enumerável. |
+| aditividade enumerável, axioma A3 | _countable additivity_ | A probabilidade de uma união de infinitos eventos disjuntos é a soma das probabilidades de cada um. |
+| $A_n \uparrow A$, continuidade da probabilidade | _continuity of probability measure_ | $A_n \uparrow A$ diz que cada $A_n$ contém o anterior e a união de todos é $A$; então $P(A_n)$ sobe até $P(A)$. |
+| análise de componentes independentes | _independent component analysis, ICA_ | A ICA separa sinais misturados em fontes independentes; o exemplo clássico separa vozes gravadas juntas por vários microfones. |
+| autovalor | _eigenvalue_ | É o fator $\lambda$ de $S u = \lambda u$: quanto a matriz estica o autovetor $u$. A matriz de linhas $(2, 1)$ e $(1, 2)$ tem autovalores 3 e 1. |
+| autovalor generalizado | _generalized eigenvalue_ | É um autovalor de $\Sigma_Q^{-1}\Sigma_P$: a razão entre a variância de $P$ e a de $Q$ numa direção em que as duas ficam diagonais. Com o par da teoria espectral, são 4 e 0.25. |
+| autovetor | _eigenvector_ | É a direção $v$ que a matriz não gira, só estica: $Av = \lambda v$. Com $A$ de linhas $(2, 1)$ e $(1, 2)$, $(1, 1)$ sai multiplicado por 3. |
+| base de autovetores | _eigenbasis_ | Uma base é um conjunto de vetores em que todo vetor se escreve como combinação única. Na base dos autovetores, a matriz fica diagonal. |
+| bijetora | _bijective_ | $g$ é bijetora quando leva cada $x$ a um $y$ diferente e cobre todos os $y$, então tem inversa; metros para centímetros é bijetora, e $x \mapsto x^2$ em $\mathbb{R}$ não é. |
+| bin | _bin_ | Um bin é um intervalo do histograma, como "score de 600 a 620"; a fração de clientes em cada bin vira uma distribuição discreta. |
+| bit | _bit_ | 1 bit é a informação de uma escolha entre 2 opções igualmente prováveis, como uma moeda honesta. |
+| cardinalidade $\lvert \mathcal{A}_X \rvert$ | _cardinality_ | É o número de elementos do conjunto; para um dado, 6. |
+| carteira de ações | _stock portfolio_ | É um conjunto de ações com pesos; o risco dela é $w^\top \Sigma w$, uma forma quadrática da covariância dos retornos. |
+| caudas | _tails_ | As caudas são as regiões extremas da distribuição, com valores raros; num score de média 600 e desvio 50, abaixo de 450 ou acima de 750. |
+| código binário, código de Huffman | _binary code, Huffman code_ | Um código binário troca cada resultado por uma sequência de 0 e 1. O de Huffman (1952) é o código de prefixo de menor comprimento médio. No dado viciado, gasta 2.20 bits por jogada, contra a entropia de 2.16. |
+| coeficiente binomial e fatorial | _binomial coefficient, factorial_ | $N! = 1 \cdot 2 \cdots N$, e o coeficiente conta de quantas ordens $n_B$ pretas cabem em $N$ sorteios; com $N = 4$ e $n_B = 2$, são 6. |
+| colchete de Iverson $[i = j]$ | _Iverson bracket_ | Vale 1 se a condição é verdadeira e 0 se é falsa; aqui soma 0.1 só na diagonal. |
+| complemento $A^c$ | _complement_ | $A^c$ são os resultados fora de $A$; o complemento de "par" é {1, 3, 5}. |
+| complexo de Vietoris-Rips | _Vietoris-Rips complex_ | Para uma escala $r$, todo conjunto de pontos a até $r$ uns dos outros, dois a dois, vira um simplexo. |
+| complexo simplicial, simplexo | _simplicial complex, simplex_ | Um complexo simplicial é uma coleção de conjuntos de vértices que contém todo subconjunto de cada membro: se o triângulo de vértices 1, 2 e 3 está nela, as três arestas e os três vértices também estão. Cada membro é um simplexo, de dimensão igual ao número de vértices menos 1. |
+| componente conexa, laço, cavidade | _connected component, cycle / 1-hole, void / 2-hole_ | Componente conexa é um pedaço separado; laço é um buraco cercado por arestas, como o de um anel; cavidade é um vazio fechado por faces, como o interior de uma bola oca. |
+| congruência $D S D$ | _congruence transformation_ | $S \mapsto B^\top S B$ é uma congruência. A lei de Sylvester vale para toda $B$ inversível, e não só para a diagonal. |
+| constante de Planck, grau de liberdade | _Planck constant, degree of freedom_ | $h = 6.63 \times 10^{-34}$ J·s é a menor área de célula que a mecânica quântica permite no plano $(q, p)$. Um grau de liberdade é cada coordenada independente do movimento; na qui-quadrado e no ddof, é cada quantidade que varia livremente, como os $n - 1$ desvios $x_k - \bar{x}$ que sobram depois de fixar a média. |
+| conteúdo de informação, surpresa | _information content, surprisal, self-information_ | $h(x) = \log_2 \frac{1}{P(x)}$: quanto um resultado informa. Uma moeda honesta dá 1 bit, e o 6 de um dado honesto, 2.58 bits. |
+| convenção $0 \log (1/0) = 0$ | _convention_ | Ela vem de um limite: $p \log_2 (1/p)$ vale 0.066 com $p = 0.01$ e 0.0013 com $p = 0.0001$, e tende a 0. |
+| covariância, matriz de covariância | _covariance, covariance matrix_ | $\Sigma = \mathbb{E}[(x - \mu)(x - \mu)^\top]$: variâncias na diagonal e covariâncias fora dela. Um desvio $(1, 2)$ contribui com a matriz de linhas $(1, 2)$ e $(2, 4)$. |
+| decis | _deciles_ | São os 9 cortes que dividem os dados em 10 faixas de 10% cada. |
+| decomposição de Cholesky | _Cholesky decomposition_ | Escreve uma matriz definida positiva como $L L^\top$, com $L$ triangular inferior. Com diagonal 1 e fora da diagonal 0.8, $L$ tem linhas $(1, 0)$ e $(0.8, 0.6)$. |
+| definida positiva | _positive definite_ | $\Sigma$ é definida positiva quando $v^\top \Sigma v > 0$ para todo vetor $v \neq 0$: toda combinação das variáveis tem variância maior que zero. Equivale a todos os autovalores positivos. |
+| derivada | _derivative_ | É a taxa de variação de $g$ num ponto: quantas unidades de saída por unidade de entrada. |
+| desigualdade de Gibbs | _Gibbs' inequality_ | $D_{KL}(P \Vert Q) \geq 0$, com igualdade só em $Q = P$: nenhum código feito para um modelo $Q$ comprime os dados de $P$, em média, melhor que o feito para $P$. Com o dado viciado, o código do honesto gasta 0.42 bit a mais por jogada. |
+| desigualdade de Jensen | _Jensen's inequality_ | Para $\varphi$ convexa, $\mathbb{E}[\varphi(X)] \geq \varphi(\mathbb{E}[X])$. Com $X$ igual a 0 ou 2 e $\varphi(x) = x^2$, a média dos quadrados é 2 e o quadrado da média é 1. |
+| desigualdade triangular, pseudométrica, estabilidade | _triangle inequality, pseudometric, stability_ | Desigualdade triangular: $D(a, c) \leq D(a, b) + D(b, c)$. Uma pseudométrica é uma métrica que pode dar $D = 0$ entre objetos diferentes. Estabilidade quer dizer que uma perturbação de tamanho $\epsilon$ nos dados move a curva em no máximo uma quantidade proporcional a $\epsilon$. |
+| desvio-padrão | _standard deviation_ | É a raiz da variância, na unidade dos dados; mede a distância típica de um valor até a média. |
+| determinante | _determinant_ | $\lvert \det A \rvert$ é o volume do paralelepípedo formado pelas colunas de $A$ e é o produto dos autovalores. A matriz de linhas $(4, 2)$ e $(2, 2)$ tem determinante 4. |
+| diagonalizar | _diagonalize_ | É escrever $A = Q\Lambda Q^{-1}$ com $\Lambda$ diagonal: na base dos autovetores, a matriz só estica cada eixo. |
+| disjuntos | _disjoint / mutually exclusive_ | Dois eventos são disjuntos quando não têm resultado em comum, como {1, 2} e {5, 6}. |
+| dissimilaridade, diâmetro | _dissimilarity, diameter_ | A dissimilaridade é uma "distância" que pode não cumprir a desigualdade triangular, e o diâmetro é a maior dissimilaridade dentro do conjunto. |
+| distância de Mahalanobis | _Mahalanobis distance_ | $\sqrt{(x - \mu)^\top \Sigma^{-1} (x - \mu)}$, a distância ao centro em desvios da nuvem. Com correlação 0.8, $(1, -1)$ está a 3.16 desvios, e $(1, 1)$, a 1.05. |
+| distância euclidiana | _Euclidean distance_ | É a distância da régua, $\sqrt{\sum_i (x_i - y_i)^2}$; de $(0, 0)$ a $(3, 4)$ vale 5. |
+| distância, métrica | _metric, distance function_ | Uma métrica $d$ cumpre $d(a, b) \geq 0$, $d(a, b) = 0$ só se $a = b$, $d(a, b) = d(b, a)$ e $d(a, c) \leq d(a, b) + d(b, c)$. A KL falha a simetria e a desigualdade triangular. |
+| distribuição beta | _beta distribution_ | É uma distribuição em $[0, 1]$ para uma proporção. Beta(1, 1) é a uniforme, e Beta$(a, b)$ tem média $a/(a+b)$. |
+| distribuição qui-quadrado | _chi-squared distribution_ | É a distribuição da soma dos quadrados de $k$ normais padrão independentes. Ela tem média $k$, e com $k = 9$ passa de 16.9 em só 5% das vezes. |
+| divergência KL, entropia relativa | _Kullback-Leibler divergence, relative entropy_ | $D_{KL}(P \Vert Q) = \sum_x P(x) \log_2 \frac{P(x)}{Q(x)}$: a surpresa média a mais de quem usa o modelo $Q$ com dados de $P$. $D_{KL}(\text{viciado} \Vert \text{honesto}) = 0.42$ bit. |
+| drift | _data drift, distribution shift_ | Drift é a mudança da distribuição dos dados entre a amostra em que o modelo foi desenvolvido e a produção, os clientes que chegam depois. Na Ilustração 8, um score com média 15 pontos acima dá PSI 0.083. |
+| elipse, semieixos | _ellipse, semi-axes_ | Os semieixos são as metades dos dois diâmetros perpendiculares da elipse: o maior e o menor. |
+| encolhimento | _shrinkage_ | Encolher é puxar uma estimativa ruidosa na direção de um alvo simples, trocando um pouco de viés por muito menos variância. |
+| entropia | _entropy_ | $H(X) = \sum_x P(x) \log_2 \frac{1}{P(x)}$: a surpresa média de um resultado. O dado honesto tem 2.58 bits, e o viciado, 2.16. |
+| entropia cruzada | _cross-entropy_ | $H(P, Q) = \sum_x P(x) \log_2 \frac{1}{Q(x)}$: a surpresa média de quem usa o modelo $Q$ com dados de $P$; vale $H(P) + D_{KL}(P \Vert Q)$. Com dados do viciado e o modelo honesto, 2.58 bits. |
+| $\mathbb{E}_P$ | _expectation under P_ | O índice diz qual distribuição pondera a média: $\mathbb{E}_P[g] = \int p(x) g(x)\,dx$. |
+| equação de Sackur-Tetrode, gás ideal monoatômico | _Sackur-Tetrode equation, monatomic ideal gas_ | Num gás ideal monoatômico, como o hélio, os átomos não interagem; a equação dá a sua entropia sem constante arbitrária. |
+| equação funcional de Cauchy | _Cauchy's functional equation_ | É a equação $g(s + t) = g(s) + g(t)$; entre as funções contínuas, só as retas pela origem, $g(t) = ct$, a resolvem. |
+| $\pm$, erro-padrão | _standard error_ | É o desvio-padrão da estimativa entre amostras repetidas. |
+| espaço amostral $\Omega$ | _sample space_ | $\Omega$ é o conjunto de todos os resultados possíveis; num dado, {1, 2, 3, 4, 5, 6}. |
+| espaço de fase | _phase space_ | Cada ponto do espaço de fase é um estado mecânico completo: posição $q$ e momento $p$ de cada partícula. Com $N$ partículas em 3D, ele tem $6N$ dimensões. |
+| esperança $\mathbb{E}$ | _expectation, expected value_ | $\mathbb{E}[g(X)] = \sum_x P(x) g(x)$, ou $\int f(x) g(x)\,dx$, é a média de $g$ ponderada pelas probabilidades. No dado honesto, $\mathbb{E}[X] = 3.5$. O índice diz qual distribuição pondera: $\mathbb{E}_P[g] = \int p(x) g(x)\,dx$. |
+| estimador de máxima verossimilhança | _maximum likelihood estimator, MLE_ | A verossimilhança é a probabilidade dos dados vista como função do parâmetro. O EMV é o parâmetro que a maximiza; 7 caras em 10 lançamentos dão $\hat{p} = 0.7$. |
+| estimativa, estimador | _estimate, estimator_ | Um estimador é uma fórmula aplicada à amostra para adivinhar um parâmetro da população, como $\bar{x}$ para $\mu$; o número que sai é a estimativa. |
+| evento | _event_ | Um evento é um conjunto de resultados, como "o dado deu par" = {2, 4, 6}. |
+| evidência | _evidence, marginal likelihood_ | O denominador da fórmula de Bayes, $P(\text{dados}) = \sum_h P(h) P(\text{dados} \mid h)$; não depende da hipótese e só faz a posterior somar 1. No Exemplo 2, $P(t = 1) = 0.059$. |
+| filtração | _filtration_ | É uma sequência de complexos encaixados, cada um contido no seguinte; descer $t$ só acrescenta arestas e cliques. |
+| forma quadrática $v^\top S v$ | _quadratic form_ | É o número $\sum_{i,j} v_i S_{ij} v_j$. Com $S$ de linhas $(2, 1)$ e $(1, 2)$ e $v = (1, 1)$, vale 6. |
+| forward KL | _forward KL_ | Ajustar o modelo $Q$ minimizando $D_{KL}(P \Vert Q)$, com os pesos de $P$; o ajuste cobre toda a massa de $P$. Na Ilustração 5, sai $\mathcal{N}(0, 2.09^2)$, sobre as duas corcovas. Bishop e Murphy trocam os nomes _forward_ e _reverse_. |
+| função côncava, tangente | _concave function, tangent line_ | Uma função é côncava quando o segmento entre dois pontos do gráfico fica abaixo dele; o $\ln$ é côncavo, e $\ln 2 = 0.69$ fica acima de $(\ln 1 + \ln 3)/2 = 0.55$. A tangente é a reta que toca a curva num ponto com a mesma inclinação. |
+| função contínua | _continuous function_ | Uma mudança pequena em $p$ dá uma mudança pequena em $h(p)$, sem saltos. |
+| função convexa | _convex function_ | Uma função é convexa quando o segmento entre dois pontos do gráfico fica acima dele, como $x^2$; é o espelho da côncava. |
+| função de distribuição acumulada empírica | _empirical CDF_ | $F_m(z)$ é a fração dos $m$ pontos com valor $\leq z$; ela sobe em degraus de $1/m$, de 0 a 1. |
+| função gama $\Gamma$ | _gamma function_ | $\Gamma$ estende o fatorial aos reais: $\Gamma(n) = (n-1)!$, e $\Gamma(5) = 24$. A digama $\psi$, definida a partir dela, vale $\psi(1) = -0.5772$ e cresce como $\ln n$. |
+| gaussiana multivariada | _multivariate normal distribution_ | A densidade é $\frac{1}{\sqrt{(2\pi)^d \det \Sigma}} e^{-\frac{1}{2}(x - \mu)^\top \Sigma^{-1}(x - \mu)}$, e as curvas de nível são elipses (elipsoides em $d = 3$, hiperelipsoides em $d > 3$). Com variâncias 1 e correlação 0.8, a altura máxima é 0.265. |
+| grafo, vértice, aresta | _graph, vertex, edge_ | Um grafo é um conjunto de pontos, os vértices, com ligações entre pares, as arestas. Aqui, cada variável é um vértice, e cada correlação forte é uma aresta. |
+| hipérbole | _hyperbola_ | É a curva de $x^2 - y^2 = 1$: dois ramos abertos que nunca se fecham. Ela aparece quando a forma quadrática tem um autovalor de cada sinal. |
+| histograma | _histogram_ | É o gráfico de barras com a contagem de pontos em cada bin. |
+| iid | _independent and identically distributed_ | Observações iid são independentes entre si e vêm todas da mesma distribuição, como jogadas repetidas do mesmo dado. |
+| independência | _independence_ | $X$ e $Y$ são independentes quando $P(x, y) = P(x)P(y)$ para todo par; saber $y$ não muda a chance de $x$. |
+| informação mútua | _mutual information_ | $I(X; Y) = H(X) - H(X \mid Y)$: quanto conhecer $y$ reduz, em média, a incerteza sobre $x$; é a KL entre a conjunta e o produto das marginais. Com o dado escolhido e 10 jogadas, 0.59 bit. |
+| interseção $\cap$ | _intersection_ | $A \cap B$ são os resultados que estão nos dois eventos ao mesmo tempo. |
+| invariância por reparametrização | _reparametrization invariance_ | Uma quantidade é invariante quando não muda se cada variável passa por uma troca inversível e suave, como metros para centímetros. A KL e a informação mútua são; a entropia diferencial não, porque ganha $\ln 100 = 4.6$ nats nessa troca. |
+| inversível | _invertible / nonsingular_ | Uma matriz é inversível quando tem inversa, o que equivale a determinante diferente de zero. |
+| $k$-ésimo vizinho mais próximo | _k-nearest neighbor_ | É o ponto da amostra que fica em $k$-ésimo lugar quando os outros são ordenados pela distância. |
+| lei da probabilidade total | _law of total probability_ | Com eventos $A_i$ que partem $\Omega$, $P(B) = \sum_i P(A_i) P(B \mid A_i)$: a chance de $B$ somada caso a caso. No Exemplo 2, $P(t = 1) = 0.95 \cdot 0.01 + 0.05 \cdot 0.99 = 0.059$. |
+| lei de inércia de Sylvester | _Sylvester's law of inertia_ | Trocar $S$ por $C^\top S C$, com $C$ inversível, muda os autovalores, mas não quantos são positivos, negativos ou nulos. A sela de autovalores 3 e $-1$ vira uma de $14.81$ e $-0.81$. |
+| lei dos grandes números | _law of large numbers_ | A fração de vezes que um evento ocorre se aproxima da sua probabilidade quando o número de ensaios cresce; 10 mil lançamentos de moeda dão cara entre 49% e 51% em 95% das vezes. |
+| limiar | _threshold_ | É o corte $t$: pares com $\lvert r \rvert \geq t$ ganham aresta, e os outros não. |
+| limitante superior | _upper bound_ | É um número que se garante ser maior ou igual ao valor verdadeiro. |
+| log loss | _log loss, binary cross-entropy_ | Um exemplo com rótulo $$y \in \{0, 1\}$$ e probabilidade prevista $q$ custa $-[y \ln q + (1 - y)\ln(1 - q)]$; com $y = 1$, $q = 0.9$ custa 0.105 nat, e $q = 0.1$ custa 2.30. |
+| logaritmo da razão de verossimilhança | _log-likelihood ratio_ | $\log_2 \frac{P(x)}{Q(x)}$: os bits de evidência que o resultado $x$ dá a favor de $P$ contra $Q$; a KL é a média dele sob $P$. Para honesto contra viciado, uma face de 1 a 5 dá 0.74 bit, e um 6, $-1.58$. |
+| logaritmo e raiz de matriz | _matrix logarithm, matrix square root_ | São definidos aplicando a função a cada autovalor. A raiz de $\operatorname{diag}(4, 9)$ é $\operatorname{diag}(2, 3)$. |
+| mass-covering | _mass-covering, inclusive_ | Comportamento do ajuste por forward KL: o modelo põe massa onde $P$ tem massa, mesmo que isso o espalhe sobre os vales. |
+| matriz de inércia | _inertia tensor_ | É a matriz $3 \times 3$ que diz quanto um corpo resiste a girar em torno de cada eixo; seus autovetores são os eixos em que ele gira sem bambolear. |
+| matriz densidade, mecânica quântica | _density matrix_ | Na física, a matriz densidade descreve o estado de um sistema quântico, e seus autovalores são as probabilidades dos estados puros. |
+| matriz diagonal, $\operatorname{diag}$ | _diagonal matrix_ | Uma matriz diagonal só tem números na diagonal e zero no resto. $\operatorname{diag}(a, b)$ multiplica a primeira coordenada por $a$ e a segunda por $b$. |
+| matriz identidade $I$ | _identity matrix_ | $I$ tem 1 na diagonal e 0 no resto e deixa todo vetor como está: $Iv = v$. |
+| matriz inversa $\Sigma^{-1}$ | _matrix inverse_ | $A^{-1}$ desfaz $A$: $A^{-1}A = I$. Ela tem os mesmos autovetores de $A$ e autovalores $1/\lambda_i$, e só existe se nenhum $\lambda_i$ é zero. |
+| matriz jacobiana | _Jacobian matrix_ | A entrada $(i, j)$ é $\partial g_i / \partial x_j$, quanto a saída $i$ muda por unidade da entrada $j$; em 1D, ela é a derivada $g'(x)$. |
+| matriz ortogonal | _orthogonal matrix_ | Colunas de comprimento 1 e perpendiculares entre si, $U^\top U = I$; gira ou reflete sem mudar comprimentos. |
+| matriz simétrica | _symmetric matrix_ | $A$ é simétrica quando $A = A^\top$, isto é, $A_{ij} = A_{ji}$; toda covariância é assim, porque $\mathrm{cov}(X, Y) = \mathrm{cov}(Y, X)$. |
+| matriz singular | _singular matrix_ | Uma matriz singular tem determinante zero, ou seja, algum autovalor zero, e não tem inversa. |
+| matriz triangular inferior | _lower triangular matrix_ | Todos os números acima da diagonal são zero, como na matriz de linhas $(2, 0)$ e $(1, 1)$. |
+| matrizes que comutam | _commuting matrices_ | $AB = BA$. Para simétricas, isso equivale a ter os mesmos autovetores. |
+| mecânica estatística, microestado, constante de Boltzmann $k_B$ | _statistical mechanics, microstate, Boltzmann constant_ | Um microestado é uma configuração exata de todas as partículas, e $k_B = 1.38 \times 10^{-23}$ J/K converte nats em joule por kelvin. |
+| média e variância | _mean, variance_ | A média é o valor esperado, $\mathbb{E}[X]$. A variância é a média do quadrado do desvio até a média, $\mathbb{E}[(X - \mu)^2]$; um dado honesto tem média 3.5 e variância 2.92. |
+| mediana | _median_ | É o valor que deixa metade dos dados abaixo e metade acima; é o quantil de 50%. |
+| mínimos quadrados, eliminação de Gauss | _least squares, Gaussian elimination_ | Mínimos quadrados escolhe os parâmetros que minimizam a soma dos quadrados dos erros. A eliminação de Gauss resolve um sistema linear zerando variáveis linha a linha. |
+| mistura | _mixture distribution_ | Sorteia-se uma moeda e depois um ponto de $P$ ou de $Q$; a densidade é a média das duas. |
+| mode-seeking | _mode-seeking, exclusive_ | Comportamento do ajuste por reverse KL: o modelo se concentra num modo de $P$ e ignora os outros. |
+| Monte Carlo | _Monte Carlo estimation_ | Sorteiam-se muitos pontos de $P$ e calcula-se a média de $\ln p - \ln q$; o erro cai como $1/\sqrt{n}$, e 4 vezes mais pontos cortam o erro pela metade. |
+| mudança de variável | _change of variables formula_ | Esticar a reta por um fator 100 espalha a mesma massa num trecho 100 vezes maior, e a densidade cai 100 vezes. |
+| não paramétrico | _nonparametric_ | Um método não paramétrico não supõe uma família de distribuições com poucos parâmetros, como a normal com $\mu$ e $\sigma$. |
+| nat | _nat_ | A unidade de informação com logaritmo natural; 1 nat vale $1/\ln 2 = 1.443$ bit. |
+| norma $\lVert \cdot \rVert$ | _Euclidean norm_ | É o comprimento do vetor, $\sqrt{\sum_i z_i^2}$; $\lVert (3, 4) \rVert = 5$. |
+| norma de Frobenius | _Frobenius norm_ | $\lVert A \rVert_F = \sqrt{\sum_{i,j} A_{ij}^2}$ trata a matriz como um vetor de $p^2$ números; a de $I_2$ vale $\sqrt{2} = 1.41$. |
+| normal bivariada | _bivariate normal_ | É a gaussiana multivariada com $d = 2$, definida por duas médias, duas variâncias e uma correlação $\rho$. |
+| normalizar, vetor unitário | _normalize, unit vector_ | Normalizar é dividir o vetor pelo seu comprimento, e $(1, 1)$ vira $(1, 1)/\sqrt{2}$, de comprimento 1. |
+| notação $\mathcal{N}(\mu, \sigma^2)$ | _normal distribution notation_ | É a gaussiana de média $\mu$ e variância $\sigma^2$; o segundo argumento é a variância, e não o desvio. |
+| notação $X \sim$ | _distributed as_ | "$X \sim D$" se lê "$X$ segue a distribuição $D$". |
+| $\ln$, número $e$ | _natural logarithm, Euler's number_ | $e = 2.718$, e $\ln$ é o logaritmo nessa base: $\ln e = 1$, $\ln 1 = 0$. |
+| p-valor | _p-value_ | É a probabilidade de ver um afastamento igual ou maior se a hipótese nula fosse verdade; $4 \times 10^{-129}$ diz que isso praticamente nunca aconteceria. |
+| palavra de código, código de prefixo | _codeword, prefix code_ | Palavra de código é a sequência de bits de cada símbolo. Num código de prefixo nenhuma palavra começa outra, e por isso a sequência se decodifica sem separador. |
+| PCA, componentes principais | _principal component analysis_ | Acha as direções de maior variância de uma nuvem: os autovetores da covariância, em ordem de autovalor. No táxi, a primeira componente de (ln distância, ln duração) tem variância 1.155, e a segunda, 0.126. |
+| poliedro convexo | _convex polyhedron_ | É um sólido de faces planas sem reentrâncias, como o cubo. |
+| posterior | _posterior_ | A posterior $P(x \mid y)$ é a probabilidade de cada hipótese depois de ver o dado $y$; a prior é $P(x)$, antes. No Exemplo 3, a posterior da urna 6, com 6 pretas em 10, é 0.276, contra 1/11 = 0.091 de prior. |
+| postos | _ranks_ | O posto é a posição do valor na lista ordenada; os valores (3.1, 10, 0.5) têm postos (2, 3, 1). |
+| princípio da máxima entropia | _maximum entropy principle_ | Entre as distribuições que respeitam o que se sabe, escolhe-se a de maior entropia, que supõe menos. |
+| prior | _prior_ | $P(h)$, a crença sobre a hipótese antes dos dados. No Exemplo 3, cada urna tem prior $1/11 = 0.091$. |
+| probabilidade marginal, regra do produto, regra da soma | _marginal probability, product rule, sum rule_ | Regra do produto: $P(a, b) = P(a)P(b \mid a)$. Regra da soma: $P(a) = \sum_b P(a, b)$. Marginal é a probabilidade de uma variável com a outra somada fora. |
+| produto de matrizes | _matrix multiplication_ | A entrada $(i, j)$ de $AB$ é a soma dos produtos da linha $i$ de $A$ pela coluna $j$ de $B$. |
+| produto interno | _inner product, dot product_ | $u^\top v = \sum_i u_i v_i = \lVert u \rVert \lVert v \rVert \cos\theta$; $(1, 0)$ e $(1, 1)$ dão 1. |
+| projeção $u_i^\top(x - \mu)$ | _projection, coordinate in eigenbasis_ | Com $u_i$ de comprimento 1, $u_i^\top z$ é o comprimento da sombra de $z$ sobre o eixo $u_i$, a coordenada de $z$ nesse eixo. |
+| projetor $x_i x_i^\top$ | _rank-one projector_ | Com $x_i$ de comprimento 1, $x_i x_i^\top$ leva qualquer vetor à sua sombra sobre $x_i$. $\rho$ é a soma desses projetores, com pesos $p_i$. |
+| propriedade cíclica do traço | _cyclic property of the trace_ | É $\operatorname{Tr}(ABC) = \operatorname{Tr}(BCA) = \operatorname{Tr}(CAB)$. O caso usado é $z^\top B z = \operatorname{Tr}(B z z^\top)$; com $B$ de linhas $(2, 1)$ e $(1, 3)$ e $z = (1, 2)$, os dois lados dão 18. |
+| quantil | _quantile_ | O quantil de $q$% é o valor com $q$% dos dados abaixo dele. Os de 25%, 50% e 75% são os quartis, e o de 50% é a mediana. |
+| quociente de Rayleigh | _Rayleigh quotient_ | $R(v) = v^\top S v / v^\top v$, a forma quadrática na direção $v$; fica entre o menor e o maior autovalor. Com $S$ de linhas $(2, 1)$ e $(1, 2)$, $R(1, 0) = 2$ e $R(1, 1) = 3$. |
+| razão de verossimilhança | _likelihood ratio_ | É $P(\text{dado} \mid H_1) / P(\text{dado} \mid H_2)$: quantas vezes o dado é mais provável sob uma hipótese que sob a outra. No Exemplo 4, nenhum 6 em 10 é $(5/6)^{10} / (1/2)^{10} = 165$ vezes mais provável no honesto. |
+| regra da cadeia | _chain rule_ | $H(X, Y) = H(X) + H(Y \mid X)$: a incerteza do par é a de uma variável mais a que sobra da outra. Sai de $P(x, y) = P(x) P(y \mid x)$ tomada em log e em média, e não tem relação com a regra da cadeia da derivada. Com o dado e 10 jogadas, $3.463 = 3.055 + 0.408$. |
+| regularização ridge | _ridge / Tikhonov regularization_ | Somar uma constante à diagonal, $S + c I$, soma $c$ a cada autovalor e mantém os autovetores. No Exemplo 10, somar 0.7167 leva o autovalor $-0.7076$ a 0.0091. |
+| rejeitar a hipótese nula | _reject the null hypothesis_ | Rejeitar é concluir que a hipótese nula não explica os dados, em geral quando o p-valor fica abaixo de 0.05. |
+| relação monótona | _monotonic relationship_ | Numa relação monótona, $y$ só sobe (ou só desce) quando $x$ sobe, mesmo que não em linha reta, como $y = e^x$. |
+| reparametrização inversível e suave | _diffeomorphism, smooth invertible transformation_ | É uma troca de escala que se desfaz e tem derivada contínua, como $x \mapsto e^x$ ou metros para centímetros. |
+| réplicas | _replications, simulation runs_ | Cada réplica sorteia uma amostra nova do mesmo modelo e refaz a estimativa; a média das 300 estima o viés. |
+| reverse KL | _reverse KL_ | Ajustar $Q$ minimizando $D_{KL}(Q \Vert P)$, com os pesos de $Q$; o ajuste se fixa num modo de $P$. Na Ilustração 5, sai $\mathcal{N}(2.00, 0.61^2)$, sobre uma corcova só. |
+| rotação | _rotation_ | É uma matriz ortogonal de determinante 1. Em 2D ela tem linhas $(\cos\theta, -\sin\theta)$ e $(\sin\theta, \cos\theta)$ e gira o plano de $\theta$ sem mudar comprimentos. |
+| scikit-learn, `mutual_info_*` | _scikit-learn_ | É uma biblioteca Python de aprendizado de máquina. As duas funções `mutual_info_*` estimam a informação mútua por vizinhos mais próximos e devolvem nats. |
+| score de crédito | _credit score_ | É o número, de 300 a 850 na Ilustração 8, que o modelo dá a cada cliente; score maior significa menor risco previsto. |
+| scorecard | _credit scorecard_ | É um modelo de crédito em forma de tabela de pontos: cada faixa de cada variável soma pontos, e o total é o score. |
+| segundo momento | _second moment_ | O $k$-ésimo momento é $\mathbb{E}[X^k]$. O primeiro dá a média, o segundo (centrado) a variância e a covariância, o terceiro a assimetria e o quarto as caudas. |
+| semidefinida positiva | _positive semidefinite, PSD_ | $S$ é semidefinida positiva quando $v^\top S v \geq 0$ para todo $v$: admite variância zero numa direção, mas nunca negativa. Equivale a autovalores $\geq 0$. A matriz de diagonal 1 e fora da diagonal 1.2 não é: tem autovalor $-0.2$. |
+| sensibilidade e especificidade | _sensitivity, specificity_ | Sensibilidade é $P(\text{teste}+ \mid \text{doente})$, e especificidade é $P(\text{teste}- \mid \text{saudável})$. "Acurácia" (*accuracy*) tem outro sentido: a fração de acertos sobre todos. |
+| soma de Riemann, integral | _Riemann sum, integral_ | A integral $\int f\,dx$ é a área sob $f$, e a soma de Riemann é a sua aproximação por retângulos de largura $\Delta$. A soma tende à área quando $\Delta \to 0$. |
+| sorteio com reposição | _sampling with replacement_ | A bola volta à urna depois de cada sorteio, e a chance de preta fica a mesma em todos. |
+| suavização aditiva $\varepsilon$ | _additive / Laplace smoothing_ | Soma-se uma constante pequena a cada fração para que nenhum bin seja zero, e o resultado depende da constante escolhida. |
+| subaditividade, P4 | _union bound / subadditivity_ | A união nunca passa da soma, porque a soma conta duas vezes o que os eventos têm em comum. |
+| subespaço, medida zero | _subspace, measure zero / null set_ | Uma reta dentro do plano é um subespaço de área zero; uma densidade 2D dá probabilidade zero a ela. |
+| supremo $\sup$ | _supremum_ | É o menor valor que nenhum termo ultrapassa; na prática, o máximo da diferença entre as duas escadas. |
+| target, rótulo, classificação binária | _target, label, binary classification_ | O target é a variável que o modelo prevê; numa classificação binária ele tem 2 valores, como "pagou" e "não pagou", e cada valor de um exemplo é o seu rótulo. |
+| tempo polinomial | _polynomial time_ | O número de passos cresce como $n^k$, com $k$ fixo, e não como $2^n$; com $n = 100$, $n^3 = 10^6$ passos, contra $1.27 \times 10^{30}$. |
+| teorema espectral | _spectral theorem_ | Toda matriz simétrica real se escreve $S = U \Lambda U^\top$, com $U$ ortogonal e $\Lambda$ diagonal real: girar até os eixos, esticar cada eixo e girar de volta. Cauchy provou em 1829. |
+| termo cruzado | _cross term_ | Ao expandir $(a - b)^\top A (a - b)$, o termo cruzado é a parte $-2a^\top A b$, que mistura $a$ e $b$. |
+| teste de hipótese | _hypothesis test_ | Um teste supõe uma hipótese nula, como "as duas amostras vêm da mesma distribuição", e mede quão raro seria o dado observado se ela fosse verdade. |
+| toro | _torus_ | É a superfície de uma rosquinha, com 1 buraco no meio. |
+| traço | _trace_ | $\operatorname{Tr} S$ é a soma da diagonal, igual à soma dos autovalores. A matriz de linhas $(2, 1)$ e $(1, 2)$ tem traço $4 = 3 + 1$. |
+| transbordar, zerar | _overflow, underflow_ | Um float64 só vai até $1.8 \times 10^{308}$ e desce até $2.2 \times 10^{-308}$ sem perder precisão; 1000 autovalores iguais a 0.1 dão $10^{-1000}$, que vira 0. |
+| transformação afim, $\mathbb{R}^2$ | _affine transformation, real plane_ | $\mathbb{R}^2$ é o plano de pares de reais. $y = Ax + b$ gira, estica ou cisalha com $A$ e depois desloca com $b$. |
+| transposta $^\top$ | _transpose_ | $A^\top$ troca linhas por colunas, e um vetor coluna vira linha. |
+| triangulação | _triangulation_ | É o corte de uma superfície em triângulos colados pelas bordas. O cubo pode ser cortado em 12 ou em 48 triângulos, e $\chi$ dá 2 nos dois casos. |
+| união disjunta | _disjoint union_ | É juntar dois complexos sem nenhum vértice em comum. |
+| variância do estimador | _estimator variance, bias-variance trade-off_ | A variância do estimador mede quanto a estimativa oscila de uma amostra para outra. Um $k$ maior a reduz e aumenta o viés. |
+| variável aleatória | _random variable_ | É uma regra que dá um número a cada resultado do experimento; "soma de dois dados" vale 7 no resultado (3, 4). |
+| variável contínua | _continuous random variable_ | Uma variável contínua assume qualquer valor real num intervalo, como uma altura, e não uma lista finita. |
+| verossimilhança | _likelihood_ | $P(\text{dados} \mid h)$ vista como função da hipótese $h$. No Exemplo 3, com 6 pretas em 10, a urna 6 tem verossimilhança $\binom{10}{6} 0.6^6 0.4^4 = 0.251$. |
+| vetor, $\mathbb{R}^p$ | _p-dimensional real space, vector_ | Um vetor de $\mathbb{R}^p$ é uma lista de $p$ números reais. Uma corrida de táxi com (ln distância, ln duração) é um vetor de $\mathbb{R}^2$. |
+| viés, não viesado | _bias, unbiased_ | Viés é a diferença entre a média do estimador, em muitas amostras, e o valor verdadeiro; um estimador não viesado tem viés zero. Com $n = 5$, dividir por $n$ dá em média 80% da variância, um viés de $-20\%$. |
+| whitening | _whitening_ | Multiplicar $x - \mu$ por $L^{-1}$, com $L L^\top = \Sigma$, deixa as variáveis sem correlação e com variância 1: é a padronização $(x - \mu)/\sigma$ em várias dimensões. |
+
+<br/>
+
 ## referências
 
 [^mackay]: {% reference davidmackay2003 %} Seções 2.1, 2.4, 2.6 e 8.1; versão 7.2, de 2005.
@@ -1451,6 +2028,19 @@ Em $t = 0.5$, $\chi_P = 2$, os dois blocos cheios, e $\chi_Q = 8$, oito vértice
 [^jeffreys1946]: {% reference jeffreys1946 %} Definição de J como a soma das duas KL, conferida em Lin (1991), eq. 2.2.
 [^lpc_yurdakul]: {% reference lpc_yurdakul %} Teorema 3.3 e conclusão.
 [^kullback1951]: {% reference kullback1951 %} A carreira dos dois na NSA está nos verbetes da Wikipedia sobre [Kullback][w_kullback] e [Leibler][w_leibler].
+[^tribus1971]: {% reference tribus1971 %} O texto citado é "no one knows what entropy really is, so in a debate you will always have the advantage".
+[^price1984]: {% reference price1984 %}
+[^cover_stein]: {% reference cover2006 %} Teoremas 11.8.1 e 11.8.3 (lema de Chernoff-Stein).
+[^script_multidimensional]: {% reference script_multidimensional %}
+[^kessy2018]: {% reference kessy2018 %}
+[^deisenroth2020]: {% reference deisenroth2020 %}
+[^mactutor_eigen]: {% reference mactutor_eigen %}
+[^bishop_casca]: {% reference bishop2006 %} Seção 1.4, figura 1.23.
+[^wiki_spectral]: {% reference wiki_spectral %}
+[^rayleigh1877]: {% reference rayleigh1877 %}
+[^hilbert1906]: {% reference hilbert1906 %}
+[^pearson1901]: {% reference pearson1901 %}
+[^hotelling1933]: {% reference hotelling1933 %}
 [^ledoit2004honey]: {% reference ledoit2004honey %}
 [^wiki_linfoot]: {% reference wiki_linfoot %}
 [^hawkins1975]: {% reference hawkins1975 %}
@@ -1524,6 +2114,12 @@ Em $t = 0.5$, $\chi_P = 2$, os dois blocos cheios, e $\chi_Q = 8$, oito vértice
 [w_linfoot]: https://pt.wikipedia.org/wiki/Edward_Linfoot
 [w_beta]: https://pt.wikipedia.org/wiki/Distribui%C3%A7%C3%A3o_beta
 [w_gram]: https://en.wikipedia.org/wiki/Gram_matrix
+[w_rayleigh]: https://pt.wikipedia.org/wiki/John_William_Strutt
+[w_hilbert]: https://pt.wikipedia.org/wiki/David_Hilbert
+[w_vonneumann_p]: https://pt.wikipedia.org/wiki/John_von_Neumann
+[w_pca]: https://pt.wikipedia.org/wiki/An%C3%A1lise_de_componentes_principais
+[w_kpearson]: https://pt.wikipedia.org/wiki/Karl_Pearson
+[w_hotelling]: https://pt.wikipedia.org/wiki/Harold_Hotelling
 [w_leuler]: https://pt.wikipedia.org/wiki/Leonhard_Euler
 [w_lagrange]: https://pt.wikipedia.org/wiki/Joseph-Louis_Lagrange
 [w_acauchy]: https://pt.wikipedia.org/wiki/Augustin-Louis_Cauchy

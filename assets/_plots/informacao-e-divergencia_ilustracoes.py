@@ -1,7 +1,7 @@
 # Ilustrações do post "informação e divergência" feitas só com toys (sem dado externo).
 # rodar de dentro de img/:
 #   uv run -q --no-project --with numpy,scipy,matplotlib python -I ../assets/_plots/informacao-e-divergencia_ilustracoes.py
-# grava img/informacao-e-divergencia_{11,14,15,16,18,19,20,21}.svg; todo número do texto sai dos print
+# grava img/informacao-e-divergencia_{11,14,15,16,18,19,20,21,22,23,24}.svg; todo número do texto sai dos print
 from itertools import combinations
 
 import matplotlib
@@ -346,3 +346,106 @@ for j, t in enumerate(limiares):
     desenha(fig.add_subplot(gs[2, j]), R5, t, circ(5), f"$t = {t}$")
 fig.tight_layout()
 fig.savefig("informacao-e-divergencia_21.svg")
+
+# ---------------------------------------------------------------- 22: KL como inclinação da evidência acumulada
+print("\n== 22: dado honesto contra viciado, evidência acumulada")
+hon = np.full(6, 1 / 6)
+vic = np.array([0.1] * 5 + [0.5])
+llr = np.log2(hon / vic)  # bits a favor do honesto em cada face
+D_hv, D_vh = (hon * llr).sum(), (vic * -llr).sum()
+print(f"log2(P_hon/P_vic) por face: faces 1-5 {llr[0]:+.3f}, face 6 {llr[5]:+.3f} bits")
+print(f"D(honesto||viciado) = {D_hv:.4f} bit; D(viciado||honesto) = {D_vh:.4f} bit")
+print(f"jogadas para 10 bits (1024:1), em média: {10 / D_hv:.1f} com o honesto, {10 / D_vh:.1f} com o viciado")
+r22 = np.random.default_rng(22)
+n_rol = np.arange(101)
+fig, axs = plt.subplots(2, 1, figsize=(7, 9), sharex=True)
+for ax, fonte, sinal, D, tit in ((axs[0], hon, 1, D_hv, "dados do honesto"), (axs[1], vic, -1, D_vh, "dados do viciado")):
+    inclin = []
+    for _ in range(20):
+        faces = r22.choice(6, 100, p=fonte)
+        cam = np.r_[0, np.cumsum(sinal * llr[faces])]
+        ax.plot(n_rol, cam, color=CLARO, lw=1)
+        inclin.append(cam[-1] / 100)
+    ax.plot(n_rol, D * n_rol, color=VERMELHO, lw=2.5, label=f"inclinação $D_{{KL}} = {D:.2f}$ bit")
+    ax.axhline(10, color="k", ls=":", lw=1)
+    ax.text(62, 11, "10 bits: 1024 contra 1", fontsize=12)
+    ax.set_title(tit, fontsize=14)
+    ax.set_ylabel("evidência acumulada (bits)")
+    ax.legend(fontsize=12, frameon=False, loc="upper left")
+    print(f"  {tit}: inclinação média das 20 trajetórias = {np.mean(inclin):.3f} bit por jogada")
+axs[1].set_xlabel("jogadas")
+fig.tight_layout()
+fig.savefig("informacao-e-divergencia_22.svg")
+
+# código ótimo para o viciado usado no honesto (Huffman): 6 -> 1 bit; as outras 5 faces dividem 0.5
+from heapq import heapify, heappop, heappush
+
+
+def huffman(p):
+    h = [(pi, i, [i]) for i, pi in enumerate(p)]
+    heapify(h)
+    comp = np.zeros(len(p), int)
+    cont = len(p)
+    while len(h) > 1:
+        a, b = heappop(h), heappop(h)
+        for s in a[2] + b[2]:
+            comp[s] += 1
+        heappush(h, (a[0] + b[0], cont, a[2] + b[2])); cont += 1
+    return comp
+
+
+L = huffman(vic)
+print(f"comprimentos do código de Huffman do viciado (faces 1..6): {L.tolist()}")
+print(f"médio sob o viciado = {(vic * L).sum():.3f} (H = {-(vic * np.log2(vic)).sum():.3f}); sob o honesto = {(hon * L).sum():.3f} "
+      f"(H + D = {np.log2(6) + D_hv:.3f}; H = {np.log2(6):.3f})")
+Lh = huffman(hon)
+print(f"Huffman do honesto: {Lh.tolist()}, médio {(hon * Lh).sum():.3f}")
+
+# ---------------------------------------------------------------- 23: log loss de um modelo constante
+print("\n== 23: target com 10% de positivos, modelo que prevê q fixo")
+pp = 0.1
+Hpq = lambda q: -(pp * np.log2(q) + (1 - pp) * np.log2(1 - q))
+Hp = Hpq(pp)
+for q in (0.01, 0.1, 0.3, 0.5):
+    print(f"q = {q}: cross-entropy {Hpq(q):.3f} bits, KL = {Hpq(q) - Hp:.3f}; custo de um positivo {-np.log2(q):.2f}, de um negativo {-np.log2(1 - q):.2f}")
+qs = np.linspace(0.005, 0.8, 400)
+fig, ax = plt.subplots(figsize=(7, 5.5))
+ax.plot(qs, Hpq(qs), "k", lw=2, label="$H(p, q)$: log loss média")
+ax.axhline(Hp, color=CINZA, ls=":", lw=1.5)
+ax.text(0.55, Hp - 0.09, f"$H(p) = {Hp:.2f}$ bit", color=CINZA, fontsize=13)
+for q in (0.01, 0.3, 0.5):
+    ax.plot([q, q], [Hp, Hpq(q)], color=VERMELHO, lw=3)
+    ax.text(q + 0.012, (Hp + Hpq(q)) / 2, f"$D_{{KL}} = {Hpq(q) - Hp:.2f}$", color=VERMELHO, fontsize=12)
+ax.plot(pp, Hp, "o", color=VERMELHO, ms=8)
+ax.set(xlabel="probabilidade $q$ que o modelo dá ao positivo", ylabel="bits por exemplo", ylim=(0, 1.3))
+ax.legend(fontsize=12, frameon=False, loc="upper center")
+fig.tight_layout()
+fig.savefig("informacao-e-divergencia_23.svg")
+
+# ---------------------------------------------------------------- 24: KL entre gaussianas de uma variável
+print("\n== 24: P = N(0, 1), Q = N(0.5, 0.6^2)")
+mP, sP, mQ, sQ = 0.0, 1.0, 0.5, 0.6
+kl1 = lambda m0, s0, m1, s1: np.log(s1 / s0) + (s0**2 + (m0 - m1) ** 2) / (2 * s1**2) - 0.5
+pdfP, pdfQ = (lambda x: norm.pdf(x, mP, sP)), (lambda x: norm.pdf(x, mQ, sQ))
+num_pq = quad(lambda x: pdfP(x) * np.log(pdfP(x) / pdfQ(x)), -12, 12)[0]
+num_qp = quad(lambda x: pdfQ(x) * np.log(pdfQ(x) / pdfP(x)), -12, 12)[0]
+print(f"KL(P||Q): fórmula {kl1(mP, sP, mQ, sQ):.4f}, integral {num_pq:.4f} nats; parcelas ln(sQ/sP) = {np.log(sQ / sP):.4f}, "
+      f"(sP^2 + d^2)/(2 sQ^2) = {(sP**2 + (mP - mQ) ** 2) / (2 * sQ**2):.4f}")
+print(f"KL(Q||P): fórmula {kl1(mQ, sQ, mP, sP):.4f}, integral {num_qp:.4f} nats; parcelas ln(sP/sQ) = {np.log(sP / sQ):.4f}, "
+      f"(sQ^2 + d^2)/(2 sP^2) = {(sQ**2 + (mP - mQ) ** 2) / (2 * sP**2):.4f}")
+x = np.linspace(-4, 4, 800)
+fig, axs = plt.subplots(3, 1, figsize=(7, 10), sharex=True, gridspec_kw={"height_ratios": [1, 1, 1]})
+axs[0].fill_between(x, pdfP(x), color=CLARO, label="$P = \\mathcal{N}(0, 1)$")
+axs[0].plot(x, pdfQ(x), color=VERMELHO, lw=2, label="$Q = \\mathcal{N}(0.5, 0.6^2)$")
+axs[0].legend(fontsize=12, frameon=False, loc="upper left")
+axs[0].set_ylabel("densidade")
+for ax, f, g, tit, v in ((axs[1], pdfP, pdfQ, r"$p \ln \frac{p}{q}$", num_pq), (axs[2], pdfQ, pdfP, r"$q \ln \frac{q}{p}$", num_qp)):
+    y = f(x) * np.log(f(x) / g(x))
+    ax.fill_between(x, y, where=y > 0, color=VERMELHO, alpha=0.8, lw=0)
+    ax.fill_between(x, y, where=y < 0, color=CINZA, alpha=0.6, lw=0)
+    ax.axhline(0, color="k", lw=0.8)
+    ax.set_title(f"{tit}: área $= {v:.2f}$ nat", fontsize=14)
+    ax.set_ylabel("nats por unidade de $x$")
+axs[2].set_xlabel("$x$")
+fig.tight_layout()
+fig.savefig("informacao-e-divergencia_24.svg")
