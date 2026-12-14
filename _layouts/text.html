@@ -10,6 +10,8 @@ layout: galeano
 
 <small>tags: <i>{{ page.tags | join: ", "}}</i></small>
 
+<dialog id="zoom" aria-label="imagem ampliada"><img alt=""></dialog>
+
 
 <script>
     var headings = document.querySelectorAll("h2[id]");
@@ -18,4 +20,27 @@ layout: galeano
         headings[i].insertAdjacentHTML('afterbegin',
           '<span class="ss"><a href="#' + headings[i].id + '">&#xa7;</a></span> ');
     }
+
+    // subseções sem o §: o próprio título vira o link para a âncora
+    document.querySelectorAll("h3[id], h4[id]").forEach(function (h) {
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.className = 'titulo-link';
+        while (h.firstChild) a.appendChild(h.firstChild);
+        h.appendChild(a);
+    });
+
+    // clique (ou Enter) na figura abre em tela cheia; clique ou Esc fecha. Pedido do dono, 13/dez/2026
+    var zoom = document.getElementById('zoom'), zoomImg = zoom.querySelector('img');
+    document.querySelectorAll('img[src^="/img/"]').forEach(function (img) {
+        if (img.closest('a')) return;
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        function abre() { zoomImg.src = img.src; zoomImg.alt = img.alt; zoom.showModal(); }
+        img.addEventListener('click', abre);
+        img.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(); }
+        });
+    });
+    zoom.addEventListener('click', function () { zoom.close(); });
 </script>

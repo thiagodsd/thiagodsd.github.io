@@ -1,7 +1,7 @@
 # Ilustrações do post "informação e divergência" feitas só com toys (sem dado externo).
 # rodar de dentro de img/:
 #   uv run -q --no-project --with numpy,scipy,matplotlib python -I ../assets/_plots/informacao-e-divergencia_ilustracoes.py
-# grava img/informacao-e-divergencia_{11,14,15,16,18,19,20,21,22,23,24}.svg; todo número do texto sai dos print
+# grava img/informacao-e-divergencia_{11,14,15,16a-d,18,19,20,21,22a-b,23,24a-c}.svg (a 16, a 22 e a 24 com um arquivo por painel); todo número do texto sai dos print
 from itertools import combinations
 
 import matplotlib
@@ -174,8 +174,8 @@ for nome, (prod, b) in cenarios.items():
 print(f"dev min {dev.min():.1f}; pontos do dev entre 320 e 340: {np.histogram(dev, [320, 340])[0][0]}")
 assert np.isinf(res16["3% num bin vazio"]["PSI"]) and res16["3% num bin vazio"]["JSD"] < np.log(2)
 
-fig, axs = plt.subplots(2, 2, figsize=(7, 7), sharex=True)
-for ax, (nome, (prod, b)) in zip(axs.flat, cenarios.items()):
+for letra, (nome, (prod, b)) in zip("abcd", cenarios.items()):
+    fig, ax = plt.subplots(figsize=(3.5, 3.5))
     bins = np.arange(300, 901, 10.0)
     ax.hist(dev, bins, density=True, color=CLARO)
     ax.hist(prod, bins, density=True, histtype="step", color=VERMELHO, lw=1.5)
@@ -184,10 +184,9 @@ for ax, (nome, (prod, b)) in zip(axs.flat, cenarios.items()):
     ax.set_title(nome, fontsize=12)
     ax.text(0.03, 0.95, f"PSI {psi}\nKS {r['KS']:.3f}\nJSD {r['JSD']:.4f}", transform=ax.transAxes, va="top", fontsize=10)
     ax.set_yticks([]); ax.set_xlim(300, 850)
-for ax in axs[1]:
     ax.set_xlabel("score")
-fig.tight_layout()
-fig.savefig("informacao-e-divergencia_16.svg")
+    fig.tight_layout()
+    fig.savefig(f"informacao-e-divergencia_16{letra}.svg")
 
 # ---------------------------------------------------------------- 17: KSG à mão
 print("\n== 18: KSG com 6 pontos, k = 1, norma do máximo")
@@ -358,8 +357,8 @@ print(f"D(honesto||viciado) = {D_hv:.4f} bit; D(viciado||honesto) = {D_vh:.4f} b
 print(f"jogadas para 10 bits (1024:1), em média: {10 / D_hv:.1f} com o honesto, {10 / D_vh:.1f} com o viciado")
 r22 = np.random.default_rng(22)
 n_rol = np.arange(101)
-fig, axs = plt.subplots(2, 1, figsize=(7, 9), sharex=True)
-for ax, fonte, sinal, D, tit in ((axs[0], hon, 1, D_hv, "dados do honesto"), (axs[1], vic, -1, D_vh, "dados do viciado")):
+for letra, fonte, sinal, D, tit in (("a", hon, 1, D_hv, "dados do honesto"), ("b", vic, -1, D_vh, "dados do viciado")):
+    fig, ax = plt.subplots(figsize=(7, 4.5))
     inclin = []
     for _ in range(20):
         faces = r22.choice(6, 100, p=fonte)
@@ -373,9 +372,10 @@ for ax, fonte, sinal, D, tit in ((axs[0], hon, 1, D_hv, "dados do honesto"), (ax
     ax.set_ylabel("evidência acumulada (bits)")
     ax.legend(fontsize=12, frameon=False, loc="upper left")
     print(f"  {tit}: inclinação média das 20 trajetórias = {np.mean(inclin):.3f} bit por jogada")
-axs[1].set_xlabel("jogadas")
-fig.tight_layout()
-fig.savefig("informacao-e-divergencia_22.svg")
+    ax.set_xlim(-5, 105)  # o mesmo eixo x nas duas figuras
+    ax.set_xlabel("jogadas")
+    fig.tight_layout()
+    fig.savefig(f"informacao-e-divergencia_22{letra}.svg")
 
 # código ótimo para o viciado usado no honesto (Huffman): 6 -> 1 bit; as outras 5 faces dividem 0.5
 from heapq import heapify, heappop, heappush
@@ -434,18 +434,24 @@ print(f"KL(P||Q): fórmula {kl1(mP, sP, mQ, sQ):.4f}, integral {num_pq:.4f} nats
 print(f"KL(Q||P): fórmula {kl1(mQ, sQ, mP, sP):.4f}, integral {num_qp:.4f} nats; parcelas ln(sP/sQ) = {np.log(sP / sQ):.4f}, "
       f"(sQ^2 + d^2)/(2 sP^2) = {(sQ**2 + (mP - mQ) ** 2) / (2 * sP**2):.4f}")
 x = np.linspace(-4, 4, 800)
-fig, axs = plt.subplots(3, 1, figsize=(7, 10), sharex=True, gridspec_kw={"height_ratios": [1, 1, 1]})
-axs[0].fill_between(x, pdfP(x), color=CLARO, label="$P = \\mathcal{N}(0, 1)$")
-axs[0].plot(x, pdfQ(x), color=VERMELHO, lw=2, label="$Q = \\mathcal{N}(0.5, 0.6^2)$")
-axs[0].legend(fontsize=12, frameon=False, loc="upper left")
-axs[0].set_ylabel("densidade")
-for ax, f, g, tit, v in ((axs[1], pdfP, pdfQ, r"$p \ln \frac{p}{q}$", num_pq), (axs[2], pdfQ, pdfP, r"$q \ln \frac{q}{p}$", num_qp)):
+fig, ax = plt.subplots(figsize=(7, 3.6))
+ax.fill_between(x, pdfP(x), color=CLARO, label="$P = \\mathcal{N}(0, 1)$")
+ax.plot(x, pdfQ(x), color=VERMELHO, lw=2, label="$Q = \\mathcal{N}(0.5, 0.6^2)$")
+ax.legend(fontsize=12, frameon=False, loc="upper left")
+ax.set_ylabel("densidade")
+ax.set_xlim(-4, 4)  # o mesmo eixo x nas três figuras
+ax.set_xlabel("$x$")
+fig.tight_layout()
+fig.savefig("informacao-e-divergencia_24a.svg")
+for letra, f, g, tit, v in (("b", pdfP, pdfQ, r"$p \ln \frac{p}{q}$", num_pq), ("c", pdfQ, pdfP, r"$q \ln \frac{q}{p}$", num_qp)):
+    fig, ax = plt.subplots(figsize=(7, 3.6))
     y = f(x) * np.log(f(x) / g(x))
     ax.fill_between(x, y, where=y > 0, color=VERMELHO, alpha=0.8, lw=0)
     ax.fill_between(x, y, where=y < 0, color=CINZA, alpha=0.6, lw=0)
     ax.axhline(0, color="k", lw=0.8)
     ax.set_title(f"{tit}: área $= {v:.2f}$ nat", fontsize=14)
     ax.set_ylabel("nats por unidade de $x$")
-axs[2].set_xlabel("$x$")
-fig.tight_layout()
-fig.savefig("informacao-e-divergencia_24.svg")
+    ax.set_xlim(-4, 4)
+    ax.set_xlabel("$x$")
+    fig.tight_layout()
+    fig.savefig(f"informacao-e-divergencia_24{letra}.svg")

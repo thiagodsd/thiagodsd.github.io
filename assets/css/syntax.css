@@ -348,9 +348,21 @@ dupla coluna
   background-color: #d2d2d2;
 }
 
+/* duas colunas fora de card alinham com o texto: sem margem lateral por fora (pedido do dono, 13/dez/2026) */
+.two-column-section:not(.exercicio *) { margin-left: 0; margin-right: 0; }
+.two-column-section:not(.exercicio *) .left-column { margin-left: 0; }
+.two-column-section:not(.exercicio *) .right-column { margin-right: 0; }
+/* imagem à esquerda em 1/4 e texto nos 3/4 da direita (pedido do dono, 13/dez/2026; antes 1/3); no celular, a imagem vem primeiro */
+.imagem-esquerda .two-column-column:has(> .right-column) { order: -1; }
+.imagem-esquerda .two-column-column:has(> .left-column) { flex-grow: 3; }
+.imagem-esquerda:not(.exercicio *) .right-column { margin-left: 0; margin-right: 0.5em; }
+.imagem-esquerda:not(.exercicio *) .left-column { margin-left: 0.5em; margin-right: 0; }
+
 /* abaixo de 800px as colunas empilham; o que for mais largo rola dentro do bloco, não a página */
 @media screen and (max-width: 800px) {
   .two-column-column { flex-basis: 100%; min-width: 0; }
+  .two-column-section:not(.exercicio *) .left-column,
+  .two-column-section:not(.exercicio *) .right-column { margin-left: 0; margin-right: 0; }
   .left-column, .right-column, .right-column-grey { overflow-x: auto; }
   table { display: block; overflow-x: auto; }
 }
@@ -419,3 +431,13 @@ img.terco, .exercicio img.terco { width: 100%; }
 li { margin-top: 0.3em; }
 /* URL longa sem ponto de quebra (DOI) na lista de referências não estoura a largura do celular */
 .footnotes p { overflow-wrap: anywhere; }
+
+/* figura ampliada: o layout text abre a imagem num <dialog id="zoom"> (pedido do dono, 13/dez/2026) */
+img[role="button"] { cursor: zoom-in; }
+#zoom { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; margin: 0; padding: 0; border: 0; background: #fff; cursor: zoom-out; }
+#zoom[open] { display: flex; align-items: center; justify-content: center; }
+#zoom::backdrop { background: #fff; }
+#zoom img { width: 96vw; height: 96vh; max-width: none; margin: 0; object-fit: contain; }
+
+/* home: rascunho (_drafts/, só aparece no serve com --drafts) em cinza claro. Pedido do dono, 13/dez/2026 */
+section.rascunho, section.rascunho a { color: #bebebe; }

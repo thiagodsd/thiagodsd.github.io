@@ -1,7 +1,7 @@
 # Figuras das seções "de uma variável a várias" e "teoria espectral" do post "informação e divergência"
 # rodar de dentro de img/:
 #   uv run -q --no-project --with numpy,scipy,matplotlib python -I ../assets/_plots/informacao-e-divergencia_multidimensional.py
-# grava img/informacao-e-divergencia_{25,...,30}.svg; todo número do texto sai dos print
+# grava img/informacao-e-divergencia_{25,...,28,30}.svg e a 29 em dois arquivos, _29a.svg e _29b.svg; todo número do texto sai dos print
 from pathlib import Path
 
 import matplotlib
@@ -134,16 +134,16 @@ ax.view_init(elev=22, azim=-60)
 fig.tight_layout()
 fig.savefig("informacao-e-divergencia_28.svg")
 
-# ---------------------------------------------------------------- 29: tigela e sela
+# ---------------------------------------------------------------- 29: paraboloide e sela
 print("\n== 29: z = x^T S x para S definida positiva e indefinida")
 Sp = np.array([[2.0, 1.0], [1.0, 2.0]])
 Sn = np.array([[1.0, 2.0], [2.0, 1.0]])
-fig = plt.figure(figsize=(7, 11))
 th = np.linspace(0, 2 * np.pi, 300)
-for i, (S_, tit) in enumerate(((Sp, "definida positiva: tigela"), (Sn, "indefinida: sela"))):
+for i, (S_, tit) in enumerate(((Sp, "definida positiva: paraboloide"), (Sn, "indefinida: sela"))):
     lam, Q = np.linalg.eigh(S_)
     print(f"{tit}: S = {S_.tolist()}, autovalores {lam.round(4)}, autovetores (colunas) {Q.round(4).tolist()}")
-    ax = fig.add_subplot(2, 1, i + 1, projection="3d")
+    fig = plt.figure(figsize=(7, 5.5))
+    ax = fig.add_subplot(projection="3d")
     g = np.linspace(-1.6, 1.6, 50)
     X, Y = np.meshgrid(g, g)
     Z = S_[0, 0] * X**2 + 2 * S_[0, 1] * X * Y + S_[1, 1] * Y**2
@@ -157,8 +157,8 @@ for i, (S_, tit) in enumerate(((Sp, "definida positiva: tigela"), (Sn, "indefini
     ax.set(xlabel="$x_1$", ylabel="$x_2$", zlabel=r"$x^\top S x$", title=tit)
     eixos3d(ax)
     ax.view_init(elev=22, azim=-60 if i == 0 else -15)  # a sela de frente: sobe em (1, 1), desce em (1, -1)
-fig.tight_layout()
-fig.savefig("informacao-e-divergencia_29.svg")
+    fig.tight_layout()
+    fig.savefig(f"informacao-e-divergencia_29{'ab'[i]}.svg")
 
 # ---------------------------------------------------------------- 30: S como soma de peças de posto 1
 print("\n== 30: S = 3 q1 q1^T + 1 q2 q2^T")

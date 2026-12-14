@@ -3,7 +3,7 @@ layout: default
 ---
 
 {% for post in paginator.posts %}
-<section>
+<section{% if post.path contains '_drafts/' %} class="rascunho"{% endif %}>
   <h2>
     <a href='{{ post.url | relative_url }}' title='{{ post.title }}'>
       {{ post.title }}

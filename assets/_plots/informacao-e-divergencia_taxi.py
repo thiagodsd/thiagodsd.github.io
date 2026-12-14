@@ -3,7 +3,7 @@
 #   uv run -q --no-project --with kaggle --with six kaggle competitions download -c nyc-taxi-trip-duration -f train.zip -p <pasta>
 # rodar de dentro de img/:
 #   uv run -q --no-project --with numpy,pandas,matplotlib python -I ../assets/_plots/informacao-e-divergencia_taxi.py <pasta>/train.zip
-# grava img/informacao-e-divergencia_{9,10,12,13,17}.svg; todo número do texto sai dos print
+# grava img/informacao-e-divergencia_{9a-b,10a-c,12a-b,13,17a-b}.svg (um arquivo por painel); todo número do texto sai dos print
 import sys
 
 import matplotlib
@@ -57,13 +57,15 @@ print(f"H = {H(p):.4f} bits; log2(24) = {L2(24):.4f}; 2^H = {2 ** H(p):.2f}")
 for h in (5, 18):
     print(f"  {h}h: P = {p[h]:.4f}, log2(1/P) = {-L2(p[h]):.3f} bits")
 
-fig, (a1, a2) = plt.subplots(2, 1, figsize=(7, 8.5), gridspec_kw={"height_ratios": [1, 1.4]})
+figs = [plt.subplots(figsize=(7, 3.6)), plt.subplots(figsize=(7, 5))]
+(_, a1), (_, a2) = figs
 x0 = 0.0
 for w, c in zip([0.5, 0.25, 0.25], ["a", "b", "c"]):
     a1.add_patch(Rectangle((x0, 0), w, L2(1 / w), fc=CLARO, ec="k"))
     a1.text(x0 + w / 2, L2(1 / w) / 2, f"{c}\n${w}\\times{L2(1 / w):.0f}$", ha="center", va="center", fontsize=13)
     x0 += w
-a1.set(xlim=(0, 1), ylim=(0, 2.6), ylabel=r"$\log_2 \frac{1}{P(x)}$", title=r"$H = 0.5 + 0.5 + 0.5 = 1.5$ bit", xticks=[0, 0.5, 0.75, 1])
+a1.set(xlim=(0, 1), ylim=(0, 2.6), ylabel=r"$\log_2 \frac{1}{P(x)}$", title=r"$H = 0.5 + 0.5 + 0.5 = 1.5$ bit", xticks=[0, 0.5, 0.75, 1],
+       xlabel="largura = $P(x)$")
 x0 = 0.0
 for h in range(24):
     destaque = h in (5, 18)
@@ -75,8 +77,9 @@ a2.axhline(L2(24), color="k", ls=":", lw=1.5)
 a2.text(0.3, L2(24) + 0.15, r"uniforme: $\log_2 24 = 4.58$", fontsize=12)
 a2.set(xlim=(0, 1), ylim=(0, 7.4), xlabel="largura = $P(x)$, horas de 0 a 23", ylabel=r"$\log_2 \frac{1}{P(x)}$",
        title=f"táxi: $H = {H(p):.2f}$ bits")
-fig.tight_layout()
-fig.savefig("informacao-e-divergencia_9.svg")
+for (fg, _), letra in zip(figs, "ab"):
+    fg.tight_layout()
+    fg.savefig(f"informacao-e-divergencia_9{letra}.svg")
 
 # ---------------------------------------------------------------- 10: KL hora a hora, dia útil contra fim de semana
 print("\n== 10: hora do embarque, dia útil contra fim de semana")
@@ -89,7 +92,8 @@ print(f"madrugada 0-4h: soma em D(fds||útil) = {cf[:5].sum():+.4f}; rush 6-9h: 
 for h in (2, 7):
     print(f"  {h}h: P_útil = {pu[h]:.4f}, P_fds = {pf[h]:.4f}, termo útil||fds = {cu[h]:+.4f}, termo fds||útil = {cf[h]:+.4f}")
 
-fig, axs = plt.subplots(3, 1, figsize=(7, 9.5), sharex=True)
+figs = [plt.subplots(figsize=(7, 3.8)) for _ in range(3)]
+axs = [ax for _, ax in figs]
 axs[0].step(range(24), pu, where="mid", color="k", lw=2, label="dia útil")
 axs[0].step(range(24), pf, where="mid", color=VERMELHO, lw=2, label="fim de semana")
 axs[0].set(ylabel="$P$(hora)")
@@ -99,9 +103,10 @@ for ax, c, tit in ((axs[1], cu, r"$D_{KL}(\mathrm{útil} \Vert \mathrm{fds})$"),
     ax.axhline(0, color="k", lw=0.8)
     ax.set_title(f"{tit} $= {c.sum():.2f}$ bit, hora a hora", fontsize=13)
     ax.set(ylabel="bits", ylim=(-0.04, 0.09))
-axs[2].set(xlabel="hora do embarque", xticks=[0, 4, 8, 12, 16, 20])
-fig.tight_layout()
-fig.savefig("informacao-e-divergencia_10.svg")
+for (fg, ax), letra in zip(figs, "abc"):
+    ax.set(xlabel="hora do embarque", xticks=[0, 4, 8, 12, 16, 20], xlim=(-0.6, 23.6))  # o mesmo eixo x nas três figuras
+    fg.tight_layout()
+    fg.savefig(f"informacao-e-divergencia_10{letra}.svg")
 
 # ---------------------------------------------------------------- 12: hora contra velocidade
 print("\n== 12: hora contra velocidade média da corrida")
@@ -121,7 +126,8 @@ print(f"velocidade mediana: 5h {med[5]:.1f}, 12h {med[12]:.1f}, 18h {med[18]:.1f
 for h in (5, 12):
     print(f"  {h}h: D_KL(P(v|h) || P(v)) = {D_h[h]:.4f} bits")
 
-fig, axs = plt.subplots(2, 1, figsize=(7, 8), sharex=True)
+figs = [plt.subplots(figsize=(7, 4)) for _ in range(2)]
+axs = [ax for _, ax in figs]
 # vintis: sem dependência, toda coluna seria cinza uniforme, 5% em cada faixa
 axs[0].imshow(cond.T, origin="lower", aspect="auto", cmap="Greys", extent=(-0.5, 23.5, 0, 20), norm=PowerNorm(0.5, 0, cond.max()))
 axs[0].plot(range(24), np.searchsorted(bordas[1:-1], np.log(med.to_numpy())) + 0.5, color=VERMELHO, lw=2.5, label="mediana")
@@ -129,10 +135,12 @@ axs[0].set_title(r"$P(v \mid \mathrm{hora})$, faixas de 5% das corridas", fontsi
 axs[0].set(ylabel="faixa de velocidade", yticks=[0, 10, 20])
 axs[0].legend(fontsize=12, loc="upper right")
 axs[1].bar(range(24), D_h, color=VERMELHO)
-axs[1].set(ylabel="bits", xlabel="hora do embarque", xticks=[0, 4, 8, 12, 16, 20])
+axs[1].set(ylabel="bits")
 axs[1].set_title(rf"$D_{{KL}}(P(v \mid h) \Vert P(v))$; média $= {I_bins:.3f}$ bit", fontsize=13)
-fig.tight_layout()
-fig.savefig("informacao-e-divergencia_12.svg")
+for (fg, ax), letra in zip(figs, "ab"):
+    ax.set(xlabel="hora do embarque", xticks=[0, 4, 8, 12, 16, 20], xlim=(-0.5, 23.5))  # o mesmo eixo x nas duas figuras
+    fg.tight_layout()
+    fg.savefig(f"informacao-e-divergencia_12{letra}.svg")
 
 # ---------------------------------------------------------------- 13: a elipse de (ln distância, ln duração)
 print("\n== 13: ln distância contra ln duração")
@@ -187,7 +195,8 @@ q23 = tab.loc["2016-01-23", "q"]
 for e in (1e-6, 1e-4, 1e-2):
     print(f"  23/jan com epsilon {e:g}: PSI = {((q23 - ref) * np.log((q23 + e) / (ref + e))).sum():.3f}")
 
-fig, (a1, a2) = plt.subplots(2, 1, figsize=(7, 8), sharex=True)
+figs = [plt.subplots(figsize=(7, 4.2)) for _ in range(2)]
+(_, a1), (_, a2) = figs
 neve = tab.index.isin(pd.to_datetime(["2016-01-23", "2016-01-24"]))
 for ax, col in ((a1, "psi"), (a2, "jsd")):
     ax.plot(tab.index[~neve], tab[col][~neve], "o", color=CINZA, ms=3)
@@ -200,7 +209,10 @@ a1.annotate("nevasca, 23 e 24/jan", (tab.index[neve][0], tab.psi[neve].iloc[0]),
 a2.axhline(1, color="k", ls=":", lw=1)
 a2.text(tab.index[60], 0.93, "teto: 1 bit", fontsize=12, va="top")
 a2.set(ylabel="JSD (bits)", ylim=(0, 1.05))
-a2.tick_params(axis="x", labelsize=12)
-fig.autofmt_xdate()
-fig.tight_layout()
-fig.savefig("informacao-e-divergencia_17.svg")
+dia = pd.Timedelta(days=3)
+for (fg, ax), letra in zip(figs, "ab"):
+    ax.set_xlim(tab.index[0] - dia, tab.index[-1] + dia)  # o mesmo eixo de datas nas duas figuras
+    ax.tick_params(axis="x", labelsize=12)
+    fg.autofmt_xdate()
+    fg.tight_layout()
+    fg.savefig(f"informacao-e-divergencia_17{letra}.svg")
