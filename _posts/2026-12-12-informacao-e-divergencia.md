@@ -1,6 +1,6 @@
 ---
 layout: text
-title:  "Informação e divergência, parte 1: teoria"
+title:  "Informação e divergência: teoria"
 description: Probabilidade, teoria da informação, divergências entre distribuições, estatística multivariada e um pouco de topologia
 date:   2026-12-12 08:00:00 -0300
 tags: aprendizagem-estatistica notas
